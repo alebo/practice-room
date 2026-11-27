@@ -120,6 +120,10 @@ Use missed correct options, incorrect selections, and verifier observations as e
 
 For FRQs, the verifier records `unreviewed`, `correct`, `partial`, or `incorrect` and explanatory `notes` in the local `review.json`; regenerate the gap summary after editing. MCQ correctness stays derived from the selected options. Author a new set focused on the observed gaps, respecting user exclusions. Keep learner-specific rationale and evidence references local; the resulting questions and general skill tags may be public.
 
+## Write learner feedback
+
+Before every question-specific assessment, correction, explanation, or comment in chat or a feedback file, reproduce the exact original question prompt in full, preserving its language and wording. Read it from the imported attempt's quiz snapshot (or its original report), not a newer published version. Do not substitute a topic label, paraphrase, shortened excerpt, or question number. Then give the learner's answer or mark it unanswered, followed by the assessment and feedback. Apply this to correct answers as well as errors and skipped questions. A general score overview need not repeat questions unless it discusses individual answers.
+
 ## Check and publish content
 
 Run `npm test` and `npm run build` after editing question data. Use browser checks for new media or interaction changes; see `README.md`. The mixed-question sample lives in `tests/fixtures/` and is used only for regression coverage. Keep it independent of published content.
