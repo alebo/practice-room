@@ -4,18 +4,24 @@ const active = await readJSON(new URL('../../content/active-set.json', import.me
 const {quiz: activeQuiz} = await loadSet(active.test, active.set);
 const {quiz} = await loadSet('biology-grade-8-2026-11','002-nutrients-and-digestion');
 test('German B1 blanks preserve drafts, show inline feedback and keep retry scores separate', async ({page}) => {
+  const {quiz: german} = await loadSet('deutsch-b1-2026-11','001-fill-in-the-blanks');
+  const question = german.questions.find(q => q.id === 'start-work');
+  await page.route(/\/001-fill-in-the-blanks\/questions\.js\?/, route => route.fulfill({
+    contentType: 'text/javascript',
+    body: `export const quiz = ${JSON.stringify({...german, questions: [question]})};`
+  }));
   await page.setViewportSize({width:320,height:700});
   await page.goto('/tests/deutsch-b1-2026-11/001-fill-in-the-blanks/');
   const sentence = page.locator('.cloze-sentence');
-  await expect(sentence).toContainText('Am Samstag');
+  await expect(sentence).toContainText('der Arbeit');
   const first = sentence.getByRole('textbox', {name:'Lücke 1'});
   const second = sentence.getByRole('textbox', {name:'Lücke 2'});
   const third = sentence.getByRole('textbox', {name:'Lücke 3'});
-  await first.fill('  haben  ');
-  await second.fill('Eingekauft');
+  await first.fill('  fängst  ');
+  await second.fill('Mit');
   await page.reload();
-  await expect(first).toHaveValue('  haben  ');
-  await expect(second).toHaveValue('Eingekauft');
+  await expect(first).toHaveValue('  fängst  ');
+  await expect(second).toHaveValue('Mit');
   await page.getByRole('button', {name:'Antwort prüfen'}).click();
   await expect(sentence.locator('.cloze-blank small')).toHaveText(['Richtig', 'Falsch', 'Nicht beantwortet']);
   await expect(second).toHaveAttribute('aria-invalid','true');
@@ -26,16 +32,16 @@ test('German B1 blanks preserve drafts, show inline feedback and keep retry scor
   await expect(sentence.locator('.cloze-blank small')).toHaveText(['Richtig', 'Falsch', 'Nicht beantwortet']);
   await page.getByRole('button',{name:'Ergebnis ansehen'}).click();
   await expect(page.locator('.cloze-score')).toContainText('1 / 3');
-  await expect(page.locator('.review-body li')).toHaveText(['haben','eingekauft','gekocht']);
+  await expect(page.locator('.review-body li')).toHaveText(['fängst','mit','an']);
   await page.getByRole('button',{name:'1 Fehler wiederholen'}).click();
-  await first.fill('haben');
-  await second.fill('eingekauft');
-  await third.fill('gekocht');
+  await first.fill('fängst');
+  await second.fill('mit');
+  await third.fill('an');
   await third.press('Enter');
   await page.getByRole('button',{name:'Ergebnis ansehen'}).click();
   await expect(page.locator('.retry-result')).toContainText('3 / 3');
   await expect(page.locator('.cloze-score')).toContainText('1 / 3');
-  await expect(page.locator('#report-text')).toHaveValue(/Lücke 2: "Eingekauft" · Falsch/);
+  await expect(page.locator('#report-text')).toHaveValue(/Lücke 2: "Mit" · Falsch/);
 });
 
 test('published set: all ten multi-answer questions, explanations and copyable results', async ({page,context}) => {
