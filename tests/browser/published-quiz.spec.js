@@ -3,6 +3,41 @@ import { readJSON, loadSet, testLabel } from '../../scripts/lib/content.mjs';
 const active = await readJSON(new URL('../../content/active-set.json', import.meta.url));
 const {quiz: activeQuiz} = await loadSet(active.test, active.set);
 const {quiz} = await loadSet('biology-grade-8-2026-11','002-nutrients-and-digestion');
+test('German B1 blanks preserve drafts, show inline feedback and keep retry scores separate', async ({page}) => {
+  await page.setViewportSize({width:320,height:700});
+  await page.goto('/tests/deutsch-b1-2026-11/001-fill-in-the-blanks/');
+  const sentence = page.locator('.cloze-sentence');
+  await expect(sentence).toContainText('Am Samstag');
+  const first = sentence.getByRole('textbox', {name:'Lücke 1'});
+  const second = sentence.getByRole('textbox', {name:'Lücke 2'});
+  const third = sentence.getByRole('textbox', {name:'Lücke 3'});
+  await first.fill('  haben  ');
+  await second.fill('Eingekauft');
+  await page.reload();
+  await expect(first).toHaveValue('  haben  ');
+  await expect(second).toHaveValue('Eingekauft');
+  await page.getByRole('button', {name:'Antwort prüfen'}).click();
+  await expect(sentence.locator('.cloze-blank small')).toHaveText(['Richtig', 'Falsch', 'Nicht beantwortet']);
+  await expect(second).toHaveAttribute('aria-invalid','true');
+  await expect(second).toHaveJSProperty('readOnly',true);
+  await expect(page.locator('.feedback')).toBeFocused();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.reload();
+  await expect(sentence.locator('.cloze-blank small')).toHaveText(['Richtig', 'Falsch', 'Nicht beantwortet']);
+  await page.getByRole('button',{name:'Ergebnis ansehen'}).click();
+  await expect(page.locator('.cloze-score')).toContainText('1 / 3');
+  await expect(page.locator('.review-body li')).toHaveText(['haben','eingekauft','gekocht']);
+  await page.getByRole('button',{name:'1 Fehler wiederholen'}).click();
+  await first.fill('haben');
+  await second.fill('eingekauft');
+  await third.fill('gekocht');
+  await third.press('Enter');
+  await page.getByRole('button',{name:'Ergebnis ansehen'}).click();
+  await expect(page.locator('.retry-result')).toContainText('3 / 3');
+  await expect(page.locator('.cloze-score')).toContainText('1 / 3');
+  await expect(page.locator('#report-text')).toHaveValue(/Lücke 2: "Eingekauft" · Falsch/);
+});
+
 test('published set: all ten multi-answer questions, explanations and copyable results', async ({page,context}) => {
   await context.grantPermissions(['clipboard-read','clipboard-write']);
   const errors=[]; page.on('pageerror',e=>errors.push(e.message));
@@ -109,7 +144,7 @@ test('latest button fetches current test destination and preserves answers acros
 });
 
 test('latest button handles network failure without leaving the attempt', async ({page}) => {
-  await page.goto('/');
+  await page.goto('/tests/biology-grade-8-2026-11/001-basics/');
   await page.locator('input[name="answer"]').first().check();
   await page.route('**/latest-sets.json?*', route => route.abort());
   await page.getByRole('button',{name:'Neueste Übung laden'}).click();

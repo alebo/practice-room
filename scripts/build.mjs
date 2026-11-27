@@ -19,9 +19,16 @@ for (const item of sets) {
 const dist = path.join(root,'dist');
 await rm(dist,{recursive:true,force:true});
 await mkdir(dist,{recursive:true});
-for (const file of ['app.js','quiz.js','storage.js','privatebin.js','styles.css']) await cp(path.join(root,'app',file),path.join(dist,file));
-const styleVersion = createHash('sha256').update(await readFile(path.join(root,'app/styles.css'))).digest('hex').slice(0,12);
-const appVersion = createHash('sha256').update(await readFile(path.join(root,'app/app.js'))).digest('hex').slice(0,12);
+const version = content => createHash('sha256').update(content).digest('hex').slice(0,12);
+const versions = {};
+for (const file of ['quiz.js','storage.js','privatebin.js','app.js','styles.css']) {
+  let source = await readFile(path.join(root,'app',file), 'utf8');
+  for (const [dependency, hash] of Object.entries(versions)) {
+    source = source.replaceAll(`from './${dependency}'`, `from './${dependency}?v=${hash}'`);
+  }
+  versions[file] = version(source);
+  await writeFile(path.join(dist,file), source);
+}
 await writeFile(path.join(dist,'latest-sets.json'),JSON.stringify(latestRoutes));
 const template = await readFile(path.join(root,'app/index.html'),'utf8');
 const escape = value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -29,7 +36,7 @@ async function renderSet(item, destination, prefix, canonicalPath) {
   await mkdir(destination,{recursive:true});
   const questions = `export const quiz = ${JSON.stringify({...item.quiz,testId:item.test,canonicalPath},null,2)};\n`;
   const questionVersion = createHash('sha256').update(questions).digest('hex').slice(0,12);
-  const html = template.replace('./questions.js', `./questions.js?v=${questionVersion}`).replace('./styles.css',`${prefix}styles.css?v=${styleVersion}`).replace('./app.js',`${prefix}app.js?v=${appVersion}`)
+  const html = template.replace('./questions.js', `./questions.js?v=${questionVersion}`).replace('./styles.css',`${prefix}styles.css?v=${versions['styles.css']}`).replace('./app.js',`${prefix}app.js?v=${versions['app.js']}`)
     .replace('data-test=""', `data-test="${escape(item.test)}"`)
     .replace(/<title>.*?<\/title>/,`<title>${escape(item.quiz.title)} · Lernraum</title>`)
     .replace('href="./"',`href="${prefix}"`)

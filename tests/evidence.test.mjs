@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { quiz } from './fixtures/sample-quiz.js';
-import { buildReport, createAttempt, isFRQ } from '../app/quiz.js';
+import { buildReport, createAttempt, isFRQ, isCloze } from '../app/quiz.js';
 import { parseReport, summarizeEvidence } from '../scripts/lib/evidence.mjs';
 function completed() {
   const a=createAttempt(quiz);a.done=true;a.index=a.order.length-1;
@@ -73,7 +73,11 @@ test('answer CLI stores imports and summaries separately per learner and test',a
     await mkdir(directory,{recursive:true});
     for (const item of selected) {
       const attempt=createAttempt(item.quiz);
-      for (const q of item.quiz.questions) attempt.answers[q.id]=isFRQ(q)?{text:'Synthetic response',checked:true}:{selected:q.correct,checked:true};
+      for (const q of item.quiz.questions) {
+        if (isFRQ(q)) attempt.answers[q.id] = {text:'Synthetic response',checked:true};
+        else if (isCloze(q)) attempt.answers[q.id] = {responses:q.blanks.map(accepted => accepted[0]),checked:true};
+        else attempt.answers[q.id] = {selected:q.correct,checked:true};
+      }
       const file=`${directory}/${item.test}.txt`;
       await writeFile(file,buildReport(item.quiz,attempt,'https://example.org/'));
       run(['import','--learner',learner,'--test',item.test,'--set',item.set,'--file',file]);

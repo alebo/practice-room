@@ -2,7 +2,8 @@ import { listSets } from '../scripts/lib/content.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { quiz } from './fixtures/sample-quiz.js';
-import { createAttempt, isCorrect, shuffle, validAttempt, validateQuiz, isFRQ, buildReport, mcqSummary } from '../app/quiz.js';
+import { createAttempt, isCorrect, shuffle, validAttempt, validateQuiz, isFRQ, buildReport, mcqSummary, clozeSummary } from '../app/quiz.js';
+import { parseReport, summarizeEvidence } from '../scripts/lib/evidence.mjs';
 test('sample content is valid', () => validateQuiz(quiz));
 test('multiple answers require exact matching, with no partial or duplicate credit', () => {
   const q = quiz.questions.find(q => q.correct?.length > 1);
@@ -97,4 +98,36 @@ test('backward navigation retains later drafts without accepting skipped progres
   a.answers[a.order[0]].checked=true;
   a.furthestIndex=quiz.questions.length;
   assert.equal(validAttempt(quiz,a),false);
+});
+
+test('inline blanks validate, score and round-trip alongside existing question types', () => {
+  const q = {
+    id: 'cloze',
+    type: 'cloze',
+    prompt: 'Ergänze den Satz.',
+    sentence: '{{blank}} fährt {{blank}} {{blank}}.',
+    blanks: [['Jörg', 'Vera'], ['mit dem Zug'], ['nach Hause']]
+  };
+  const source = { ...quiz, questions: [q, ...quiz.questions] };
+  validateQuiz(source);
+  assert.throws(() => validateQuiz({ ...source, questions: [{ ...q, blanks: [['Jörg']] }] }), /Ungültiger Lückentext/);
+  assert.throws(() => validateQuiz({ ...source, questions: [{ ...q, blanks: [[], ...q.blanks.slice(1)] }] }), /Ungültiger Lückentext/);
+  const a = completed(source);
+  assert.equal(a.order.indexOf(q.id), 5);
+  assert.equal(a.optionOrder[q.id], undefined);
+  a.answers[q.id] = { responses: ['  Jo\u0308rg  ', 'mit  dem Zug'], checked: true };
+  assert.equal(validAttempt(source, a), false);
+  a.answers[q.id].responses.push('nach hause');
+  assert.equal(validAttempt(source, a), true);
+  assert.deepEqual(clozeSummary(source, a), { total: 3, correct: 2, wrong: [q.id] });
+  assert.equal(mcqSummary(source, a).correct, 5);
+
+  a.answers[q.id].responses = ['Vera', '" · Falsch', ''];
+  const report = buildReport(source, a, 'https://example.org');
+  assert.match(report, /Lücke 3: "" · Nicht beantwortet/);
+  const answers = parseReport(report, source);
+  assert.deepEqual(answers[q.id], { type: 'cloze', responses: a.answers[q.id].responses, correct: false });
+  const { skills } = summarizeEvidence([{ attempt: { quiz: source, answers }, review: {} }]);
+  const evidence = skills.flatMap(skill => skill.evidence).find(item => item.questionId === q.id);
+  assert.deepEqual(evidence.blankResults, ['correct', 'incorrect', 'unanswered']);
 });

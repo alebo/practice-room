@@ -110,10 +110,11 @@ Each build includes all exercise sets, so old links remain usable when the homep
 A quiz contains `id`, integer `version`, `language`, `title`, `subtitle`, `label`, and `questions`. Give every set a unique quiz ID and every question a stable ID. Existing IDs from previously published content are preserved for browser compatibility.
 
 - MCQ: `type: "mcq"` (or omitted), `prompt`, `options: [{id, text}]`, `correct: [optionId, ...]`, and optional `explanation`.
+- Fill in the blanks: `type: "cloze"`, `prompt`, `sentence` with one `{{blank}}` per input, and `blanks` with one array of accepted strings per input in sentence order. For example, `"sentence": "Wir {{blank}} gestern {{blank}}.", "blanks": [["sind"], ["gelaufen", "gerannt"]]`. Matching preserves case and accents, normalizes Unicode to NFC, and ignores leading, trailing, and repeated whitespace. **Antwort prüfen** marks each input in place and locks the responses for that attempt. The review shows accepted answers and a score per blank.
 - FRQ: `type: "frq"`, `prompt`; no options, automatic grade, or model answer. Plain multiline text only; skipping is allowed and answers can be edited in final review.
 - Shared optional fields: `topic` (display label), `language`, `skills` (stable English concept tags, such as `digestion.mouth`), `image: {src: "./assets/example.svg", alt: "..."}`, `mermaid`, and `diagramDescription`.
 
-Questions shuffle within sections: MCQs first, then FRQs. MCQ options also shuffle. Only the exact correct set earns a point; avoid position-dependent options. Browser answers use `localStorage` under `lernraum:<quiz-id>`, with the complete question snapshot, drafts, selections, order, and original/retry state. There is no app expiration. Reloading or reopening the same set restores the saved attempt. Copying does not clear it. Incompatible legacy data is preserved with a raw-data copy option until an explicit reset. Browser data clearing, private browsing, or unavailable storage can prevent persistence.
+Questions shuffle within sections in the order MCQ, fill-in-the-blank, and FRQ. MCQ options also shuffle. Only the exact correct set earns an MCQ point. Avoid position-dependent options. Browser answers use `localStorage` under `lernraum:<quiz-id>`, with the complete question snapshot, drafts, selections, order, and original/retry state. There is no app expiration. Reloading or reopening the same set restores the saved attempt. Copying does not clear it. Incompatible legacy data is preserved with a raw-data copy option until an explicit reset. Browser data clearing, private browsing, or unavailable storage can prevent persistence.
 
 The UI remains German and content is rendered as plain text, except explicitly supplied images and Mermaid diagrams. FRQs are not automatically assessed. Retry scores remain separate from the original full-test report.
 
@@ -126,7 +127,7 @@ npm run answers:import -- --learner learner-001 --test biology-grade-8-2026-11 -
 npm run answers:gaps -- --learner learner-001 --test biology-grade-8-2026-11
 ```
 
-Import checks the title/version and matches every question and selected option to that quiz. It rejects mismatches and duplicate reports, preserves raw text and the quiz snapshot, and recalculates MCQ correctness. An ambiguous text report is rejected for manual clarification rather than guessed. The literal FRQ response “Nicht beantwortet” is treated as skipped because the copied text does not distinguish it from a blank answer.
+Import checks the title and version and matches every question and selected option to that quiz. It rejects mismatches and duplicate reports, preserves raw text and the quiz snapshot, and recalculates MCQ and fill-in-the-blank results. An ambiguous text report is rejected for manual clarification. The importer treats the literal FRQ response “Nicht beantwortet” as skipped.
 
 ### Share and import a PrivateBin link
 
