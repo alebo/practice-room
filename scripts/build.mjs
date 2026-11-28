@@ -32,6 +32,15 @@ for (const file of ['quiz.js','storage.js','privatebin.js','app.js','styles.css'
 await writeFile(path.join(dist,'latest-sets.json'),JSON.stringify(latestRoutes));
 const template = await readFile(path.join(root,'app/index.html'),'utf8');
 const escape = value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function setNavigation(item, prefix) {
+  const siblings = sets.filter(candidate => candidate.test === item.test)
+    .sort((a, b) => a.set.localeCompare(b.set, 'en', {numeric: true}));
+  if (siblings.length < 2) return '';
+  const options = siblings.map(candidate =>
+    `<option value="${prefix}tests/${candidate.test}/${candidate.set}/"${candidate.set === item.set ? ' selected' : ''}>${escape(candidate.quiz.title)}</option>`
+  ).join('');
+  return `<nav class="set-navigation" aria-label="Übungen dieses Tests"><label for="set-select">Übung auswählen</label><select id="set-select">${options}</select></nav>`;
+}
 async function renderSet(item, destination, prefix, canonicalPath) {
   await mkdir(destination,{recursive:true});
   const questions = `export const quiz = ${JSON.stringify({...item.quiz,testId:item.test,canonicalPath},null,2)};\n`;
@@ -40,6 +49,7 @@ async function renderSet(item, destination, prefix, canonicalPath) {
     .replace('data-test=""', `data-test="${escape(item.test)}"`)
     .replace(/<title>.*?<\/title>/,`<title>${escape(item.quiz.title)} · Lernraum</title>`)
     .replace('href="./"',`href="${prefix}"`)
+    .replace('<!-- Exercise set navigation -->', () => setNavigation(item, prefix))
     .replace('<select class="subject" id="subject-select" aria-label="Test auswählen"></select>', `<select class="subject" id="subject-select" aria-label="Test auswählen">${tests.map(subject=>`<option value="${prefix}tests/${subject.test}/${subject.set}/"${subject.test===item.test ? ' selected' : ''}>${escape(testLabel(subject))}</option>`).join('')}</select>`)
     .replace(/<meta name="description" content="[^"]*">/,`<meta name="description" content="${escape(item.quiz.subtitle || item.quiz.title)}">`);
   await writeFile(path.join(destination,'index.html'),html);

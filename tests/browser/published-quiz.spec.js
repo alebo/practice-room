@@ -1,8 +1,9 @@
 import { test, expect } from '@playwright/test';
-import { readJSON, loadSet, testLabel } from '../../scripts/lib/content.mjs';
+import { readJSON, listSets, loadSet, testLabel } from '../../scripts/lib/content.mjs';
 const active = await readJSON(new URL('../../content/active-set.json', import.meta.url));
 const {quiz: activeQuiz} = await loadSet(active.test, active.set);
 const {quiz} = await loadSet('biology-grade-8-2026-11','002-nutrients-and-digestion');
+const sets = await listSets();
 test('German B1 blanks preserve drafts, show inline feedback and keep retry scores separate', async ({page}) => {
   const {quiz: german} = await loadSet('deutsch-b1-2026-11','001-fill-in-the-blanks');
   const question = german.questions.find(q => q.id === 'start-work');
@@ -12,6 +13,8 @@ test('German B1 blanks preserve drafts, show inline feedback and keep retry scor
   }));
   await page.setViewportSize({width:320,height:700});
   await page.goto('/tests/deutsch-b1-2026-11/001-fill-in-the-blanks/');
+  const germanSets = sets.filter(item => item.test === 'deutsch-b1-2026-11');
+  await expect(page.getByRole('combobox', {name:'Übung auswählen'})).toHaveCount(germanSets.length > 1 ? 1 : 0);
   const sentence = page.locator('.cloze-sentence');
   await expect(sentence).toContainText('der Arbeit');
   const first = sentence.getByRole('textbox', {name:'Lücke 1'});
@@ -80,36 +83,48 @@ test('published set: all ten multi-answer questions, explanations and copyable r
   expect(errors).toEqual([]);
 });
 
-test('each exercise has a permanent route and separate saved progress',async({page})=>{
+test('exercise selector opens permanent routes and preserves each set’s saved progress',async({page})=>{
+  const {quiz: basics} = await loadSet('biology-grade-8-2026-11','001-basics');
+  const selector = page.getByRole('combobox',{name:'Übung auswählen'});
+  await page.setViewportSize({width:320,height:700});
   await page.goto('/tests/biology-grade-8-2026-11/001-basics/');
+  await expect(selector.locator('option:checked')).toHaveText(basics.title);
+  const biologySets = sets.filter(item => item.test === 'biology-grade-8-2026-11');
+  await expect(selector.locator('option')).toHaveText(biologySets.map(item => item.quiz.title));
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   const title=await page.locator('#view-title').textContent();
   await page.locator('input').first().check();
-  await page.goto('/tests/biology-grade-8-2026-11/002-nutrients-and-digestion/');
+  await selector.selectOption({label:quiz.title});
+  await expect(page).toHaveURL(/\/tests\/biology-grade-8-2026-11\/002-nutrients-and-digestion\/$/);
   await expect(page.locator('h1')).toHaveText(quiz.title);
+  await expect(selector.locator('option:checked')).toHaveText(quiz.title);
   await expect(page.locator('input:checked')).toHaveCount(0);
-  await page.goto('/tests/biology-grade-8-2026-11/001-basics/');
+  await page.goBack();
+  await expect(selector.locator('option:checked')).toHaveText(basics.title);
   await expect(page.locator('#view-title')).toHaveText(title);
   await expect(page.locator('input:checked')).toHaveCount(1);
   await page.goto('/');
   await expect(page.locator('h1')).toHaveText(activeQuiz.title);
+  if (sets.filter(item => item.test === active.test).length > 1) {
+    await expect(selector.locator('option:checked')).toHaveText(activeQuiz.title);
+  }
 });
 
 test('test selector opens latest sets and retains progress across subjects and direct links',async({page})=>{
-  const {listSets}=await import('../../scripts/lib/content.mjs');
-  const sets=await listSets();
   const latest=test=>sets.filter(s=>s.test===test).sort((a,b)=>a.set.localeCompare(b.set,'en',{numeric:true})).at(-1);
   const biology=latest('biology-grade-8-2026-11'),politics=latest('politics-grade-8-2026-11');
   await page.goto('/tests/biology-grade-8-2026-11/001-basics/');
-  await expect(page.getByRole('combobox',{name:'Test auswählen'}).locator('option:checked')).toHaveText(testLabel(biology));
+  const selector=page.getByRole('combobox',{name:'Test auswählen'});
+  await expect(selector.locator('option:checked')).toHaveText(testLabel(biology));
   await page.locator('input[name="answer"]').first().check();
-  await page.getByRole('combobox').selectOption({label:testLabel(politics)});
+  await selector.selectOption({label:testLabel(politics)});
   await expect(page).toHaveURL(new RegExp(`/tests/${politics.test}/${politics.set}/$`));
   const prompt=await page.locator('#view-title').textContent();
   await page.locator('input[name="answer"]').first().check();
-  await page.getByRole('combobox').selectOption({label:testLabel(biology)});
+  await selector.selectOption({label:testLabel(biology)});
   await expect(page).toHaveURL(new RegExp(`/tests/${biology.test}/${biology.set}/$`));
   await expect(page.locator('h1')).toHaveText(biology.quiz.title);
-  await page.getByRole('combobox').selectOption({label:testLabel(politics)});
+  await selector.selectOption({label:testLabel(politics)});
   await expect(page.locator('#view-title')).toHaveText(prompt);
   await expect(page.locator('input:checked')).toHaveCount(1);
   await page.goto('/tests/biology-grade-8-2026-11/001-basics/');
@@ -119,14 +134,14 @@ test('test selector opens latest sets and retains progress across subjects and d
   for (const width of [320,375,768,1280]) {
     await page.setViewportSize({width,height:812});
     const brand=await page.locator('.brand').boundingBox();
-    const selector=await page.getByRole('combobox').boundingBox();
-    expect(Math.abs(brand.y+brand.height/2-selector.y-selector.height/2)).toBeLessThan(2);
+    const bounds=await selector.boundingBox();
+    expect(Math.abs(brand.y+brand.height/2-bounds.y-bounds.height/2)).toBeLessThan(2);
   }
   await expect(page.locator('link[rel="stylesheet"]')).toHaveAttribute('href', /styles\.css\?v=[a-f0-9]{12}$/);
   await page.screenshot({path:'.playwright/results/subject-selector-mobile.png'});
   await page.getByRole('link',{name:'Lernraum – aktuelle Übung'}).click();
   await expect(page).toHaveURL('http://127.0.0.1:4173/');
-  await expect(page.getByRole('combobox')).toBeVisible();
+  await expect(selector).toBeVisible();
 });
 
 test('latest button fetches current test destination and preserves answers across refreshes', async ({page}) => {
