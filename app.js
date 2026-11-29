@@ -3,9 +3,9 @@ const refreshToken = new URL(location.href).searchParams.get('refresh');
 if (refreshToken) questionURL.searchParams.set('refresh', refreshToken);
 const { quiz: publishedQuiz } = await import(questionURL.href);
 let quiz = publishedQuiz;
-import { restoreSavedAttempt, serializeAttempt } from './storage.js?v=1e34dcc6fd49';
+import { restoreSavedAttempt, serializeAttempt } from './storage.js?v=e7d866cb93e9';
 import { createShare } from './privatebin.js?v=04d0379024ec';
-import { createAttempt, isCorrect, validateQuiz, isFRQ, isCloze, clozeParts, blankResults, blankLabels, mcqSummary, clozeSummary, buildReport } from './quiz.js?v=970c05884160';
+import { createAttempt, isCorrect, validateQuiz, isFRQ, isCloze, clozeParts, blankResults, blankLabels, mcqSummary, clozeSummary, clozeRetryRounds, clozeQuestionRetries, clozeMissCounts, buildReport } from './quiz.js?v=9eeaf9f3c095';
 const app = document.querySelector('#app');
 const latestNavigation = document.querySelector('.latest-navigation');
 // Browsers may restore a previous select value independently of the loaded page.
@@ -85,7 +85,7 @@ function storageNote() {
 function question(id) { return quiz.questions.find(q => q.id === id); }
 function missed() { return [...mcqSummary(quiz, state).wrong, ...clozeSummary(quiz, state).wrong]; }
 function fullAttempt() { return state.original || state; }
-function reportText() { return buildReport(quiz, fullAttempt(), new URL(publishedQuiz.canonicalPath || './', location.href).href); }
+function reportText() { return buildReport(quiz, state, new URL(publishedQuiz.canonicalPath || './', location.href).href); }
 function intro() {
   return `<section class="intro"><div class="eyebrow"><span class="dot"></span>${esc(quiz.label)}</div><h1>${esc(quiz.title)}</h1><p>${esc(quiz.subtitle)}</p><div class="sample-note"><span aria-hidden="true">✧</span> ${quiz.questions.length} Fragen · ohne Zeitdruck</div></section>`;
 }
@@ -251,6 +251,7 @@ function bindExercise() {
       event.preventDefault();
       if (state.answers[q.id]?.checked) return;
       state.answers[q.id] = { responses: responses(), checked: true };
+      if (state.original?.share) state.original.share.stale = true;
       save(); render(); document.querySelector('.feedback').focus();
     };
     return;
@@ -272,14 +273,26 @@ function bindExercise() {
     save(); render(); document.querySelector('.feedback').focus();
   };
 }
-function reviewQuestion(id, index, attempt) {
+function reviewQuestion(id, index, attempt, clozeRounds) {
   const q = question(id), a = attempt.answers[id];
   if (isFRQ(q)) {
     return `<details class="frq-review" open><summary><span class="review-status pending" aria-label="Nicht bewertet">—</span><span lang="${esc(q.language || quiz.language)}">${index + 1}. ${esc(q.prompt)}</span><span aria-hidden="true">+</span></summary><div class="review-body">${media(q)}<p class="muted">Nicht bewertet · Prüfung durch eine andere Person</p><label class="response-label" for="edit-${esc(id)}">Deine Antwort bearbeiten</label><textarea id="edit-${esc(id)}" data-frq="${esc(id)}" rows="5" lang="${esc(q.language || quiz.language)}">${esc(a.text)}</textarea><p class="response-status" data-status="${esc(id)}">${a.text.trim() ? 'Antwort im Bericht enthalten.' : 'Nicht beantwortet'}</p></div></details>`;
   }
   if (isCloze(q)) {
-    const correct = blankResults(q, a.responses).filter(status => status === 'correct').length;
-    return `<details open><summary><span class="review-status ${correct === q.blanks.length ? 'success' : 'failure'}">${correct}/${q.blanks.length}</span><span lang="${esc(q.language || quiz.language)}">${index + 1}. ${esc(q.prompt)}</span><span aria-hidden="true">+</span></summary><div class="review-body" lang="${esc(q.language || quiz.language)}">${media(q)}${clozeSentence(q, a, true)}<p><strong>Lösungen</strong></p><ol>${q.blanks.map(accepted => `<li>${esc(accepted.join(' / '))}</li>`).join('')}</ol></div></details>`;
+    const statuses = blankResults(q, a.responses);
+    const correct = statuses.filter(status => status === 'correct').length;
+    const retries = clozeQuestionRetries(clozeRounds, id).map(retry => ({ ...retry, statuses: blankResults(q, retry.responses) }));
+    const missCounts = clozeMissCounts(statuses, retries.map(retry => retry.statuses));
+    const solutions = q.blanks.map((accepted, i) => {
+      const misses = missCounts[i];
+      const repeated = misses > 1 ? ` <strong>· ${misses} von ${retries.length + 1} Versuchen falsch oder leer</strong>` : '';
+      const history = retries.map(({round, responses, statuses}) => {
+        const response = responses[i].trim();
+        return `<span>Wiederholung ${round} · ${response ? `„${esc(response)}“ · ` : ''}${blankLabels[statuses[i]]}</span>`;
+      }).join('');
+      return `<li>${esc(accepted.join(' / '))}${repeated}${history ? `<div class="cloze-retry-history">${history}</div>` : ''}</li>`;
+    }).join('');
+    return `<details open><summary><span class="review-status ${correct === q.blanks.length ? 'success' : 'failure'}">${correct}/${q.blanks.length}</span><span lang="${esc(q.language || quiz.language)}">${index + 1}. ${esc(q.prompt)}</span><span aria-hidden="true">+</span></summary><div class="review-body" lang="${esc(q.language || quiz.language)}">${media(q)}${clozeSentence(q, a, true)}<p><strong>${retries.length ? 'Lösungen und Wiederholungen' : 'Lösungen'}</strong></p><ol>${solutions}</ol></div></details>`;
   }
   const correct = isCorrect(q, a.selected);
   return `<details><summary><span class="review-status ${correct ? 'success' : 'failure'}" aria-label="${!a.selected.length ? 'Nicht beantwortet' : correct ? 'Richtig' : 'Falsch'}">${correct ? '✓' : '×'}</span><span lang="${esc(q.language || quiz.language)}">${index+1}. ${esc(q.prompt)}</span><span aria-hidden="true">+</span></summary><div class="review-body" lang="${esc(q.language || quiz.language)}">${media(q)}${!a.selected.length ? '<p>Nicht beantwortet</p>' : ''}<ul>${attempt.optionOrder[id].map(oid => { const o=q.options.find(o=>o.id===oid); return `<li class="${q.correct.includes(oid) ? 'review-correct' : ''}">${esc(o.text)} <small>${a.selected.includes(oid) ? '· Deine Auswahl ' : ''}${q.correct.includes(oid) ? '· Richtig' : ''}</small></li>`; }).join('')}</ul>${q.explanation ? `<p>${esc(q.explanation)}</p>` : ''}</div></details>`;
@@ -291,8 +304,9 @@ function results() {
   const frqs = full.order.filter(id => isFRQ(question(id)));
   const retryScore = state.original && state.done ? mcqSummary(quiz, state) : null;
   const retryCloze = retryScore ? clozeSummary(quiz, state) : null;
+  const clozeRounds = clozeRetryRounds(quiz, state);
   const wrong = state.done ? missed() : [];
-  return `<section class="workspace"><article class="result-card"><div class="eyebrow">Gesamtbericht · ursprünglicher Versuch</div><h2 id="view-title" tabindex="-1">Deine Ergebnisse auf einen Blick.</h2>${score.total ? `<div class="score">${score.correct}<span> / ${score.total}</span></div><p>MCQ richtig beantwortet · ${Math.round(score.correct/score.total*100)} %</p>` : ''}${clozeScore.total ? `<p class="cloze-score"><strong>${clozeScore.correct} / ${clozeScore.total}</strong> Lücken richtig ausgefüllt.</p>` : ''}${frqs.length ? `<p class="muted">${frqs.length} freie Antworten · nicht bewertet</p>` : ''}${score.total ? '<p class="muted">Ein Punkt pro vollständig richtiger MCQ-Antwort.</p>' : ''}<div class="actions">${wrong.length ? `<button class="secondary" id="retry-missed">${wrong.length} Fehler wiederholen <span aria-hidden="true">→</span></button>` : ''}${!state.done ? '<button class="secondary" id="continue-retry">Wiederholung fortsetzen</button>' : ''}<button class="secondary" id="retry-all">Gesamten Test neu starten</button></div></article>${retryScore ? `<aside class="retry-result"><h2>${retryCloze.total ? 'Wiederholung' : 'MCQ-Wiederholung'}</h2>${retryScore.total ? `<p><strong>${retryScore.correct} / ${retryScore.total}</strong> richtig.</p>` : ''}${retryCloze.total ? `<p><strong>${retryCloze.correct} / ${retryCloze.total}</strong> Lücken richtig ausgefüllt.</p>` : ''}<p>Dieser Übungsversuch verändert den Gesamtbericht nicht.</p></aside>` : ''}${sharePanel()}<section class="review"><h2>Deine Antworten im Überblick</h2>${frqs.length ? '<p class="muted">Freie Antworten bleiben bearbeitbar.</p>' : ''}${full.order.map((id, i) => reviewQuestion(id, i, full)).join('')}</section></section>`;
+  return `<section class="workspace"><article class="result-card"><div class="eyebrow">Gesamtbericht · ursprünglicher Versuch</div><h2 id="view-title" tabindex="-1">Deine Ergebnisse auf einen Blick.</h2>${score.total ? `<div class="score">${score.correct}<span> / ${score.total}</span></div><p>MCQ richtig beantwortet · ${Math.round(score.correct/score.total*100)} %</p>` : ''}${clozeScore.total ? `<p class="cloze-score"><strong>${clozeScore.correct} / ${clozeScore.total}</strong> Lücken richtig ausgefüllt.</p>` : ''}${frqs.length ? `<p class="muted">${frqs.length} freie Antworten · nicht bewertet</p>` : ''}${score.total ? '<p class="muted">Ein Punkt pro vollständig richtiger MCQ-Antwort.</p>' : ''}<div class="actions">${wrong.length ? `<button class="secondary" id="retry-missed">${wrong.length} Fehler wiederholen <span aria-hidden="true">→</span></button>` : ''}${!state.done ? '<button class="secondary" id="continue-retry">Wiederholung fortsetzen</button>' : ''}<button class="secondary" id="retry-all">Gesamten Test neu starten</button></div></article>${retryScore ? `<aside class="retry-result"><h2>${retryCloze.total ? 'Wiederholung' : 'MCQ-Wiederholung'}</h2>${retryScore.total ? `<p><strong>${retryScore.correct} / ${retryScore.total}</strong> richtig.</p>` : ''}${retryCloze.total ? `<p><strong>${retryCloze.correct} / ${retryCloze.total}</strong> Lücken richtig ausgefüllt.</p>` : ''}<p>Die Punktzahl oben stammt aus dem ersten Versuch.</p></aside>` : ''}${sharePanel()}<section class="review"><h2>Deine Antworten im Überblick</h2>${frqs.length ? '<p class="muted">Freie Antworten bleiben bearbeitbar.</p>' : ''}${full.order.map((id, i) => reviewQuestion(id, i, full, clozeRounds)).join('')}</section></section>`;
 }
 function sharePanel() {
   const share = fullAttempt().share;
@@ -358,7 +372,8 @@ function bindResults() {
   const retry = document.querySelector('#retry-missed');
   if (retry) retry.onclick = () => {
     const original = fullAttempt();
-    state = { ...createAttempt(quiz, missed(), 'missed'), original };
+    const clozeRetryHistory = clozeRetryRounds(quiz, state);
+    state = { ...createAttempt(quiz, missed(), 'missed'), original, clozeRetryHistory };
     reportView = false; save(); render(true);
   };
   const resume = document.querySelector('#continue-retry');
