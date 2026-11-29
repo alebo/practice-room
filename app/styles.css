@@ -91,3 +91,10 @@ textarea{display:block;width:100%;min-width:0;resize:vertical;border:1px solid #
   padding-inline: .25em;
   border-bottom: 1px solid currentColor;
 }
+.cloze-retry-history {
+  font-size: .9em;
+  overflow-wrap: anywhere;
+}
+.cloze-retry-history span {
+  display: block;
+}

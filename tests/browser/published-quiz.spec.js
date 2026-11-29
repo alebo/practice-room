@@ -4,7 +4,7 @@ const active = await readJSON(new URL('../../content/active-set.json', import.me
 const {quiz: activeQuiz} = await loadSet(active.test, active.set);
 const {quiz} = await loadSet('biology-grade-8-2026-11','002-nutrients-and-digestion');
 const sets = await listSets();
-test('German B1 blanks preserve drafts, show inline feedback and keep retry scores separate', async ({page}) => {
+test('German B1 blanks preserve drafts, show inline feedback and report multiple retries', async ({page}) => {
   const {quiz: german} = await loadSet('deutsch-b1-2026-11','001-fill-in-the-blanks');
   const question = german.questions.find(q => q.id === 'start-work');
   await page.route(/\/001-fill-in-the-blanks\/questions\.js\?/, route => route.fulfill({
@@ -42,13 +42,26 @@ test('German B1 blanks preserve drafts, show inline feedback and keep retry scor
   await expect(page.locator('.review-body li')).toHaveText(['fängst','mit','an']);
   await page.getByRole('button',{name:'1 Fehler wiederholen'}).click();
   await first.fill('fängst');
+  await second.fill('auf');
+  await third.fill('an');
+  await third.press('Enter');
+  await page.getByRole('button',{name:'Ergebnis ansehen'}).click();
+  await expect(page.locator('.retry-result')).toContainText('2 / 3');
+  await expect(page.locator('.review-body')).toContainText('2 von 2 Versuchen falsch oder leer');
+  await page.getByRole('button',{name:'1 Fehler wiederholen'}).click();
+  await first.fill('fängst');
   await second.fill('mit');
   await third.fill('an');
   await third.press('Enter');
   await page.getByRole('button',{name:'Ergebnis ansehen'}).click();
   await expect(page.locator('.retry-result')).toContainText('3 / 3');
+  await page.reload();
   await expect(page.locator('.cloze-score')).toContainText('1 / 3');
-  await expect(page.locator('#report-text')).toHaveValue(/Lücke 2: "Mit" · Falsch/);
+  const review = page.locator('.review-body');
+  await expect(review).toContainText('2 von 3 Versuchen falsch oder leer');
+  await expect(review).toContainText('Wiederholung 1 · „auf“ · Falsch');
+  await expect(review).toContainText('Wiederholung 2 · „mit“ · Richtig');
+  await expect(page.locator('#report-text')).toHaveValue(/Lücke 2: "Mit" · Falsch[\s\S]*Wiederholung 1:\n[^\n]+\nLücke 2: "auf" · Falsch[\s\S]*Wiederholung 2:\n[^\n]+\nLücke 2: "mit" · Richtig/);
 });
 
 test('published set: all ten multi-answer questions, explanations and copyable results', async ({page,context}) => {

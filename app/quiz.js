@@ -17,12 +17,34 @@ export function blankResults(question, responses = []) {
 export const blankLabels = { correct: 'Richtig', incorrect: 'Falsch', unanswered: 'Nicht beantwortet' };
 export const clozeReportHeading = 'LÜCKENTEXT-ANTWORTEN';
 export const frqReportHeading = 'FREIE ANTWORTEN – nicht bewertet; externe Prüfung erforderlich';
-export function clozeReportLines(question, responses) {
-  return [
-    question.sentence.replaceAll('{{blank}}', '___'),
-    ...blankResults(question, responses).map((status, i) =>
-      `Lücke ${i + 1}: ${JSON.stringify(responses[i])} · ${blankLabels[status]} · Lösungen: ${question.blanks[i].join(' / ')}`)
-  ];
+export function clozeMissCounts(original, retries) {
+  const attempts = [original, ...retries];
+  return original.map((_, index) => attempts.filter(statuses => statuses[index] !== 'correct').length);
+}
+export function clozeReportLines(question, responses, retries = []) {
+  const responseLines = (values, statuses) => statuses.map((status, i) =>
+    `Lücke ${i + 1}: ${JSON.stringify(values[i])} · ${blankLabels[status]} · Lösungen: ${question.blanks[i].join(' / ')}`);
+  const original = blankResults(question, responses);
+  const retryStatuses = retries.map(retry => blankResults(question, retry.responses));
+  const repeats = clozeMissCounts(original, retryStatuses).flatMap((misses, index) =>
+    misses > 1 ? [`Lücke ${index + 1} (${misses}/${retries.length + 1} Versuche)`] : []);
+  return [question.sentence.replaceAll('{{blank}}', '___'), ...responseLines(responses, original),
+    ...retries.flatMap((retry, index) => [`Wiederholung ${retry.round}:`, ...responseLines(retry.responses, retryStatuses[index])]),
+    ...(repeats.length ? [`Wiederholt falsch oder leer: ${repeats.join(', ')}`] : [])];
+}
+
+export function clozeRetryRounds(quiz, attempt) {
+  if (attempt.mode !== 'missed') return [];
+  const submitted = quiz.questions.filter(q => isCloze(q) && attempt.answers[q.id]?.checked);
+  const history = attempt.clozeRetryHistory ?? [];
+  if (!submitted.length) return history;
+  return [...history, Object.fromEntries(submitted.map(q => [q.id, attempt.answers[q.id].responses]))];
+}
+
+export function clozeQuestionRetries(rounds, questionId) {
+  return rounds.flatMap((answers, index) => Object.hasOwn(answers, questionId)
+    ? [{ round: index + 1, responses: answers[questionId] }]
+    : []);
 }
 export function shuffle(items, random = Math.random) {
   const result = [...items];
@@ -66,6 +88,12 @@ export function validAttempt(quiz, state, allowOriginal = true) {
   if (state.mode === 'all' && state.order.length !== quiz.questions.length) return false;
   if (state.original && (!allowOriginal || state.mode !== 'missed' || state.original.mode !== 'all' || !state.original.done || !validAttempt(quiz, state.original, false))) return false;
   if (state.mode === 'missed' && !state.original) return false;
+  if (state.clozeRetryHistory !== undefined && (state.mode !== 'missed' || !Array.isArray(state.clozeRetryHistory) ||
+      !state.clozeRetryHistory.every(round => round && typeof round === 'object' && !Array.isArray(round) &&
+        Object.keys(round).length > 0 && Object.entries(round).every(([id, responses]) => {
+          const q = quiz.questions.find(q => q.id === id);
+          return q && isCloze(q) && validClozeResponses(q, responses);
+        })))) return false;
   if (Object.keys(state.answers).some(id => !state.order.includes(id))) return false;
   const furthest = state.furthestIndex ?? state.index;
   if (!Number.isInteger(furthest) || furthest < state.index || furthest >= state.order.length) return false;
@@ -109,7 +137,9 @@ export function clozeSummary(quiz, attempt) {
 export function buildReport(quiz, attempt, url) {
   const full = attempt.original || attempt;
   const score = mcqSummary(quiz, full);
-  const lines = [quiz.label, `Test: ${quiz.title}`, `Testversion: ${quiz.version}`, `Link: ${url}`, '', 'MCQ – ursprünglicher vollständiger Versuch', `Ergebnis: ${score.correct} von ${score.total} richtig${score.total ? ` (${Math.round(score.correct / score.total * 100)} %)` : ''}`, 'Ein Punkt pro vollständig richtiger Antwort. Wiederholungen sind nicht enthalten.', ''];
+  const clozeRounds = clozeRetryRounds(quiz, attempt);
+  const mcqNote = clozeRounds.length ? 'Ein Punkt pro vollständig richtiger MCQ-Antwort im ersten Versuch.' : 'Ein Punkt pro vollständig richtiger Antwort. Wiederholungen sind nicht enthalten.';
+  const lines = [quiz.label, `Test: ${quiz.title}`, `Testversion: ${quiz.version}`, `Link: ${url}`, '', 'MCQ – ursprünglicher vollständiger Versuch', `Ergebnis: ${score.correct} von ${score.total} richtig${score.total ? ` (${Math.round(score.correct / score.total * 100)} %)` : ''}`, mcqNote, ''];
   for (const type of questionTypes) {
     const ids = full.order.filter(id => questionType(quiz.questions.find(q => q.id === id)) === type);
     if (type === 'cloze' && !ids.length) continue;
@@ -121,7 +151,7 @@ export function buildReport(quiz, attempt, url) {
       if (q.image) lines.push(`Bildbeschreibung: ${q.image.alt}`);
       if (q.mermaid) lines.push(`Diagrammbeschreibung: ${q.diagramDescription || 'Siehe Testlink.'}`);
       if (isFRQ(q)) lines.push('Antwort:', a?.text.trim() ? a.text : 'Nicht beantwortet');
-      else if (isCloze(q)) lines.push(...clozeReportLines(q, a.responses));
+      else if (isCloze(q)) lines.push(...clozeReportLines(q, a.responses, clozeQuestionRetries(clozeRounds, id)));
       else {
         const labels = ids => ids.map(oid => q.options.find(o => o.id === oid).text).join('; ');
         lines.push(`Ergebnis: ${!a.selected.length ? 'Nicht beantwortet' : isCorrect(q, a.selected) ? 'Richtig' : 'Falsch'}`, `Gewählt: ${labels(a.selected)}`, `Richtig: ${labels(q.correct)}`);

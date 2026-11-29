@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { quiz } from './fixtures/sample-quiz.js';
 import { createAttempt, isCorrect, shuffle, validAttempt, validateQuiz, isFRQ, buildReport, mcqSummary, clozeSummary } from '../app/quiz.js';
 import { parseReport, summarizeEvidence } from '../scripts/lib/evidence.mjs';
+import { restoreSavedAttempt, serializeAttempt } from '../app/storage.js';
 test('sample content is valid', () => validateQuiz(quiz));
 test('multiple answers require exact matching, with no partial or duplicate credit', () => {
   const q = quiz.questions.find(q => q.correct?.length > 1);
@@ -130,4 +131,32 @@ test('inline blanks validate, score and round-trip alongside existing question t
   const { skills } = summarizeEvidence([{ attempt: { quiz: source, answers }, review: {} }]);
   const evidence = skills.flatMap(skill => skill.evidence).find(item => item.questionId === q.id);
   assert.deepEqual(evidence.blankResults, ['correct', 'incorrect', 'unanswered']);
+
+  const retry = { ...createAttempt(source, [q.id], 'missed'), original: a };
+  retry.answers[q.id] = { responses: ['Jörg', 'mit', ''], checked: true };
+  a.share = { stale: false };
+  const restored = restoreSavedAttempt(source, serializeAttempt(source, retry)).state;
+  assert.equal(restored.original.share.stale, true);
+
+  const previous = retry.answers[q.id].responses;
+  retry.clozeRetryHistory = [{ [q.id]: previous }];
+  retry.answers[q.id] = { responses: ['Vera', 'mit dem Zug', 'nach Hause'], checked: false };
+  const draftReport = buildReport(source, retry, 'https://example.org');
+  assert.doesNotMatch(draftReport, /Wiederholung 2:/);
+  retry.answers[q.id].checked = true;
+  assert.equal(validAttempt(source, retry), true);
+  const retryReport = buildReport(source, retry, 'https://example.org');
+  assert.match(retryReport, /Wiederholt falsch oder leer: Lücke 2 \(2\/3 Versuche\), Lücke 3 \(2\/3 Versuche\)/);
+  const imported = parseReport(retryReport, source);
+  assert.deepEqual(imported[q.id], { ...answers[q.id], retries: [
+    { round: 1, responses: previous },
+    { round: 2, responses: retry.answers[q.id].responses }
+  ] });
+  assert.throws(() => parseReport(retryReport.replace('Wiederholung 2:', 'Wiederholung 1:'), source), /Invalid fill-in-the-blank/);
+  assert.throws(() => parseReport(retryReport.replace('"mit" · Falsch', '"mit" · Richtig'), source), /Invalid fill-in-the-blank/);
+  const summary = summarizeEvidence([{ attempt: { quiz: source, answers: imported }, review: {} }]);
+  const retryEvidence = summary.skills.flatMap(skill => skill.evidence).find(item => item.questionId === q.id);
+  assert.deepEqual(retryEvidence.retries.map(round => round.blankResults), [
+    ['correct', 'incorrect', 'unanswered'], ['correct', 'correct', 'correct']
+  ]);
 });

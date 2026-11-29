@@ -35,13 +35,22 @@ export function parseReport(raw, quiz) {
       answers[q.id]={type:'frq',text:response==='Nicht beantwortet'?'':response,assessment:'unreviewed'};
     } else if (isCloze(q)) {
       block = block.split(`\n${frqReportHeading}`)[0].trimEnd();
-      const fields = [...block.matchAll(/^Lücke \d+: ("(?:[^"\\]|\\.)*") · /gm)];
-      const responses = fields.map(field => JSON.parse(field[1]));
-      if (!validClozeResponses(q, responses) || !block.endsWith(clozeReportLines(q, responses).join('\n'))) {
+      const [original, ...rounds] = block.split(/\nWiederholung (\d+):\n/);
+      const extractResponses = section => [...section.matchAll(/^Lücke \d+: ("(?:[^"\\]|\\.)*") · /gm)]
+        .map(field => JSON.parse(field[1]));
+      const responses = extractResponses(original);
+      const retries = [];
+      for (let i = 0; i < rounds.length; i += 2) {
+        retries.push({ round: Number(rounds[i]), responses: extractResponses(rounds[i + 1]) });
+      }
+      if (!validClozeResponses(q, responses) || retries.some(({ round, responses }, index) =>
+        !Number.isSafeInteger(round) || round <= (retries[index - 1]?.round ?? 0) || !validClozeResponses(q, responses)) ||
+        !block.endsWith(clozeReportLines(q, responses, retries).join('\n'))) {
         throw new Error(`Invalid fill-in-the-blank responses or solutions: ${q.id}`);
       }
       const statuses = blankResults(q, responses);
       answers[q.id] = { type: 'cloze', responses, correct: statuses.every(status => status === 'correct') };
+      if (retries.length) answers[q.id].retries = retries;
     } else {
       block=block.split(`\n${clozeReportHeading}`)[0].split(`\n${frqReportHeading}`)[0].trimEnd();
       const match=block.match(/(?:^|\n)Ergebnis: (Richtig|Falsch|Nicht beantwortet)\nGewählt: ([\s\S]*?)\nRichtig: ([\s\S]+)$/);
@@ -73,6 +82,9 @@ export function summarizeEvidence(attempts) {
         evidence.responses = answer.responses;
         evidence.blankResults = blankResults(q, answer.responses);
         evidence.unanswered = evidence.blankResults.every(status => status === 'unanswered');
+        if (answer.retries?.length) evidence.retries = answer.retries.map(retry => ({
+          ...retry, blankResults: blankResults(q, retry.responses)
+        }));
       }
       else {
         evidence.unanswered=answer.selected.length===0;
