@@ -20,7 +20,14 @@ export function parseReport(raw, quiz) {
   if(!text.startsWith(`${quiz.label}\nTest: ${quiz.title}\nTestversion: ${quiz.version}\n`)) throw new Error('Report title, label, or version does not match the selected exercise. Use its original quiz version.');
   const starts=[];
   for(const q of quiz.questions) {
-    const matches=[...text.matchAll(new RegExp(`^\\d+\\. ${escapeRegex(q.prompt)}$`,'gm'))];
+    const descriptions = [
+      q.image && `Bildbeschreibung: ${q.image.alt}\n`,
+      q.mermaid && `Diagrammbeschreibung: ${q.diagramDescription || 'Siehe Testlink.'}\n`
+    ].filter(Boolean).join('');
+    const sentence = isCloze(q)
+      ? `(?=\n${escapeRegex(descriptions + q.sentence.replaceAll('{{blank}}', '___'))}$)`
+      : '';
+    const matches=[...text.matchAll(new RegExp(`^\\d+\\. ${escapeRegex(q.prompt)}$${sentence}`,'gm'))];
     if(matches.length!==1) throw new Error(`Missing or ambiguous question in report: ${q.id}`);
     starts.push({q,index:matches[0].index,bodyStart:matches[0].index+matches[0][0].length+1});
   }
