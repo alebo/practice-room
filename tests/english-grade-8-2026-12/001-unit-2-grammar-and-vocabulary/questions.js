@@ -1,9 +1,9 @@
 export const quiz = {
   "id": "english-grade-8-2026-12-001-unit-2-grammar-and-vocabulary",
-  "version": 1,
+  "version": 2,
   "language": "en",
   "title": "Unit 2 · Grammar and Vocabulary",
-  "subtitle": "Complete 50 sentences. Check each answer to see whether it is right or wrong.",
+  "subtitle": "Complete 50 exercises with 80 blanks. Follow the cues in order and check each blank for right or wrong.",
   "label": "Englisch · Klasse 8 · Access 4 · Unit 2",
   "questions": [
     {
@@ -13,11 +13,14 @@ export const quiz = {
       "skills": [
         "english.future.will-going-to"
       ],
-      "prompt": "Use will or be going to with “take”. Write the full form.",
-      "sentence": "We booked the tickets yesterday. We {{blank}} a guided tour on Saturday.",
+      "prompt": "1: Use will or be going to with “take” (full form). 2: Zaun.",
+      "sentence": "We booked the tickets yesterday. We {{blank}} a guided tour through the old neighborhood. In the photos, every yard has a wooden {{blank}}.",
       "blanks": [
         [
           "are going to take"
+        ],
+        [
+          "fence"
         ]
       ]
     },
@@ -28,11 +31,14 @@ export const quiz = {
       "skills": [
         "english.future.will-going-to"
       ],
-      "prompt": "Use will or be going to with “make”. Write the full form.",
-      "sentence": "I bought the supplies last night. I {{blank}} a poster for the history fair.",
+      "prompt": "1: Use will or be going to with “make” (full form). 2: Gesetz.",
+      "sentence": "I bought the supplies last night. I {{blank}} a poster about the debate. It will show how the new {{blank}} changed what people were allowed to do.",
       "blanks": [
         [
           "am going to make"
+        ],
+        [
+          "law"
         ]
       ]
     },
@@ -43,11 +49,17 @@ export const quiz = {
       "skills": [
         "english.future.will-going-to"
       ],
-      "prompt": "Use will or be going to with “visit”. Write the full form.",
-      "sentence": "Nora has already picked the date. She {{blank}} the museum next Friday.",
+      "prompt": "1: Use will or be going to with “visit” (full form). 2: Biografie. 3: brave → noun.",
+      "sentence": "Nora has already picked the date. She {{blank}} the museum next Friday to read a short {{blank}} of a civil rights activist. She already knows about his {{blank}} in fighting for equal rights.",
       "blanks": [
         [
           "is going to visit"
+        ],
+        [
+          "biography"
+        ],
+        [
+          "bravery"
         ]
       ]
     },
@@ -58,11 +70,14 @@ export const quiz = {
       "skills": [
         "english.future.will-going-to"
       ],
-      "prompt": "Use will or be going to with “not drive”. Write the full form.",
-      "sentence": "We agreed yesterday to take the bus. We {{blank}} to the festival.",
+      "prompt": "1: Use will or be going to with “not drive” (full form). 2: Zeit benötigen.",
+      "sentence": "We agreed yesterday to take the bus. We {{blank}} to the festival. We expect the trip to {{blank}} about forty minutes.",
       "blanks": [
         [
           "are not going to drive"
+        ],
+        [
+          "take"
         ]
       ]
     },
@@ -73,11 +88,14 @@ export const quiz = {
       "skills": [
         "english.future.will-going-to"
       ],
-      "prompt": "Use will or be going to with “record”. Write the full form.",
-      "sentence": "The students have already agreed on a plan. They {{blank}} a short video about Savannah.",
+      "prompt": "1: Use will or be going to with “record” (full form). 2: friendly → noun.",
+      "sentence": "The students have already agreed on a plan. They {{blank}} a short video about Savannah. They want to show the {{blank}} of the people who welcomed them.",
       "blanks": [
         [
           "are going to record"
+        ],
+        [
+          "friendliness"
         ]
       ]
     },
@@ -88,11 +106,14 @@ export const quiz = {
       "skills": [
         "english.future.will-going-to"
       ],
-      "prompt": "Use will or be going to with “give”. Write the full form.",
-      "sentence": "I wrapped this book for Maya yesterday. I {{blank}} it to her after class.",
+      "prompt": "1: Use will or be going to with “give” (full form). 2: Briefumschlag.",
+      "sentence": "I wrapped this book for Maya yesterday. I {{blank}} it to her after class, along with a card in a blue {{blank}}.",
       "blanks": [
         [
           "am going to give"
+        ],
+        [
+          "envelope"
         ]
       ]
     },
@@ -103,11 +124,14 @@ export const quiz = {
       "skills": [
         "english.future.will-going-to"
       ],
-      "prompt": "Use will or be going to with “carry”. Write the full form.",
-      "sentence": "“These boxes are heavy.” “Here, I {{blank}} one for you.”",
+      "prompt": "1: Use will or be going to with “carry” (full form). 2: strong → noun.",
+      "sentence": "“These boxes are heavy.” “Here, I {{blank}} one for you. We’ll need all our {{blank}} to get the rest upstairs.”",
       "blanks": [
         [
           "will carry"
+        ],
+        [
+          "strength"
         ]
       ]
     },
@@ -118,11 +142,14 @@ export const quiz = {
       "skills": [
         "english.future.will-going-to"
       ],
-      "prompt": "Use will or be going to with “hold”. Write the full form.",
-      "sentence": "“My hands are full.” “Wait, I {{blank}} the door for you.”",
+      "prompt": "1: Use will or be going to with “hold” (full form). 2: kind → noun.",
+      "sentence": "“My hands are full.” “Wait, I {{blank}} the door for you.” “Thanks for your {{blank}}.”",
       "blanks": [
         [
           "will hold"
+        ],
+        [
+          "kindness"
         ]
       ]
     },
@@ -133,11 +160,14 @@ export const quiz = {
       "skills": [
         "english.future.will-going-to"
       ],
-      "prompt": "Use will or be going to with “have”. Write the full form.",
-      "sentence": "“Tea or orange juice?” “Hmm … I {{blank}} orange juice, please.”",
+      "prompt": "1: Use will or be going to with “have” (full form). 2: patient → noun.",
+      "sentence": "“Tea or orange juice?” “Hmm … I {{blank}} orange juice, please.” The server showed great {{blank}} while I made up my mind.",
       "blanks": [
         [
           "will have"
+        ],
+        [
+          "patience"
         ]
       ]
     },
@@ -148,11 +178,14 @@ export const quiz = {
       "skills": [
         "english.future.will-going-to"
       ],
-      "prompt": "Use will or be going to with “turn on”. Write the full form.",
-      "sentence": "“It’s too dark in here.” “Oh, you’re right. I {{blank}} the light.”",
+      "prompt": "1: Use will or be going to with “turn on” (full form). 2: untersuchen.",
+      "sentence": "“It’s too dark in here.” “Oh, you’re right. I {{blank}} the light so we can {{blank}} the damage.”",
       "blanks": [
         [
           "will turn on"
+        ],
+        [
+          "examine"
         ]
       ]
     },
@@ -163,11 +196,14 @@ export const quiz = {
       "skills": [
         "english.future.will-going-to"
       ],
-      "prompt": "Use will or be going to with “not tell”. Write the full form.",
-      "sentence": "“Please keep this a secret.” “I promise I {{blank}} anyone.”",
+      "prompt": "1: Use will or be going to with “not tell” (full form). 2: loyal → noun.",
+      "sentence": "“Please keep this a secret.” “I promise I {{blank}} anyone. You can count on my {{blank}}.”",
       "blanks": [
         [
           "will not tell"
+        ],
+        [
+          "loyalty"
         ]
       ]
     },
@@ -178,11 +214,14 @@ export const quiz = {
       "skills": [
         "english.future.will-going-to"
       ],
-      "prompt": "Use will or be going to with “return”. Write the full form.",
-      "sentence": "“Can I trust you with my notebook?” “Of course. I promise I {{blank}} it tomorrow.”",
+      "prompt": "1: Use will or be going to with “return” (full form). 2: honesty → adjective.",
+      "sentence": "“Can I trust you with my notebook?” “Of course. I promise I {{blank}} it tomorrow.” “Thanks for being so {{blank}} about when you can bring it back.”",
       "blanks": [
         [
           "will return"
+        ],
+        [
+          "honest"
         ]
       ]
     },
@@ -193,11 +232,14 @@ export const quiz = {
       "skills": [
         "english.past.simple-past-past-perfect"
       ],
-      "prompt": "Use the simple past or past perfect of “leave”. Write the full form.",
-      "sentence": "When we got to the station at eight, the train {{blank}} at seven thirty.",
+      "prompt": "1: Use the simple past or past perfect with “leave” (full form). 2: Reaktion.",
+      "sentence": "When we got to the station at eight, the train {{blank}} at seven thirty. My first {{blank}} was to check the timetable.",
       "blanks": [
         [
           "had left"
+        ],
+        [
+          "reaction"
         ]
       ]
     },
@@ -208,11 +250,17 @@ export const quiz = {
       "skills": [
         "english.past.simple-past-past-perfect"
       ],
-      "prompt": "Use the simple past or past perfect of “find”. Write the full form.",
-      "sentence": "After everyone had gone home, I {{blank}} a camera under a chair.",
+      "prompt": "1: Use the simple past or past perfect with “find” (full form). 2: Zustand. 3: Leder-.",
+      "sentence": "After everyone had gone home, I {{blank}} a camera under a chair. It was still in good {{blank}}. I put it in a {{blank}} bag to protect it from the rain.",
       "blanks": [
         [
           "found"
+        ],
+        [
+          "condition"
+        ],
+        [
+          "leather"
         ]
       ]
     },
@@ -223,11 +271,14 @@ export const quiz = {
       "skills": [
         "english.past.simple-past-past-perfect"
       ],
-      "prompt": "Use the simple past or past perfect of “eat”. Write the full form.",
-      "sentence": "Lena wasn’t hungry at noon because she {{blank}} a large breakfast that morning.",
+      "prompt": "1: Use the simple past or past perfect with “eat” (full form). 2: generosity → adjective.",
+      "sentence": "Lena wasn’t hungry at noon because she {{blank}} a large breakfast that morning. She was {{blank}} to share her sandwich with a friend.",
       "blanks": [
         [
           "had eaten"
+        ],
+        [
+          "generous"
         ]
       ]
     },
@@ -238,11 +289,14 @@ export const quiz = {
       "skills": [
         "english.past.simple-past-past-perfect"
       ],
-      "prompt": "Use the simple past or past perfect of “forget”. Write the full form.",
-      "sentence": "When we opened our backpacks at the trailhead, we realized we {{blank}} the map.",
+      "prompt": "1: Use the simple past or past perfect with “forget” (full form). 2: überwuchert.",
+      "sentence": "When we opened our backpacks at the trailhead, we realized we {{blank}} the map. We could barely see the {{blank}} path through the weeds.",
       "blanks": [
         [
           "had forgotten"
+        ],
+        [
+          "overgrown"
         ]
       ]
     },
@@ -253,11 +307,17 @@ export const quiz = {
       "skills": [
         "english.past.simple-past-past-perfect"
       ],
-      "prompt": "Use the simple past or past perfect of “break”. Write the full form.",
-      "sentence": "On Monday, Ella noticed that someone {{blank}} the handle over the weekend.",
+      "prompt": "1: Use the simple past or past perfect with “break” (full form). 2: Truhe. 3: Durchmesser.",
+      "sentence": "On Monday, Ella noticed that someone {{blank}} the handle on the old treasure {{blank}} over the weekend. She used a ruler to measure the {{blank}} of the round hole it left.",
       "blanks": [
         [
           "had broken"
+        ],
+        [
+          "chest"
+        ],
+        [
+          "diameter"
         ]
       ]
     },
@@ -268,11 +328,14 @@ export const quiz = {
       "skills": [
         "english.past.simple-past-past-perfect"
       ],
-      "prompt": "Use the simple past or past perfect of “go”. Write the full form.",
-      "sentence": "At three o’clock yesterday, I {{blank}} to the library to return a book.",
+      "prompt": "1: Use the simple past or past perfect with “go” (full form). 2: Diskussion.",
+      "sentence": "At three o’clock yesterday, I {{blank}} to the library to return a book and join a {{blank}} about its main character.",
       "blanks": [
         [
           "went"
+        ],
+        [
+          "discussion"
         ]
       ]
     },
@@ -283,11 +346,14 @@ export const quiz = {
       "skills": [
         "english.past.simple-past-past-perfect"
       ],
-      "prompt": "Use the simple past or past perfect of “take”. Write the full form.",
-      "sentence": "When the guide opened the box, she saw that someone {{blank}} the envelope.",
+      "prompt": "1: Use the simple past or past perfect with “take” (full form). 2: Ton.",
+      "sentence": "When the guide opened the box, she saw that someone {{blank}} the envelope. She asked us to explain what happened in a calm {{blank}}.",
       "blanks": [
         [
           "had taken"
+        ],
+        [
+          "tone"
         ]
       ]
     },
@@ -298,11 +364,14 @@ export const quiz = {
       "skills": [
         "english.past.simple-past-past-perfect"
       ],
-      "prompt": "Use the simple past or past perfect of “write”. Write the full form.",
-      "sentence": "By the time the post office opened, Alex {{blank}} all three letters.",
+      "prompt": "1: Use the simple past or past perfect with “write” (full form). 2: politeness → adjective.",
+      "sentence": "By the time the post office opened, Alex {{blank}} all three letters. Each letter made a {{blank}} request for help.",
       "blanks": [
         [
           "had written"
+        ],
+        [
+          "polite"
         ]
       ]
     },
@@ -313,11 +382,14 @@ export const quiz = {
       "skills": [
         "english.past.simple-past-past-perfect"
       ],
-      "prompt": "Use the simple past or past perfect of “never hear”. Write the full form.",
-      "sentence": "The song sounded completely new to me. I {{blank}} it before the concert.",
+      "prompt": "1: Use the simple past or past perfect with “never hear” (full form). 2: brilliant → noun.",
+      "sentence": "The song sounded completely new to me. I {{blank}} it before the concert. I was impressed by the singer’s {{blank}}.",
       "blanks": [
         [
           "had never heard"
+        ],
+        [
+          "brilliance"
         ]
       ]
     },
@@ -328,11 +400,14 @@ export const quiz = {
       "skills": [
         "english.past.simple-past-past-perfect"
       ],
-      "prompt": "Use the simple past or past perfect of “not buy”. Write the full form.",
-      "sentence": "The usher stopped us at the door because we {{blank}} any tickets.",
+      "prompt": "1: Use the simple past or past perfect with “not buy” (full form). 2: Verkauf.",
+      "sentence": "The usher stopped us at the door because we {{blank}} any tickets. Luckily, a few seats were still for {{blank}}.",
       "blanks": [
         [
           "had not bought"
+        ],
+        [
+          "sale"
         ]
       ]
     },
@@ -343,11 +418,14 @@ export const quiz = {
       "skills": [
         "english.past.simple-past-past-perfect"
       ],
-      "prompt": "Use the simple past or past perfect of “send”. Write the full form.",
-      "sentence": "Once the school had confirmed who owned the camera, I {{blank}} its owner a message.",
+      "prompt": "1: Use the simple past or past perfect with “send” (full form). 2: untersuchen.",
+      "sentence": "Once the school had confirmed who owned the camera, I {{blank}} its owner a message asking her to {{blank}} it and check the serial number.",
       "blanks": [
         [
           "sent"
+        ],
+        [
+          "examine"
         ]
       ]
     },
@@ -358,11 +436,17 @@ export const quiz = {
       "skills": [
         "english.past.simple-past-past-perfect"
       ],
-      "prompt": "Use the simple past or past perfect of “choose”. Write the full form.",
-      "sentence": "The group reviewed all five ideas and then {{blank}} one for the project.",
+      "prompt": "1: Use the simple past or past perfect with “choose” (full form). 2: creative → noun. 3: Debatte.",
+      "sentence": "The group reviewed all five ideas and then {{blank}} one for the project. The teacher admired their {{blank}}. They held a formal {{blank}} about how best to present it.",
       "blanks": [
         [
           "chose"
+        ],
+        [
+          "creativity"
+        ],
+        [
+          "debate"
         ]
       ]
     },
@@ -373,11 +457,14 @@ export const quiz = {
       "skills": [
         "english.past.simple-past-past-perfect"
       ],
-      "prompt": "Use the simple past or past perfect of “begin”. Write the full form.",
-      "sentence": "When we entered at eight ten, the show {{blank}} ten minutes earlier.",
+      "prompt": "1: Use the simple past or past perfect with “begin” (full form). 2: erfreut.",
+      "sentence": "When we entered at eight ten, the show {{blank}} ten minutes earlier. We were {{blank}} to find two empty seats at the back.",
       "blanks": [
         [
           "had begun"
+        ],
+        [
+          "pleased"
         ]
       ]
     },
@@ -388,11 +475,14 @@ export const quiz = {
       "skills": [
         "english.past.simple-past-past-perfect"
       ],
-      "prompt": "Use the simple past or past perfect of “see”. Write the full form.",
-      "sentence": "We had already read about the monument, but yesterday we finally {{blank}} it in person.",
+      "prompt": "1: Use the simple past or past perfect with “see” (full form). 2: important → noun.",
+      "sentence": "We had already read about the monument, but yesterday we finally {{blank}} it in person. The guide spoke about its {{blank}} to the city.",
       "blanks": [
         [
           "saw"
+        ],
+        [
+          "importance"
         ]
       ]
     },
