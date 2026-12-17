@@ -1,6 +1,6 @@
 export const quiz = {
   "id": "english-grade-8-2026-12-003-noun-adjective-and-adverb-forms",
-  "version": 1,
+  "version": 2,
   "language": "en",
   "title": "Unit 2 · Nouns, Adjectives and Adverbs",
   "subtitle": "Use each English hint to fill its blank. Keep the word as it is if it already fits.",
@@ -13,8 +13,8 @@ export const quiz = {
       "skills": [
         "english.vocabulary.personal-qualities"
       ],
-      "prompt": "Use the form of each word that fits its blank. 1. proudly · 2. proudly · 3. proudly",
-      "sentence": "Although Mia was {{blank}} of her prize, she spoke with even more {{blank}} about her teammates and {{blank}} held up their group photo.",
+      "prompt": "Use the form of each word that fits its blank. 1. proud · 2. pride · 3. loyalty",
+      "sentence": "The coach was {{blank}} of the team and spoke with {{blank}} about the players who had stayed {{blank}} to the club during a difficult season.",
       "blanks": [
         [
           "proud"
@@ -23,7 +23,7 @@ export const quiz = {
           "pride"
         ],
         [
-          "proudly"
+          "loyal"
         ]
       ]
     },
@@ -34,8 +34,8 @@ export const quiz = {
       "skills": [
         "english.vocabulary.personal-qualities"
       ],
-      "prompt": "Use the form of each word that fits its blank. 1. honesty · 2. honest · 3. honest",
-      "sentence": "The {{blank}} student answered {{blank}} about what had happened, and the teacher thanked him for his {{blank}}.",
+      "prompt": "Use the form of each word that fits its blank. 1. honesty · 2. honest · 3. polite",
+      "sentence": "The {{blank}} student told the teacher who had broken the window, and she thanked him for his {{blank}} before asking him {{blank}} to help clear up the glass.",
       "blanks": [
         [
           "honest"
@@ -44,7 +44,7 @@ export const quiz = {
           "honesty"
         ],
         [
-          "honestly"
+          "politely"
         ]
       ]
     },
@@ -55,8 +55,8 @@ export const quiz = {
       "skills": [
         "english.vocabulary.personal-qualities"
       ],
-      "prompt": "Use the form of each word that fits its blank. 1. friendly · 2. kind · 3. friendly",
-      "sentence": "The {{blank}} guide spoke {{blank}} to the nervous visitors, who appreciated her {{blank}}.",
+      "prompt": "Use the form of each word that fits its blank. 1. friendly · 2. kindness · 3. friendliness",
+      "sentence": "The {{blank}} guide spoke {{blank}} to a worried visitor, who later wrote a note praising her {{blank}}.",
       "blanks": [
         [
           "friendly"
@@ -76,17 +76,17 @@ export const quiz = {
       "skills": [
         "english.vocabulary.personal-qualities"
       ],
-      "prompt": "Use the form of each word that fits its blank. 1. patient · 2. calmness · 3. patiently",
-      "sentence": "The {{blank}} coach explained the rules {{blank}} and showed great {{blank}} when the players asked to hear them again.",
+      "prompt": "Use the form of each word that fits its blank. 1. patience · 2. patiently · 3. calm",
+      "sentence": "The {{blank}} coach answered every question, and her {{blank}} helped the players stay {{blank}} when they struggled with the drill.",
       "blanks": [
         [
           "patient"
         ],
         [
-          "calmly"
+          "patience"
         ],
         [
-          "patience"
+          "calm"
         ]
       ]
     },
@@ -97,8 +97,8 @@ export const quiz = {
       "skills": [
         "english.vocabulary.personal-qualities"
       ],
-      "prompt": "Use the form of each word that fits its blank. 1. bravely · 2. bravely · 3. patience",
-      "sentence": "The {{blank}} firefighter received an award for her {{blank}} after she stayed with a trapped child and waited {{blank}} for help to arrive.",
+      "prompt": "Use the form of each word that fits its blank. 1. brave · 2. bravely · 3. calmness",
+      "sentence": "The {{blank}} firefighter received a medal for her {{blank}} after she led two people out of a burning building and {{blank}} called for help.",
       "blanks": [
         [
           "brave"
@@ -107,7 +107,7 @@ export const quiz = {
           "bravery"
         ],
         [
-          "patiently"
+          "calmly"
         ]
       ]
     },
@@ -118,17 +118,17 @@ export const quiz = {
       "skills": [
         "english.vocabulary.personal-qualities"
       ],
-      "prompt": "Use the form of each word that fits its blank. 1. brilliant · 2. brilliantly · 3. intelligently",
-      "sentence": "A {{blank}} student answered the hardest questions {{blank}}, and the judges praised the {{blank}} of her reasoning.",
+      "prompt": "Use the form of each word that fits its blank. 1. brilliant · 2. brilliance · 3. confidence",
+      "sentence": "The judges praised the {{blank}} of the winning design, and the {{blank}} student who made it answered their questions {{blank}}.",
       "blanks": [
-        [
-          "brilliant"
-        ],
         [
           "brilliance"
         ],
         [
-          "intelligently"
+          "brilliant"
+        ],
+        [
+          "confidently"
         ]
       ]
     },
@@ -139,17 +139,17 @@ export const quiz = {
       "skills": [
         "english.vocabulary.personal-qualities"
       ],
-      "prompt": "Use the form of each word that fits its blank. 1. calmness · 2. calmly · 3. nervously",
-      "sentence": "Ben laughed {{blank}} at first, but the {{blank}} doctor’s {{blank}} soon helped him relax.",
+      "prompt": "Use the form of each word that fits its blank. 1. nervous · 2. calm · 3. confidence",
+      "sentence": "Ben laughed {{blank}} before the interview, but the interviewer’s {{blank}} helped him relax and sound more {{blank}}.",
       "blanks": [
         [
-          "calm"
+          "nervously"
         ],
         [
           "calmness"
         ],
         [
-          "nervously"
+          "confident"
         ]
       ]
     },
@@ -160,14 +160,14 @@ export const quiz = {
       "skills": [
         "english.vocabulary.personal-qualities"
       ],
-      "prompt": "Use the form of each word that fits its blank. 1. clever · 2. cleverly · 3. creative",
-      "sentence": "The team worked {{blank}} to find a {{blank}} solution, and the judges praised the {{blank}} of their design.",
+      "prompt": "Use the form of each word that fits its blank. 1. clever · 2. cleverly · 3. creativity",
+      "sentence": "The judges praised the {{blank}} of the design, and a {{blank}} student showed them how to reuse the scraps {{blank}}.",
       "blanks": [
         [
-          "clever"
+          "cleverness"
         ],
         [
-          "cleverness"
+          "clever"
         ],
         [
           "creatively"
@@ -181,17 +181,17 @@ export const quiz = {
       "skills": [
         "english.vocabulary.personal-qualities"
       ],
-      "prompt": "Use the form of each word that fits its blank. 1. confidently · 2. confident · 3. polite",
-      "sentence": "Rosa felt more {{blank}} after the rehearsal, so she raised her hand and {{blank}} explained what had given her the {{blank}} to speak.",
+      "prompt": "Use the form of each word that fits its blank. 1. confident · 2. politeness · 3. confidently",
+      "sentence": "Rosa felt more {{blank}} after the rehearsal, so she {{blank}} asked for another chance to speak and thanked her teacher for helping her build her {{blank}}.",
       "blanks": [
         [
           "confident"
         ],
         [
-          "confidence"
+          "politely"
         ],
         [
-          "politely"
+          "confidence"
         ]
       ]
     },
@@ -244,17 +244,17 @@ export const quiz = {
       "skills": [
         "english.vocabulary.personal-qualities"
       ],
-      "prompt": "Use the form of each word that fits its blank. 1. generously · 2. politely · 3. generous",
-      "sentence": "The {{blank}} family donated a set of books, and our teacher {{blank}} asked if they would accept a card as thanks for their {{blank}}.",
+      "prompt": "Use the form of each word that fits its blank. 1. generosity · 2. generous · 3. polite",
+      "sentence": "Our {{blank}} neighbors lent us their van, and my parents thanked them for their {{blank}} by inviting them to dinner, which they {{blank}} declined.",
       "blanks": [
         [
           "generous"
         ],
         [
-          "politely"
+          "generosity"
         ],
         [
-          "generosity"
+          "politely"
         ]
       ]
     },
@@ -265,17 +265,17 @@ export const quiz = {
       "skills": [
         "english.vocabulary.personal-qualities"
       ],
-      "prompt": "Use the form of each word that fits its blank. 1. importance · 2. important · 3. passion",
-      "sentence": "The speaker talked {{blank}} about why the park was {{blank}} and stressed the {{blank}} of keeping it open.",
+      "prompt": "Use the form of each word that fits its blank. 1. passion · 2. importance · 3. important",
+      "sentence": "The speaker talked {{blank}} about the park and explained why it was {{blank}} to protect it before people forgot its historical {{blank}}.",
       "blanks": [
+        [
+          "passionately"
+        ],
         [
           "important"
         ],
         [
           "importance"
-        ],
-        [
-          "passionately"
         ]
       ]
     },
@@ -286,8 +286,8 @@ export const quiz = {
       "skills": [
         "english.vocabulary.personal-qualities"
       ],
-      "prompt": "Use the form of each word that fits its blank. 1. intelligently · 2. intelligent · 3. sadly",
-      "sentence": "The {{blank}} child had the {{blank}} to solve the puzzle but {{blank}} admitted that she had run out of time.",
+      "prompt": "Use the form of each word that fits its blank. 1. intelligence · 2. intelligently · 3. patience",
+      "sentence": "The {{blank}} detective spotted a clue that everyone else had missed, but she knew it would take more than {{blank}} to solve the case, so she waited {{blank}} for the lab results.",
       "blanks": [
         [
           "intelligent"
@@ -296,7 +296,7 @@ export const quiz = {
           "intelligence"
         ],
         [
-          "sadly"
+          "patiently"
         ]
       ]
     },
@@ -307,17 +307,17 @@ export const quiz = {
       "skills": [
         "english.vocabulary.personal-qualities"
       ],
-      "prompt": "Use the form of each word that fits its blank. 1. kindness · 2. kindly · 3. brave",
+      "prompt": "Use the form of each word that fits its blank. 1. kindly · 2. bravely · 3. kind",
       "sentence": "The {{blank}} nurse praised the child for sitting {{blank}} through the injection, and his parents thanked her for her {{blank}}.",
       "blanks": [
         [
           "kind"
         ],
         [
-          "kindness"
+          "bravely"
         ],
         [
-          "bravely"
+          "kindness"
         ]
       ]
     },
@@ -391,17 +391,17 @@ export const quiz = {
       "skills": [
         "english.vocabulary.personal-qualities"
       ],
-      "prompt": "Use the form of each word that fits its blank. 1. polite · 2. politely · 3. proudly",
+      "prompt": "Use the form of each word that fits its blank. 1. politeness · 2. proud · 3. polite",
       "sentence": "The {{blank}} student thanked the judges for their time, and her teacher {{blank}} noted that her {{blank}} had made a good impression.",
       "blanks": [
         [
           "polite"
         ],
         [
-          "politeness"
+          "proudly"
         ],
         [
-          "proudly"
+          "politeness"
         ]
       ]
     },
@@ -454,8 +454,8 @@ export const quiz = {
       "skills": [
         "english.vocabulary.personal-qualities"
       ],
-      "prompt": "Use the form of each word that fits its blank. 1. sadly · 2. sadness · 3. confidently",
-      "sentence": "Milo looked {{blank}} and spoke openly about his {{blank}} when a friend moved away, but he said {{blank}} that they would keep in touch.",
+      "prompt": "Use the form of each word that fits its blank. 1. sad · 2. sad · 3. positivity",
+      "sentence": "Milo was {{blank}} when his friend moved away, but some of his {{blank}} lifted after she spoke {{blank}} about visiting during the holidays.",
       "blanks": [
         [
           "sad"
@@ -464,7 +464,7 @@ export const quiz = {
           "sadness"
         ],
         [
-          "confidently"
+          "positively"
         ]
       ]
     },
@@ -496,8 +496,8 @@ export const quiz = {
       "skills": [
         "english.vocabulary.personal-qualities"
       ],
-      "prompt": "Use the form of each word that fits its blank. 1. toughness · 2. toughness · 3. calmness",
-      "sentence": "The {{blank}} runner showed real {{blank}} when it started raining and {{blank}} adjusted her pace to finish the race.",
+      "prompt": "Use the form of each word that fits its blank. 1. toughness · 2. tough · 3. calmness",
+      "sentence": "The last mile was {{blank}}, but the runner showed real {{blank}} by finishing in heavy rain and spoke {{blank}} about it afterward.",
       "blanks": [
         [
           "tough"
