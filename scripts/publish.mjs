@@ -5,7 +5,7 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { root, listSets } from './lib/content.mjs';
 const { values } = parseArgs({ options: { 'dry-run': { type: 'boolean', default: false } } });
-const run=(cmd,args,cwd=root)=>execFileSync(cmd,args,{cwd,stdio:'inherit'});
+const run=(cmd,args,cwd=root)=>execFileSync(cmd==='npm'&&process.platform==='win32'?'npm.cmd':cmd,args,{cwd,stdio:'inherit',shell:cmd==='npm'&&process.platform==='win32'});
 const git=['-c','credential.helper=','-c','credential.helper=!gh auth git-credential'];
 // Refuse to publish uncommitted source or scaffold questions.
 const status=execFileSync('git',['status','--porcelain','--','app','content','scripts','package.json','package-lock.json'],{cwd:root,encoding:'utf8'});
