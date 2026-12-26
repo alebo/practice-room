@@ -11,7 +11,8 @@ const git=['-c','credential.helper=','-c','credential.helper=!gh auth git-creden
 const status=execFileSync('git',['status','--porcelain','--','app','content','scripts','package.json','package-lock.json'],{cwd:root,encoding:'utf8'});
 if(status.trim()) throw new Error('Commit app, content, and publishing changes before publishing.');
 for(const {quiz} of await listSets()) if(/Frage ergänzen|Antwort ergänzen|Alternative ergänzen/.test(JSON.stringify(quiz))) throw new Error('Replace all scaffold placeholders before publishing.');
-run('npm',['test']);
+const testFiles=(await readdir(path.join(root,'tests'))).filter(file=>file.endsWith('.test.mjs')).sort().map(file=>path.join('tests',file));
+run('node',['--test',...testFiles]);
 run('node',['scripts/build.mjs']);
 if (values['dry-run']) {
   console.log('Dry run complete. Validated committed source and built dist/. No remote changes made.');
