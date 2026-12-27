@@ -178,3 +178,17 @@ test('shared quiz passage validates and round-trips through reports', () => {
   const imported = parseReport(report, withPassage);
   assert.equal(Object.keys(imported).length, withPassage.questions.length);
 });
+
+test('shuffleQuestions false preserves authored question order across attempts and retries', () => {
+  const fixed = { ...quiz, shuffleQuestions: false };
+  validateQuiz(fixed);
+  assert.throws(() => validateQuiz({ ...quiz, shuffleQuestions: 'no' }), /Ungültige Fragenreihenfolge/);
+  const expectedOrder = fixed.questions.map(q => q.id);
+  for (let i = 0; i < 5; i++) {
+    assert.deepEqual(createAttempt(fixed).order, expectedOrder);
+  }
+  const missedIds = [fixed.questions[0].id, fixed.questions[3].id];
+  for (let i = 0; i < 5; i++) {
+    assert.deepEqual(createAttempt(fixed, missedIds, 'missed').order, missedIds);
+  }
+});

@@ -265,6 +265,7 @@ test('back navigation preserves FRQ drafts, edits, and locked MCQs across reload
 test('shared passage renders above the question prompt on MCQ and FRQ cards', async ({page}) => {
   const withPassage = {
     ...quiz,
+    shuffleQuestions: false,
     passage: {
       title: 'Im Nachtzug: Rätsel um Wagen 4',
       text: 'Einleitungssatz.\n1. Erster Satz.\n2. Zweiter Satz.'
@@ -280,6 +281,7 @@ test('shared passage renders above the question prompt on MCQ and FRQ cards', as
   const titleBox = page.locator('#view-title');
   await expect(passageBox).toContainText('Im Nachtzug: Rätsel um Wagen 4');
   await expect(passageBox).toContainText('1. Erster Satz.');
+  await expect(titleBox).toHaveText(quiz.questions[0].prompt);
   const pRect = await passageBox.boundingBox();
   const qRect = await titleBox.boundingBox();
   expect(pRect.y + pRect.height).toBeLessThanOrEqual(qRect.y);
