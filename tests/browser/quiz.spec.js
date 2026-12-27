@@ -144,7 +144,7 @@ test('FRQ drafts, skipped answers, edits, copying, fallback and original report 
   await expect(page.locator('.response-status').last()).toHaveText('Nicht beantwortet');
   await page.getByRole('button',{name:'Als Text kopieren',exact:true}).click();
   await expect(page.locator('#copy-status')).toContainText('Bericht kopiert');
-  let copied=await page.evaluate(()=>navigator.clipboard.readText());
+  let copied=(await page.evaluate(()=>navigator.clipboard.readText())).replace(/\r\n/g,'\n');
   expect(copied).toContain(text); expect(copied).toContain('Nicht beantwortet');
   expect(copied).toContain('4 von 5'); expect(copied).toContain('Gewählt:');
   const editor=page.locator('[data-frq]').first();
@@ -167,7 +167,7 @@ test('FRQ drafts, skipped answers, edits, copying, fallback and original report 
   await expect(page.locator('.retry-result')).toContainText('1 / 1');
   await page.getByRole('button',{name:'Als Text kopieren',exact:true}).click();
   await expect(page.locator('#copy-status')).toContainText('Bericht kopiert');
-  copied=await page.evaluate(()=>navigator.clipboard.readText());
+  copied=(await page.evaluate(()=>navigator.clipboard.readText())).replace(/\r\n/g,'\n');
   expect(copied).toContain('4 von 5'); expect(copied).toContain('Ergänzung'); expect(copied).toContain('Nachgetragen');
   await page.evaluate(()=>{navigator.clipboard.writeText=async()=>{throw new Error('denied');};});
   await page.getByRole('button',{name:'Als Text kopieren',exact:true}).click();
@@ -260,4 +260,28 @@ test('back navigation preserves FRQ drafts, edits, and locked MCQs across reload
   await page.getByRole('button',{name:'Ergebnis ansehen',exact:true}).click();
   await expect(page.locator('[data-frq]').first()).toHaveValue('Edited first response');
   await expect(page.locator('[data-frq]').last()).toHaveValue('Second draft');
+});
+
+test('shared passage renders above the question prompt on MCQ and FRQ cards', async ({page}) => {
+  const withPassage = {
+    ...quiz,
+    passage: {
+      title: 'Im Nachtzug: Rätsel um Wagen 4',
+      text: 'Einleitungssatz.\n1. Erster Satz.\n2. Zweiter Satz.'
+    }
+  };
+  await page.route('**/questions.js*', route => route.fulfill({
+    contentType: 'text/javascript',
+    body: `export const quiz = ${JSON.stringify(withPassage)};`
+  }));
+  await page.setViewportSize({width: 320, height: 812});
+  await page.goto('/');
+  const passageBox = page.locator('.question-card .passage');
+  const titleBox = page.locator('#view-title');
+  await expect(passageBox).toContainText('Im Nachtzug: Rätsel um Wagen 4');
+  await expect(passageBox).toContainText('1. Erster Satz.');
+  const pRect = await passageBox.boundingBox();
+  const qRect = await titleBox.boundingBox();
+  expect(pRect.y + pRect.height).toBeLessThanOrEqual(qRect.y);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

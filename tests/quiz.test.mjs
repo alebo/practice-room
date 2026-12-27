@@ -160,3 +160,21 @@ test('inline blanks validate, score and round-trip alongside existing question t
     ['correct', 'incorrect', 'unanswered'], ['correct', 'correct', 'correct']
   ]);
 });
+
+test('shared quiz passage validates and round-trips through reports', () => {
+  const withPassage = {
+    ...quiz,
+    passage: {
+      title: 'Im Nachtzug: Rätsel um Wagen 4',
+      text: '1. Erster Satz des Lesetextes.\n2. Zweiter Satz des Lesetextes.'
+    }
+  };
+  validateQuiz(withPassage);
+  assert.throws(() => validateQuiz({ ...quiz, passage: { title: 'Leer', text: '   ' } }), /Ungültiger Lesetext/);
+  assert.throws(() => validateQuiz({ ...quiz, passage: 'string' }), /Ungültiger Lesetext/);
+  const attempt = completed(withPassage);
+  const report = buildReport(withPassage, attempt, 'https://example.org/test/');
+  assert.ok(report.includes('TEXTGRUNDLAGE\nIm Nachtzug: Rätsel um Wagen 4\n1. Erster Satz des Lesetextes.'));
+  const imported = parseReport(report, withPassage);
+  assert.equal(Object.keys(imported).length, withPassage.questions.length);
+});

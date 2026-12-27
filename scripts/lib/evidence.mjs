@@ -1,4 +1,4 @@
-import { isCorrect, isFRQ, isCloze, validClozeResponses, blankResults, clozeReportLines, clozeReportHeading, frqReportHeading } from '../../app/quiz.js';
+import { isCorrect, isFRQ, isCloze, validClozeResponses, blankResults, clozeReportLines, clozeReportHeading, frqReportHeading, passageLines } from '../../app/quiz.js';
 const escapeRegex = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 function optionIds(text, options) {
   const solutions=[];
@@ -18,27 +18,34 @@ function optionIds(text, options) {
 export function parseReport(raw, quiz) {
   const text=raw.replace(/\r\n/g,'\n');
   if(!text.startsWith(`${quiz.label}\nTest: ${quiz.title}\nTestversion: ${quiz.version}\n`)) throw new Error('Report title, label, or version does not match the selected exercise. Use its original quiz version.');
+  const sectionOffsets=['\nMULTIPLE-CHOICE-ANTWORTEN\n',`\n${clozeReportHeading}\n`,`\n${frqReportHeading}\n`].map(h=>text.indexOf(h)).filter(i=>i>=0);
+  const searchStart=sectionOffsets.length ? Math.min(...sectionOffsets) : 0;
+  const body=text.slice(searchStart);
   const starts=[];
   for(const q of quiz.questions) {
     const descriptions = [
+      q.passage && `Textgrundlage:\n${passageLines(q.passage).join('\n')}\n`,
       q.image && `Bildbeschreibung: ${q.image.alt}\n`,
       q.mermaid && `Diagrammbeschreibung: ${q.diagramDescription || 'Siehe Testlink.'}\n`
     ].filter(Boolean).join('');
     const sentence = isCloze(q)
       ? `(?=\n${escapeRegex(descriptions + q.sentence.replaceAll('{{blank}}', '___'))}$)`
       : '';
-    const matches=[...text.matchAll(new RegExp(`^\\d+\\. ${escapeRegex(q.prompt)}$${sentence}`,'gm'))];
+    const matches=[...body.matchAll(new RegExp(`^\\d+\\. ${escapeRegex(q.prompt)}$${sentence}`,'gm'))];
     if(matches.length!==1) throw new Error(`Missing or ambiguous question in report: ${q.id}`);
-    starts.push({q,index:matches[0].index,bodyStart:matches[0].index+matches[0][0].length+1});
+    const matchIndex=searchStart+matches[0].index;
+    starts.push({q,index:matchIndex,bodyStart:matchIndex+matches[0][0].length+1});
   }
   starts.sort((a,b)=>a.index-b.index);
   const answers={};
   starts.forEach(({q,bodyStart},index)=>{
     let block=text.slice(bodyStart,starts[index+1]?.index ?? text.length).trimEnd();
     if(isFRQ(q)) {
-      const marker=block.startsWith('Antwort:\n') ? 0 : block.indexOf('\nAntwort:\n')+1;
-      if(marker<0 || !block.slice(marker).startsWith('Antwort:\n')) throw new Error(`Missing response field: ${q.id}`);
-      const response=block.slice(marker+'Antwort:\n'.length);
+      const prefix=q.passage ? `Textgrundlage:\n${passageLines(q.passage).join('\n')}\n` : '';
+      const rest=prefix && block.startsWith(prefix) ? block.slice(prefix.length) : block;
+      const marker=rest.startsWith('Antwort:\n') ? 0 : rest.indexOf('\nAntwort:\n')+1;
+      if(marker<0 || !rest.slice(marker).startsWith('Antwort:\n')) throw new Error(`Missing response field: ${q.id}`);
+      const response=rest.slice(marker+'Antwort:\n'.length);
       answers[q.id]={type:'frq',text:response==='Nicht beantwortet'?'':response,assessment:'unreviewed'};
     } else if (isCloze(q)) {
       block = block.split(`\n${frqReportHeading}`)[0].trimEnd();

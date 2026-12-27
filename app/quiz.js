@@ -64,11 +64,19 @@ export function createAttempt(quiz, ids = quiz.questions.map(q => q.id), mode = 
     optionOrder: Object.fromEntries(quiz.questions.filter(q => questionType(q) === 'mcq').map(q => [q.id, shuffle(q.options.map(o => o.id))])),
     answers: {}, index: 0, done: false };
 }
+const validPassage = passage => passage === undefined || (
+  Boolean(passage) && typeof passage === 'object' && !Array.isArray(passage) &&
+  (passage.title === undefined || (typeof passage.title === 'string' && Boolean(passage.title.trim()))) &&
+  typeof passage.text === 'string' && Boolean(passage.text.trim())
+);
+export const passageLines = passage => passage ? [...(passage.title ? [passage.title] : []), passage.text] : [];
 export function validateQuiz(quiz) {
   const ids = new Set();
+  if (!validPassage(quiz.passage)) throw new Error('Ungültiger Lesetext.');
   if (!quiz.questions.length) throw new Error('Der Test enthält keine Fragen.');
   for (const q of quiz.questions) {
     if (!q.id || ids.has(q.id) || !q.prompt || !questionTypes.includes(questionType(q))) throw new Error('Ungültige Frage: ' + q.id);
+    if (!validPassage(q.passage)) throw new Error('Ungültiger Lesetext: ' + q.id);
     if (isCloze(q)) {
       if (typeof q.sentence !== 'string' || !Array.isArray(q.blanks) || !q.blanks.length ||
           clozeParts(q).length !== q.blanks.length + 1 ||
@@ -139,7 +147,7 @@ export function buildReport(quiz, attempt, url) {
   const score = mcqSummary(quiz, full);
   const clozeRounds = clozeRetryRounds(quiz, attempt);
   const mcqNote = clozeRounds.length ? 'Ein Punkt pro vollständig richtiger MCQ-Antwort im ersten Versuch.' : 'Ein Punkt pro vollständig richtiger Antwort. Wiederholungen sind nicht enthalten.';
-  const lines = [quiz.label, `Test: ${quiz.title}`, `Testversion: ${quiz.version}`, `Link: ${url}`, '', 'MCQ – ursprünglicher vollständiger Versuch', `Ergebnis: ${score.correct} von ${score.total} richtig${score.total ? ` (${Math.round(score.correct / score.total * 100)} %)` : ''}`, mcqNote, ''];
+  const lines = [quiz.label, `Test: ${quiz.title}`, `Testversion: ${quiz.version}`, `Link: ${url}`, ...(quiz.passage ? ['', 'TEXTGRUNDLAGE', ...passageLines(quiz.passage)] : []), '', 'MCQ – ursprünglicher vollständiger Versuch', `Ergebnis: ${score.correct} von ${score.total} richtig${score.total ? ` (${Math.round(score.correct / score.total * 100)} %)` : ''}`, mcqNote, ''];
   for (const type of questionTypes) {
     const ids = full.order.filter(id => questionType(quiz.questions.find(q => q.id === id)) === type);
     if (type === 'cloze' && !ids.length) continue;
@@ -148,6 +156,7 @@ export function buildReport(quiz, attempt, url) {
     ids.forEach((id, index) => {
       const q = quiz.questions.find(q => q.id === id), a = full.answers[id];
       lines.push(`${index + 1}. ${q.prompt}`);
+      if (q.passage) lines.push('Textgrundlage:', ...passageLines(q.passage));
       if (q.image) lines.push(`Bildbeschreibung: ${q.image.alt}`);
       if (q.mermaid) lines.push(`Diagrammbeschreibung: ${q.diagramDescription || 'Siehe Testlink.'}`);
       if (isFRQ(q)) lines.push('Antwort:', a?.text.trim() ? a.text : 'Nicht beantwortet');
