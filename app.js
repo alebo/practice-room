@@ -3,9 +3,9 @@ const refreshToken = new URL(location.href).searchParams.get('refresh');
 if (refreshToken) questionURL.searchParams.set('refresh', refreshToken);
 const { quiz: publishedQuiz } = await import(questionURL.href);
 let quiz = publishedQuiz;
-import { restoreSavedAttempt, serializeAttempt } from './storage.js?v=648be10e2e9e';
+import { restoreSavedAttempt, serializeAttempt } from './storage.js?v=716a532f9df9';
 import { createShare } from './privatebin.js?v=04d0379024ec';
-import { createAttempt, isCorrect, validateQuiz, isFRQ, isCloze, clozeParts, blankResults, blankLabels, mcqSummary, clozeSummary, clozeRetryRounds, clozeQuestionRetries, clozeMissCounts, buildReport } from './quiz.js?v=c93c1f7f54c4';
+import { createAttempt, isCorrect, validateQuiz, isFRQ, isCloze, clozeParts, blankResults, blankLabels, mcqSummary, clozeSummary, clozeRetryRounds, clozeQuestionRetries, clozeMissCounts, buildReport } from './quiz.js?v=f3783212e210';
 const app = document.querySelector('#app');
 const latestNavigation = document.querySelector('.latest-navigation');
 // Browsers may restore a previous select value independently of the loaded page.

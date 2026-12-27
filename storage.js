@@ -1,4 +1,4 @@
-import { clozeRetryRounds, createAttempt, validAttempt, validateQuiz } from './quiz.js?v=c93c1f7f54c4';
+import { clozeRetryRounds, createAttempt, validAttempt, validateQuiz } from './quiz.js?v=f3783212e210';
 
 // Keep the public quiz separate from the snapshot used by an existing attempt.
 // Unknown or incompatible saved data must never be silently replaced.

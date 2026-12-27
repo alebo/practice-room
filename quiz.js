@@ -59,8 +59,9 @@ export function isCorrect(question, selected) {
 }
 export function createAttempt(quiz, ids = quiz.questions.map(q => q.id), mode = 'all') {
   const questions = ids.map(id => quiz.questions.find(q => q.id === id));
+  const orderGroup = items => quiz.shuffleQuestions === false ? items : shuffle(items);
   return { version: quiz.version, mode,
-    order: questionTypes.flatMap(type => shuffle(questions.filter(q => questionType(q) === type))).map(q => q.id),
+    order: questionTypes.flatMap(type => orderGroup(questions.filter(q => questionType(q) === type))).map(q => q.id),
     optionOrder: Object.fromEntries(quiz.questions.filter(q => questionType(q) === 'mcq').map(q => [q.id, shuffle(q.options.map(o => o.id))])),
     answers: {}, index: 0, done: false };
 }
@@ -73,6 +74,7 @@ export const passageLines = passage => passage ? [...(passage.title ? [passage.t
 export function validateQuiz(quiz) {
   const ids = new Set();
   if (!validPassage(quiz.passage)) throw new Error('Ungültiger Lesetext.');
+  if (quiz.shuffleQuestions !== undefined && typeof quiz.shuffleQuestions !== 'boolean') throw new Error('Ungültige Fragenreihenfolge.');
   if (!quiz.questions.length) throw new Error('Der Test enthält keine Fragen.');
   for (const q of quiz.questions) {
     if (!q.id || ids.has(q.id) || !q.prompt || !questionTypes.includes(questionType(q))) throw new Error('Ungültige Frage: ' + q.id);
