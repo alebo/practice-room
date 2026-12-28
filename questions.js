@@ -1,311 +1,290 @@
 export const quiz = {
-  "id": "german-grade-8-2027-01-001-subject-and-object-clauses",
-  "version": 2,
-  "shuffleQuestions": false,
+  "id": "german-grade-8-2027-01-002-relative-and-adverbial-clauses",
+  "version": 1,
   "language": "de",
-  "title": "Subjekt- und Objektsätze am Text untersuchen und umformen",
-  "subtitle": "Lies den gemeinsamen Reisebericht über jeder Frage: Prüfe die Sätze auf Subjekt- und Objektsätze, wandle Subjektsätze in Hauptsätze um und formuliere umständliche Nominalgruppen zu Satzgefügen um.",
-  "label": "Deutsch · Klasse 8 · Übung 1",
-  "passage": {
-    "title": "Im Nachtzug: Rätsel um Wagen 4",
-    "text": "In Hamburg stiegen wir am Freitagabend in einen Nachtzug nach Basel ein.\n1. Kurz nach der Abfahrt teilte der Zugchef über Lautsprecher mit, dass Wagen 4 leider komplett fehlte.\n2. Warum niemand den fehlenden Wagen schon am Bahnsteig bemerkt hatte, blieb uns allen rätselhaft.\n3. Im Speisewagen erwähnte eine Schaffnerin dann eine kurzfristige Gleisänderung und ein falsches Rangiermanöver.\n4. Die auf ein freies Abteil Hoffenden wurden im engen Gang jedoch enttäuscht.\n5. Später berichtete der Zugchef den Reisenden von einer gründlichen Suche nach dem Schlafwagen.\n6. Offenbar rollte der Wagen, den man versehentlich falsch angekuppelt hatte, gerade Richtung Kopenhagen.\n7. Wann unser Gepäck aus Dänemark zurückkehrt, stand in dieser Nacht noch nicht fest.\n8. Die im kalten Flur Wartenden erhielten gegen Mitternacht heißen Tee und eine Decke.\n9. Am Morgen versprach eine Bahnsprecherin allen Betroffenen die kostenlose Nachsendung der Koffer.\n10. Ob die Bahn auch den vollen Fahrpreis erstattet, erfahren wir erst nächste Woche."
-  },
+  "title": "Relativsätze und Adverbialsätze sicher anwenden",
+  "subtitle": "13 Übungen (4 Multiple Choice, 5 Lückentexte, 4 freie Aufgaben): Relativpronomen mit Präposition, alle neun Adverbialsatzarten, Frageproben, Grund/Folge/Ziel sowie tempusgerechte Umformungen zwischen Wortgruppe und Nebensatz.",
+  "label": "Deutsch · Klasse 8 · Übung 2",
   "questions": [
     {
-      "id": "ger2701-001-2c-scan-sentences-1-to-5",
+      "id": "ger2701-002-mcq-relative-clause-anatomy",
       "type": "mcq",
-      "topic": "Text auf Subjekt- und Objektsätze prüfen (2c)",
+      "topic": "Relativsatz bestimmen",
       "skills": [
-        "subordinate.identify-subject-and-object-clauses"
+        "relative.identify-pronoun-and-preposition",
+        "relative.antecedent"
       ],
-      "prompt": "Prüfe die Sätze 1 bis 5 des Textes: Welche dieser fünf Sätze enthalten einen Subjektsatz oder einen Objektsatz?",
-      "options": [
-        {
-          "id": "s1",
-          "text": "Satz 1"
-        },
-        {
-          "id": "s2",
-          "text": "Satz 2"
-        },
-        {
-          "id": "s3",
-          "text": "Satz 3"
-        },
-        {
-          "id": "s4",
-          "text": "Satz 4"
-        },
-        {
-          "id": "s5",
-          "text": "Satz 5"
-        }
-      ],
-      "correct": [
-        "s1",
-        "s2"
-      ],
-      "explanation": "Satz 1 enthält einen nachgestellten Objektsatz („…, dass Wagen 4 leider komplett fehlte“) und Satz 2 einen vorangestellten Subjektsatz („Warum niemand den fehlenden Wagen schon am Bahnsteig bemerkt hatte, …“). Die Sätze 3, 4 und 5 besitzen jeweils nur ein einziges gebeugtes Verb („erwähnte“, „wurden“, „berichtete“) und sind einfache Hauptsätze ohne Nebensatz."
-    },
-    {
-      "id": "ger2701-001-2c-exclude-relative-clause-s6",
-      "type": "mcq",
-      "topic": "Subjekt-/Objektsätze abgrenzen (2c)",
-      "skills": [
-        "subordinate.identify-subject-and-object-clauses",
-        "subordinate.relative-vs-argument-clause"
-      ],
-      "prompt": "Satz 6 enthält ebenfalls einen eingeschobenen Nebensatz („…, den man versehentlich falsch angekuppelt hatte, …“). Warum gehört dieser Nebensatz weder zu den Subjektsätzen noch zu den Objektsätzen?",
+      "prompt": "Untersuche das Satzgefüge: „Der Turm, auf dem die Wetterstation steht, bietet einen weiten Blick.“ Welche Bestimmung trifft genau zu?",
       "options": [
         {
           "id": "a",
-          "text": "Weil er kein eigenes Satzglied (Subjekt oder Objekt) des Hauptsatzes bildet, sondern als Relativsatz / Attributsatz das vorausgehende Bezugswort „Wagen“ näher erklärt."
+          "text": "Es ist ein eingeschobener Relativsatz / Attributsatz. Bezugswort ist „Turm“, „auf“ ist die Präposition und „dem“ ist das Relativpronomen."
         },
         {
           "id": "b",
-          "text": "Weil eingeschobene Nebensätze zwischen zwei Kommas im Deutschen grundsätzlich keine Gliedsätze oder Attributsätze sein können."
+          "text": "Es ist ein Relativsatz. Bezugswort ist „Turm“ und „auf dem“ bildet zusammen das Relativpronomen."
         },
         {
           "id": "c",
-          "text": "Weil er kein gebeugtes Verb enthält und deshalb eine satzwertige Partizipgruppe ist."
+          "text": "Es ist ein Lokalsatz, weil „auf dem“ einen Ort beschreibt; ein Bezugswort gibt es nicht."
         },
         {
           "id": "d",
-          "text": "Weil er den Grund für die Fahrt nach Kopenhagen angibt und daher ein Kausalsatz ist."
+          "text": "Es ist ein Relativsatz mit dem Bezugswort „Wetterstation“ und dem Relativpronomen „dem“."
         }
       ],
       "correct": [
         "a"
       ],
-      "explanation": "Subjekt des Hauptsatzes in Satz 6 ist bereits „der Wagen“ (Wer oder was rollte Richtung Kopenhagen?). Der mit dem Relativpronomen „den“ eingeleitete Nebensatz erklärt lediglich das Bezugswort „Wagen“ näher und übernimmt damit die Funktion eines Attributs (Relativsatz / Attributsatz)."
+      "explanation": "Der eingeschobene Nebensatz erläutert das vorausgehende Nomen „Turm“ (Bezugswort). „auf“ ist eine Präposition vor dem eigentlichen Relativpronomen „dem“ – das Komma steht immer vor der Präposition."
     },
     {
-      "id": "ger2701-001-2c-fronted-object-clause-s10",
+      "id": "ger2701-002-mcq-adverbial-types-and-probes",
       "type": "mcq",
-      "topic": "Nebensatzart mit Frageprobe prüfen (2c)",
+      "topic": "Adverbialsatzarten und Frageproben",
       "skills": [
-        "subordinate.identify-subject-and-object-clauses",
-        "subordinate.question-probe"
+        "adverbial.classify-types",
+        "adverbial.question-probe"
       ],
-      "prompt": "Prüfe Satz 10 des Textes mithilfe der Frageprobe: Um welche Nebensatzart handelt es sich bei dem vorangestellten Nebensatz („Ob die Bahn auch den vollen Fahrpreis erstattet, …“) und warum?",
+      "prompt": "Bei welchen der folgenden Sätze stimmen Nebensatzart und Frageprobe genau?",
       "options": [
         {
           "id": "a",
-          "text": "Es ist ein Objektsatz, denn „wir“ ist bereits das Subjekt des Hauptsatzes, und der Nebensatz antwortet auf die Frage: „Wen oder was (bzw. Was) erfahren wir erst nächste Woche?“"
+          "text": "„Es war bereits dunkel, sodass wir die Karte kaum noch lesen konnten.“ → Konsekutivsatz (Mit welcher Folge …?)"
         },
         {
           "id": "b",
-          "text": "Es ist ein Subjektsatz, weil jeder Nebensatz, der am Satzanfang vor dem Hauptsatz steht, automatisch die Rolle des Subjekts übernimmt."
+          "text": "„Lukas fand den Ausgang, indem er den grünen Pfeilen folgte.“ → Modalsatz (Wie …?)"
         },
         {
           "id": "c",
-          "text": "Es ist ein Konditionalsatz, weil das Einleitewort „ob“ eine Bedingung für die Erstattung des Fahrpreises nennt."
+          "text": "„Obwohl der Pfad matschig war, wanderten wir weiter.“ → Kausalsatz (Warum …?)"
         },
         {
           "id": "d",
-          "text": "Es ist ein Temporalsatz, weil im Hauptsatz der Zeitpunkt „erst nächste Woche“ genannt wird."
+          "text": "„Am Samstag war das Bad überfüllt, wohingegen es am Dienstag fast leer war.“ → Temporalsatz (Wann …?)"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": "„sodass“ leitet einen Konsekutivsatz (Folge: Mit welcher Folge?) und „indem“ einen Modalsatz (Art und Weise/Mittel: Wie?) ein. „Obwohl“ bildet einen Konzessivsatz (Trotz welcher Umstände?) und „wohingegen“ einen Adversativsatz (Was passiert im Gegensatz zu …?)."
+    },
+    {
+      "id": "ger2701-002-mcq-cause-result-purpose-waehrend",
+      "type": "mcq",
+      "topic": "Grund, Folge, Ziel und „während“",
+      "skills": [
+        "adverbial.cause-result-purpose",
+        "adverbial.waehrend-dual-role"
+      ],
+      "prompt": "Welche Aussagen über die genaue Adverbialsatzart sind richtig?",
+      "options": [
+        {
+          "id": "a",
+          "text": "„Die Straße ist vereist, sodass der Bus langsamer fährt.“ → Konsekutivsatz (Folge)"
+        },
+        {
+          "id": "b",
+          "text": "„Die Klasse nimmt eine Abkürzung, damit sie den Zug noch erreicht.“ → Finalsatz (Ziel/Absicht)"
+        },
+        {
+          "id": "c",
+          "text": "„Während mein Bruder gern wandert, fahre ich lieber Rad.“ → Temporalsatz (Gleichzeitigkeit)"
+        },
+        {
+          "id": "d",
+          "text": "„Der Zug hatte Verspätung, weil ein Baum auf den Gleisen lag.“ → Konsekutivsatz (Folge)"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": "„sodass“ drückt eine Folge aus (Konsekutivsatz), „damit“ ein Ziel/eine Absicht (Finalsatz) und „weil“ einen Grund (Kausalsatz). Bei „Während mein Bruder gern wandert, fahre ich lieber Rad“ werden zwei Gegensätze verglichen (ersetzbar durch „wohingegen“): Es ist ein Adversativsatz, kein Temporalsatz."
+    },
+    {
+      "id": "ger2701-002-mcq-tense-consistency-transform",
+      "type": "mcq",
+      "topic": "Tempus beim Umformen beibehalten",
+      "skills": [
+        "adverbial.phrase-to-clause",
+        "grammar.tense-consistency"
+      ],
+      "prompt": "Forme die Wortgruppe am Satzanfang tempusgerecht in einen Adverbialsatz mit Vollverb um: „Wegen des heftigen Sturms fielen alle Fähren aus.“ Welche Variante ist richtig?",
+      "options": [
+        {
+          "id": "a",
+          "text": "„Weil es heftig stürmte, fielen alle Fähren aus.“"
+        },
+        {
+          "id": "b",
+          "text": "„Weil es heftig stürmt, fielen alle Fähren aus.“"
+        },
+        {
+          "id": "c",
+          "text": "„Weil es einen heftigen Sturm gibt, fielen alle Fähren aus.“"
+        },
+        {
+          "id": "d",
+          "text": "„Sodass es heftig stürmte, fielen alle Fähren aus.“"
         }
       ],
       "correct": [
         "a"
       ],
-      "explanation": "Die Stellung am Satzanfang entscheidet nicht über die Satzart. Im Hauptsatz „erfahren wir erst nächste Woche“ bildet „wir“ das Subjekt (Wer oder was erfährt es? → wir). Der vorangestellte Nebensatz beantwortet die Objektfrage „Wen oder was / Was erfahren wir erst nächste Woche?“ und ist deshalb ein Objektsatz."
+      "explanation": "Der Hauptsatz „fielen alle Fähren aus“ steht im Präteritum, deshalb muss auch der Kausalsatz im Präteritum stehen („stürmte“, nicht Präsens „stürmt“). Zudem wird das Nomen „Sturm“ sauber in das Vollverb „stürmen“ aufgelöst."
     },
     {
-      "id": "ger2701-001-2b-subject-clause-to-main-s7",
-      "type": "mcq",
-      "topic": "Subjektsatz zum Hauptsatz umformen (2b)",
+      "id": "ger2701-002-cloze-relative-pronouns",
+      "type": "cloze",
+      "topic": "Relativpronomen mit Präposition",
       "skills": [
-        "subordinate.subject-clause-to-noun-phrase"
+        "relative.identify-pronoun-and-preposition"
       ],
-      "prompt": "Wandle Satz 7 des Textes zu einem einfachen Hauptsatz (ohne Nebensatz) um, ohne die Bedeutung zu verändern. Welche Variante erfüllt diese Aufgabe?",
-      "options": [
-        {
-          "id": "a",
-          "text": "„Der Zeitpunkt für die Rückkehr unseres Gepäcks aus Dänemark stand in dieser Nacht noch nicht fest.“"
-        },
-        {
-          "id": "b",
-          "text": "„In dieser Nacht stand noch nicht fest, wann unser Gepäck aus Dänemark zurückkehrt.“"
-        },
-        {
-          "id": "c",
-          "text": "„Weil unser Gepäck aus Dänemark zurückkehrt, stand der Zeitpunkt in dieser Nacht noch nicht fest.“"
-        },
-        {
-          "id": "d",
-          "text": "„Unser Gepäck kehrte in dieser Nacht pünktlich aus Dänemark zurück.“"
-        }
-      ],
-      "correct": [
-        "a"
-      ],
-      "explanation": "Nur „Der Zeitpunkt für die Rückkehr unseres Gepäcks aus Dänemark stand in dieser Nacht noch nicht fest.“ kommt ohne Nebensatz und ohne Komma aus (nur ein gebeugtes Verb: „stand“). Die Variante „In dieser Nacht stand noch nicht fest, wann …“ verschiebt den Subjektsatz lediglich ans Satzende und bleibt ein Satzgefüge."
+      "prompt": "Ergänze jeweils die passende Präposition und das gebeugte Relativpronomen (z. B. „in dem“).",
+      "sentence": "Die Hütte, {{blank}} wir Schutz fanden, lag im Tal. Die Fähre, {{blank}} die Klasse lange wartete, hatte Verspätung.",
+      "blanks": [
+        [
+          "in der"
+        ],
+        [
+          "auf die"
+        ]
+      ]
     },
     {
-      "id": "ger2701-001-2b-compare-subject-formation",
-      "type": "mcq",
-      "topic": "Bildung des Subjekts vergleichen (2b)",
+      "id": "ger2701-002-cloze-weil-sodass-damit",
+      "type": "cloze",
+      "topic": "Grund, Folge und Ziel unterscheiden",
       "skills": [
-        "subordinate.subject-clause-to-noun-phrase",
-        "subordinate.question-probe"
+        "adverbial.cause-result-purpose"
       ],
-      "prompt": "Vergleiche Satz 2 (Satzgefüge) und Satz 4 (einfacher Hauptsatz) im Text: Wie wird das Subjekt in beiden Sätzen jeweils gebildet?",
-      "options": [
-        {
-          "id": "a",
-          "text": "In beiden Sätzen antwortet das Subjekt auf „Wer oder was …?“: In Satz 2 übernimmt ein ganzer Nebensatz (Subjektsatz mit gebeugtem Verb „hatte“) die Rolle des Subjekts, in Satz 4 eine Nominalgruppe („Die auf ein freies Abteil Hoffenden“) ohne eigenes gebeugtes Verb."
-        },
-        {
-          "id": "b",
-          "text": "Nur Satz 4 besitzt ein Subjekt; Satz 2 hat kein Subjekt, weil der erste Teilsatz mit dem Fragewort „Warum“ beginnt."
-        },
-        {
-          "id": "c",
-          "text": "In Satz 2 ist „niemand“ das Subjekt des Hauptsatzes „blieb uns allen rätselhaft“, während in Satz 4 „im engen Gang“ das Subjekt bildet."
-        },
-        {
-          "id": "d",
-          "text": "Sowohl Satz 2 als auch Satz 4 bilden ihr Subjekt mithilfe eines Nebensatzes; in Satz 4 wurde lediglich das Komma weggelassen."
-        }
-      ],
-      "correct": [
-        "a"
-      ],
-      "explanation": "In Satz 2 antwortet der gesamte Nebensatz „Warum niemand den fehlenden Wagen schon am Bahnsteig bemerkt hatte“ auf die Frage „Wer oder was blieb uns allen rätselhaft?“ (Subjektsatz; „niemand“ ist nur das Subjekt innerhalb des Nebensatzes). In Satz 4 antwortet die Nominalgruppe „Die auf ein freies Abteil Hoffenden“ auf „Wer oder was wurde enttäuscht?“."
+      "prompt": "Ergänze jeweils das passende Einleitewort (weil, sodass oder damit). Achte auf Ziel, Folge und Grund.",
+      "sentence": "Wir ziehen warme Jacken an, {{blank}} wir auf dem Berg nicht frieren. Der Weg war glatt, {{blank}} die Gruppe sehr vorsichtig ging. Die Wanderung wird verschoben, {{blank}} ein Gewitter aufzieht.",
+      "blanks": [
+        [
+          "damit"
+        ],
+        [
+          "sodass"
+        ],
+        [
+          "weil"
+        ]
+      ]
     },
     {
-      "id": "ger2701-001-3a-accusative-to-object-clause-s3",
-      "type": "mcq",
-      "topic": "Zu Satzgefüge mit Objektsatz umformen (3a)",
+      "id": "ger2701-002-cloze-noun-to-verb-tense",
+      "type": "cloze",
+      "topic": "Wortgruppe → Adverbialsatz (Tempus & Vollverb)",
       "skills": [
-        "subordinate.noun-phrase-to-object-clause"
+        "adverbial.phrase-to-clause",
+        "grammar.tense-consistency"
       ],
-      "prompt": "Wandle Satz 3 des Textes in ein Satzgefüge mit einem Objektsatz um (beginnend mit: „Im Speisewagen erwähnte eine Schaffnerin dann, dass …“). Welche Formulierung ist grammatisch und inhaltlich richtig?",
-      "options": [
-        {
-          "id": "a",
-          "text": "„Im Speisewagen erwähnte eine Schaffnerin dann, dass sich das Gleis kurzfristig geändert hatte und falsch rangiert worden war.“"
-        },
-        {
-          "id": "b",
-          "text": "„Im Speisewagen erwähnte eine Schaffnerin dann, dass sich das Gleis hatte kurzfristig geändert und es war falsch rangiert worden.“"
-        },
-        {
-          "id": "c",
-          "text": "„Im Speisewagen erwähnte eine Schaffnerin dann, weil sich das Gleis kurzfristig geändert hatte und falsch rangiert worden war.“"
-        },
-        {
-          "id": "d",
-          "text": "„Im Speisewagen erwähnte eine Schaffnerin dann sich das Gleis kurzfristig geändert zu haben.“"
-        }
-      ],
-      "correct": [
-        "a"
-      ],
-      "explanation": "Die beiden nominalen Akkusativobjekte aus Satz 3 werden in einen mit Komma abgetrennten „dass“-Objektsatz überführt (Frageprobe: „Wen oder was / Was erwähnte eine Schaffnerin dann?“). In beiden Teilen des Nebensatzes stehen die gebeugten Verben („hatte“, „war“) korrekt am Ende."
+      "prompt": "Löse die Wortgruppen in Nebensätze mit Vollverb auf. Achte genau auf das Tempus des Hauptsatzes! (Satz 1: „Obwohl“ + Form von „regnen“; Satz 2: „Weil“ + Form von „ausfallen“).",
+      "sentence": "Trotz des starken Regens ging die Gruppe los. → {{blank}} es stark {{blank}}, ging die Gruppe los. Wegen des Stromausfalls bleibt der Keller dunkel. → {{blank}} der Strom {{blank}}, bleibt der Keller dunkel.",
+      "blanks": [
+        [
+          "Obwohl"
+        ],
+        [
+          "regnete"
+        ],
+        [
+          "Weil",
+          "Da"
+        ],
+        [
+          "ausfällt",
+          "ausgefallen ist"
+        ]
+      ]
     },
     {
-      "id": "ger2701-001-3b-participle-to-subject-clause-s4",
-      "type": "mcq",
-      "topic": "Zu Satzgefüge mit Subjektsatz umformen (3b)",
+      "id": "ger2701-002-cloze-nachdem-vorzeitigkeit",
+      "type": "cloze",
+      "topic": "„nachdem“ und Vorzeitigkeit",
       "skills": [
-        "subordinate.noun-phrase-to-subject-clause"
+        "adverbial.temporal-vorzeitigkeit",
+        "grammar.tense-consistency"
       ],
-      "prompt": "Formuliere Satz 4 des Textes mithilfe eines Subjektsatzes mit „Wer …“ in ein Satzgefüge um. Welche Variante ist grammatisch korrekt?",
-      "options": [
-        {
-          "id": "a",
-          "text": "„Wer auf ein freies Abteil hoffte, wurde im engen Gang jedoch enttäuscht.“"
-        },
-        {
-          "id": "b",
-          "text": "„Wer auf ein freies Abteil hofften, wurden im engen Gang jedoch enttäuscht.“"
-        },
-        {
-          "id": "c",
-          "text": "„Wer auf ein freies Abteil hoffte, wurden im engen Gang jedoch enttäuscht.“"
-        },
-        {
-          "id": "d",
-          "text": "„Die Fahrgäste, die auf ein freies Abteil hofften, wurden im engen Gang jedoch enttäuscht.“"
-        }
-      ],
-      "correct": [
-        "a"
-      ],
-      "explanation": "Das verallgemeinernde Pronomen „Wer“ verlangt die 3. Person Singular – sowohl im Subjektsatz („hoffte“) als auch im Hauptsatz („wurde“). Die Variante „Die Fahrgäste, die …“ bildet dagegen einen Relativsatz zum Bezugswort „Fahrgäste“ und keinen Subjektsatz."
+      "prompt": "Achte bei Temporalsätzen mit „nachdem“ auf die Vorzeitigkeit: Ergänze jeweils die passende Form von „sein“ für das Perfekt (Präsens-Hauptsatz) bzw. Plusquamperfekt (Präteritum-Hauptsatz).",
+      "sentence": "Nachdem der Zug am Gleis angekommen {{blank}}, steigen alle Fahrgäste aus. Nachdem der Zug am Gleis angekommen {{blank}}, stiegen alle Fahrgäste aus.",
+      "blanks": [
+        [
+          "ist"
+        ],
+        [
+          "war"
+        ]
+      ]
     },
     {
-      "id": "ger2701-001-3a-3b-style-comparison",
-      "type": "mcq",
-      "topic": "Wirkung der Umformungen vergleichen (3a/3b)",
+      "id": "ger2701-002-cloze-clause-to-noun-phrase",
+      "type": "cloze",
+      "topic": "Adverbialsatz → Wortgruppe",
       "skills": [
-        "subordinate.style-nominal-vs-clause"
+        "adverbial.clause-to-phrase"
       ],
-      "prompt": "Vergleiche die Hauptsätze mit dichten Nominalgruppen im Text (Sätze 3, 4, 5, 8 und 9) mit ihrer Umformung in Satzgefüge aus Haupt- und Nebensatz: Welche Beurteilung trifft zu?",
-      "options": [
-        {
-          "id": "a",
-          "text": "Nominalgruppen bündeln Informationen kurz in einem einzigen Hauptsatz, wirken bei Häufung aber schnell steif und unpersönlich; Satzgefüge mit Subjekt- und Objektsätzen sind etwas länger, machen Handlungen durch gebeugte Verben aber lebendiger und leichter verständlich."
-        },
-        {
-          "id": "b",
-          "text": "Satzgefüge mit Subjekt- und Objektsätzen sind im Deutschen grundsätzlich kürzer als Nominalgruppen, dürfen aber nur in mündlichen Gesprächen verwendet werden."
-        },
-        {
-          "id": "c",
-          "text": "Zwischen Nominalgruppen und Satzgefügen besteht weder im Satzbau noch in der Stilwirkung irgendein Unterschied."
-        },
-        {
-          "id": "d",
-          "text": "Hauptsätze mit Nominalgruppen sind grammatisch fehlerhaft und müssen in jedem Text durch Nebensätze ersetzt werden."
-        }
-      ],
-      "correct": [
-        "a"
-      ],
-      "explanation": "Beide Bauformen sind grammatisch korrekt und haben eigene Stärken: Nominalgruppen verdichten Informationen platzsparend (etwa in amtlichen Hinweisen), wirken in Erzähl- und Berichtstexten aber oft schwerfällig. Satzgefüge mit Subjekt- und Objektsätzen lösen die Nomen in Verben auf und klingen flüssiger."
+      "prompt": "Ergänze die passende Präposition am Satzanfang (Trotz, Wegen oder Bei), um den jeweiligen Adverbialsatz bedeutungsgleich als Wortgruppe auszudrücken.",
+      "sentence": "{{blank}} des starken Nebels startete die Fähre. {{blank}} der Sperrung der Straße fährt der Bus einen Umweg. {{blank}} einer Verspätung des Busses warten alle am Eingang.",
+      "blanks": [
+        [
+          "Trotz"
+        ],
+        [
+          "Wegen"
+        ],
+        [
+          "Bei"
+        ]
+      ]
     },
     {
-      "id": "ger2701-001-frq-2c-prove-with-question-probes",
+      "id": "ger2701-002-frq-analyze-and-punctuate",
       "type": "frq",
-      "topic": "Sätze mit Frageprobe nachweisen (2c)",
+      "topic": "Kommas setzen und Nebensatzarten bestimmen",
       "skills": [
-        "subordinate.identify-subject-and-object-clauses",
-        "subordinate.question-probe"
+        "relative.identify-pronoun-and-preposition",
+        "adverbial.classify-types",
+        "punctuation.subordinate-clauses"
       ],
-      "prompt": "Prüfe die Sätze 1, 2, 7 und 9 des Textes:\n\nGib für jeden dieser vier Sätze an, ob er einen Subjektsatz, einen Objektsatz oder gar keinen Nebensatz enthält. Formuliere zu jedem gefundenen Subjekt- oder Objektsatz die passende vollständige Frageprobe als ganzen Fragesatz."
+      "prompt": "Schreibe die vier Sätze mit allen fehlenden Kommas ab und benenne jeweils die genaue Nebensatzart. Bei Satz a) nenne zusätzlich das Bezugswort, die Präposition und das Relativpronomen.\n\na) Das Archiv in dem die alten Pläne liegen ist heute geschlossen.\nb) Die Straße war überflutet sodass wir einen Umweg fuhren.\nc) Sobald der Gong ertönt gehen alle in die Klasse zurück.\nd) Mia merkt sich die Vokabeln indem sie sie laut vorspricht."
     },
     {
-      "id": "ger2701-001-frq-2b-rewrite-and-compare-s2",
+      "id": "ger2701-002-frq-phrase-to-clause-2a",
       "type": "frq",
-      "topic": "Subjektsatz → Hauptsatz & Vergleich (2b)",
+      "topic": "Wortgruppe → Adverbialsatz",
       "skills": [
-        "subordinate.subject-clause-to-noun-phrase",
-        "subordinate.question-probe"
+        "adverbial.phrase-to-clause",
+        "adverbial.question-probe",
+        "grammar.tense-consistency"
       ],
-      "prompt": "Bearbeite Satz 2 des Textes:\n\na) Wandle Satz 2 zu einem einfachen Hauptsatz (ohne Nebensatz) um, ohne die Bedeutung zu verändern.\n\nb) Vergleiche beide Varianten: Formuliere die gemeinsame Frageprobe nach dem Subjekt und erkläre, wie das Subjekt im ursprünglichen Satz 2 und in deinem neuen Hauptsatz jeweils gebildet wird."
+      "prompt": "Forme die Wortgruppe am Satzanfang jeweils in einen Adverbialsatz mit Vollverb um. Achte darauf, das Tempus des Hauptsatzes beizubehalten! Nenne zu jedem Satz die genaue Nebensatzart und formuliere die passende Frageprobe als vollständigen Fragesatz.\n\na) Wegen der Sperrung der Brücke nahm der Bus eine andere Route.\nb) Bei starkem Frost bleibt der Sportplatz geschlossen."
     },
     {
-      "id": "ger2701-001-frq-3a-rewrite-s5-and-s9",
+      "id": "ger2701-002-frq-clause-to-phrase-2b",
       "type": "frq",
-      "topic": "Zu Satzgefügen mit Objektsätzen umformen (3a)",
+      "topic": "Adverbialsatz → Wortgruppe",
       "skills": [
-        "subordinate.noun-phrase-to-object-clause"
+        "adverbial.clause-to-phrase"
       ],
-      "prompt": "Die Sätze 5 und 9 des Textes wirken durch ihre Nominalgruppen etwas umständlich. Wandle beide Sätze jeweils in ein Satzgefüge mit einem Objektsatz um. Schreibe jeweils den vollständigen Satz auf und achte auf Kommasetzung sowie Verbendstellung.\n\na) Satz 5 (z. B.: „Später berichtete der Zugchef den Reisenden, dass …“)\n\nb) Satz 9 (z. B.: „Am Morgen versprach eine Bahnsprecherin allen Betroffenen, dass …“)"
+      "prompt": "Ersetze jeden Adverbialsatz durch eine bedeutungsäquivalente adverbiale Bestimmung als Wortgruppe (ohne Nebensatz und ohne Komma). Schreibe jeweils den ganzen Satz auf.\n\na) Obwohl die Sonne schien, blieb es im Wald sehr kühl.\nb) Weil die Ausstellung umgebaut wird, ist der zweite Stock gesperrt."
     },
     {
-      "id": "ger2701-001-frq-3b-rewrite-s8",
+      "id": "ger2701-002-frq-combine-main-clauses-2c-2d",
       "type": "frq",
-      "topic": "Zu Satzgefüge mit Subjektsatz umformen (3b)",
+      "topic": "Hauptsätze verbinden: Zeit, Folge und Ziel",
       "skills": [
-        "subordinate.noun-phrase-to-subject-clause"
+        "adverbial.cause-result-purpose",
+        "adverbial.temporal-vorzeitigkeit",
+        "grammar.tense-consistency"
       ],
-      "prompt": "Bearbeite Satz 8 des Textes:\n\na) Formuliere Satz 8 mithilfe eines Subjektsatzes (beginnend mit „Wer …“) in ein Satzgefüge um. Achte auf Kommasetzung und Verbendstellung.\n\nb) Erkläre kurz, warum sich bei dieser Umformung auch die gebeugte Verbform im Hauptsatz („erhielten“) ändern muss."
+      "prompt": "Verbinde jeweils die beiden Hauptsätze zu einem einzigen Satzgefüge. Nutze das vorgegebene Einleitewort, achte auf Tempus bzw. Vorzeitigkeit (und lasse überflüssige Modalverben wie „soll“ weg) und benenne jeweils die genaue Nebensatzart.\n\na) Die Probe endete. Direkt danach räumte die Gruppe den Saal auf. (nachdem)\nb) Der Wind wurde stärker. Die Segelboote kehrten in den Hafen zurück. (sodass)\nc) Leon packt einen Ersatzstift ein. Er soll in der Arbeit ohne Pause weiterschreiben. (damit)"
     }
   ],
   "testId": "german-grade-8-2027-01",
-  "canonicalPath": "./tests/german-grade-8-2027-01/001-subject-and-object-clauses/"
+  "canonicalPath": "./tests/german-grade-8-2027-01/002-relative-and-adverbial-clauses/"
 };
