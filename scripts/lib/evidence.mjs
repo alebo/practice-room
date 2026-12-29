@@ -1,4 +1,4 @@
-import { isCorrect, isFRQ, isCloze, validClozeResponses, blankResults, clozeReportLines, clozeReportHeading, frqReportHeading } from '../../app/quiz.js';
+import { isCorrect, isFRQ, isSentence, isMultiPart, sentenceParts, sentenceHeading, validResponses, partResults, partReportLines, clozeReportHeading, frqReportHeading } from '../../app/quiz.js';
 const escapeRegex = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 function optionIds(text, options) {
   const solutions=[];
@@ -24,9 +24,8 @@ export function parseReport(raw, quiz) {
       q.image && `Bildbeschreibung: ${q.image.alt}\n`,
       q.mermaid && `Diagrammbeschreibung: ${q.diagramDescription || 'Siehe Testlink.'}\n`
     ].filter(Boolean).join('');
-    const sentence = isCloze(q)
-      ? `(?=\n${escapeRegex(descriptions + q.sentence.replaceAll('{{blank}}', '___'))}$)`
-      : '';
+    const sentenceText = isSentence(q) ? sentenceParts(q).words.join(' ') : q.sentence?.replaceAll('{{blank}}', '___');
+    const sentence = isMultiPart(q) ? `(?=\n${escapeRegex(descriptions + sentenceText)}$)` : '';
     const matches=[...text.matchAll(new RegExp(`^\\d+\\. ${escapeRegex(q.prompt)}$${sentence}`,'gm'))];
     if(matches.length!==1) throw new Error(`Missing or ambiguous question in report: ${q.id}`);
     starts.push({q,index:matches[0].index,bodyStart:matches[0].index+matches[0][0].length+1});
@@ -40,26 +39,27 @@ export function parseReport(raw, quiz) {
       if(marker<0 || !block.slice(marker).startsWith('Antwort:\n')) throw new Error(`Missing response field: ${q.id}`);
       const response=block.slice(marker+'Antwort:\n'.length);
       answers[q.id]={type:'frq',text:response==='Nicht beantwortet'?'':response,assessment:'unreviewed'};
-    } else if (isCloze(q)) {
-      block = block.split(`\n${frqReportHeading}`)[0].trimEnd();
+    } else if (isMultiPart(q)) {
+      block = block.split(`\n${sentenceHeading}`)[0].split(`\n${frqReportHeading}`)[0].trimEnd();
       const [original, ...rounds] = block.split(/\nWiederholung (\d+):\n/);
-      const extractResponses = section => [...section.matchAll(/^Lücke \d+: ("(?:[^"\\]|\\.)*") · /gm)]
+      const fieldPattern = isSentence(q) ? /^Zuordnung \d+: (\[[\d,]*\]) · /gm : /^Lücke \d+: ("(?:[^"\\]|\\.)*") · /gm;
+      const extractResponses = section => [...section.matchAll(fieldPattern)]
         .map(field => JSON.parse(field[1]));
       const responses = extractResponses(original);
       const retries = [];
       for (let i = 0; i < rounds.length; i += 2) {
         retries.push({ round: Number(rounds[i]), responses: extractResponses(rounds[i + 1]) });
       }
-      if (!validClozeResponses(q, responses) || retries.some(({ round, responses }, index) =>
-        !Number.isSafeInteger(round) || round <= (retries[index - 1]?.round ?? 0) || !validClozeResponses(q, responses)) ||
-        !block.endsWith(clozeReportLines(q, responses, retries).join('\n'))) {
-        throw new Error(`Invalid fill-in-the-blank responses or solutions: ${q.id}`);
+      if (!validResponses(q, responses) || retries.some(({ round, responses }, index) =>
+        !Number.isSafeInteger(round) || round <= (retries[index - 1]?.round ?? 0) || !validResponses(q, responses)) ||
+        !block.endsWith(partReportLines(q, responses, retries).join('\n'))) {
+        throw new Error(`Invalid ${isSentence(q) ? 'sentence matching' : 'fill-in-the-blank'} responses or solutions: ${q.id}`);
       }
-      const statuses = blankResults(q, responses);
-      answers[q.id] = { type: 'cloze', responses, correct: statuses.every(status => status === 'correct') };
+      const statuses = partResults(q, responses);
+      answers[q.id] = { type: q.type, responses, correct: statuses.every(status => status === 'correct') };
       if (retries.length) answers[q.id].retries = retries;
     } else {
-      block=block.split(`\n${clozeReportHeading}`)[0].split(`\n${frqReportHeading}`)[0].trimEnd();
+      block=block.split(`\n${clozeReportHeading}`)[0].split(`\n${sentenceHeading}`)[0].split(`\n${frqReportHeading}`)[0].trimEnd();
       const match=block.match(/(?:^|\n)Ergebnis: (Richtig|Falsch|Nicht beantwortet)\nGewählt: ([\s\S]*?)\nRichtig: ([\s\S]+)$/);
       if(!match) throw new Error(`Missing MCQ fields: ${q.id}`);
       const selected=optionIds(match[2],q.options), key=optionIds(match[3],q.options);
@@ -85,12 +85,13 @@ export function summarizeEvidence(attempts) {
       if(!['unreviewed','correct','partial','incorrect'].includes(assessment)) throw new Error(`Invalid review assessment for ${q.id}`);
       const evidence={attemptId:attempt.id,test:attempt.test,set:attempt.set,quizVersion:attempt.quiz.version,questionId:q.id,prompt:q.prompt,assessment,importedAt:attempt.importedAt,provenance:attempt.provenance || {kind:'copied-report'},notes:manual?.notes || ''};
       if(isFRQ(q)) evidence.response=answer.text;
-      else if (isCloze(q)) {
+      else if (isMultiPart(q)) {
         evidence.responses = answer.responses;
-        evidence.blankResults = blankResults(q, answer.responses);
-        evidence.unanswered = evidence.blankResults.every(status => status === 'unanswered');
+        const resultKey = isSentence(q) ? 'pairResults' : 'blankResults';
+        evidence[resultKey] = partResults(q, answer.responses);
+        evidence.unanswered = evidence[resultKey].every(status => status === 'unanswered');
         if (answer.retries?.length) evidence.retries = answer.retries.map(retry => ({
-          ...retry, blankResults: blankResults(q, retry.responses)
+          ...retry, [resultKey]: partResults(q, retry.responses)
         }));
       }
       else {

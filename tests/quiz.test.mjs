@@ -2,7 +2,7 @@ import { listSets } from '../scripts/lib/content.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { quiz } from './fixtures/sample-quiz.js';
-import { createAttempt, isCorrect, shuffle, validAttempt, validateQuiz, isFRQ, buildReport, mcqSummary, clozeSummary } from '../app/quiz.js';
+import { createAttempt, isCorrect, shuffle, validAttempt, validateQuiz, isFRQ, buildReport, mcqSummary, clozeSummary, sentenceSummary, sentenceParts } from '../app/quiz.js';
 import { parseReport, summarizeEvidence } from '../scripts/lib/evidence.mjs';
 import { restoreSavedAttempt, serializeAttempt } from '../app/storage.js';
 test('sample content is valid', () => validateQuiz(quiz));
@@ -159,4 +159,59 @@ test('inline blanks validate, score and round-trip alongside existing question t
   assert.deepEqual(retryEvidence.retries.map(round => round.blankResults), [
     ['correct', 'incorrect', 'unanswered'], ['correct', 'correct', 'correct']
   ]);
+});
+
+
+const split = {
+  id: 'matching', type: 'sentence-parts', prompt: 'Bestimme die Satzglieder.',
+  labels: ['Prädikat', 'Subjekt', 'Akkusativobjekt'],
+  chunks: [['Die Frau', 1], ['ruft', 0], ['die Frau', 2], ['an.', 0]]
+};
+
+test('sentence keys cover each label and validate grouped drafts before restoring', () => {
+  const source = { ...quiz, questions: [{ ...split, mode: 'chunks' }] };
+  validateQuiz(source);
+  for (const invalid of [{ mode: 'invalid' }, { labels: ['A', 'A', 'C'] },
+    { chunks: [['A', 0], ['B', 1]] }, { chunks: [...split.chunks, ['C', 3]] }]) {
+    assert.throws(() => validateQuiz({ ...quiz, questions: [{ ...split, ...invalid }] }), /Satzglieder/);
+  }
+  const attempt = createAttempt(source);
+  const draft = { responses: [[2, 5], [], [3, 4]], checked: false };
+  attempt.answers[split.id] = draft;
+  assert.equal(validAttempt(source, attempt), true);
+  draft.checked = true;
+  assert.equal(validAttempt(source, attempt), false);
+  for (const ids of [[0], [1, 0], [0, 0], [6], [-1], ['0']]) {
+    draft.responses[1] = ids;
+    assert.equal(validAttempt(source, attempt), false);
+  }
+  draft.responses[1] = [0, 1];
+  assert.equal(validAttempt(source, attempt), true);
+});
+
+test('sentence matching in a mixed set preserves exact positions, original score and retries', () => {
+  const cloze = { id: 'blank', type: 'cloze', prompt: 'Ergänze.', sentence: 'Sie {{blank}} an.', blanks: [['ruft']] };
+  const source = { ...quiz, questions: [...quiz.questions, cloze, split] };
+  validateQuiz(source);
+  const attempt = completed(source);
+  attempt.answers.blank = { responses: ['ruft'], checked: true };
+  const responses = [[2], [0, 1], [0, 1]];
+  attempt.answers.matching = { responses, checked: true };
+  assert.equal(validAttempt(source, attempt), true);
+  assert.equal(attempt.order.indexOf(split.id), attempt.order.indexOf(cloze.id) + 1);
+  assert.deepEqual(sentenceSummary(source, attempt), { total: 3, correct: 1, wrong: [split.id] });
+  assert.equal(clozeSummary(source, attempt).total, 1);
+  const retry = { ...createAttempt(source, [split.id], 'missed'), original: attempt };
+  const solutions = sentenceParts(split).solutions;
+  retry.answers.matching = { responses: solutions, checked: true };
+  assert.equal(validAttempt(source, retry), true);
+  const report = buildReport(source, retry, 'https://example.org/');
+  assert.match(report, /ruft … an/);
+  const answers = parseReport(report, source);
+  assert.deepEqual(answers.matching, { type: 'sentence-parts', correct: false, responses, retries: [{ round: 1, responses: solutions }] });
+  assert.throws(() => parseReport(report.replace('Zuordnung 1: [2]', 'Zuordnung 1: [99]'), source), /Invalid sentence/);
+  const { skills } = summarizeEvidence([{ attempt: { quiz: source, answers }, review: {} }]);
+  const evidence = skills.flatMap(skill => skill.evidence).find(item => item.questionId === split.id);
+  assert.deepEqual(evidence.pairResults, ['incorrect', 'correct', 'incorrect']);
+  assert.deepEqual(evidence.retries[0].pairResults, ['correct', 'correct', 'correct']);
 });
