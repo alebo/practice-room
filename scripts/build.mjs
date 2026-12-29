@@ -66,7 +66,10 @@ for (const item of sets) {
   }
 }
 // Explicitly opt into test-only assets; ordinary and published builds exclude them.
-if (values.fixtures) await copyImages(path.join(root,'tests/fixtures/assets'),path.join(dist,'assets'));
+if (values.fixtures) {
+  await copyImages(path.join(root,'tests/fixtures/assets'),path.join(dist,'assets'));
+  await cp(path.join(root,'tests/fixtures/sentence-parts'),path.join(dist,'sentence-parts'),{recursive:true});
+}
 await mkdir(path.join(dist,'vendor/mermaid/chunks'),{recursive:true});
 await cp(path.join(root,'node_modules/mermaid/dist/mermaid.esm.min.mjs'),path.join(dist,'vendor/mermaid/mermaid.esm.min.mjs'));
 await cp(path.join(root,'node_modules/mermaid/dist/chunks/mermaid.esm.min'),path.join(dist,'vendor/mermaid/chunks/mermaid.esm.min'),{recursive:true,filter:source=>!source.endsWith('.map')});
