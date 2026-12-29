@@ -1,153 +1,201 @@
 export const quiz = {
-  "id": "german-grade-8-2027-01-002-relative-and-adverbial-clauses",
+  "id": "german-grade-8-2027-01-003-participles-and-sentence-parts",
   "version": 1,
   "language": "de",
-  "title": "Relativsätze und Adverbialsätze sicher anwenden",
-  "subtitle": "13 Übungen (4 Multiple Choice, 5 Lückentexte, 4 freie Aufgaben): Relativpronomen mit Präposition, alle neun Adverbialsatzarten, Frageproben, Grund/Folge/Ziel sowie tempusgerechte Umformungen zwischen Wortgruppe und Nebensatz.",
-  "label": "Deutsch · Klasse 8 · Übung 2",
+  "title": "Partizipgruppen, Kommaregeln und Satzglieder",
+  "subtitle": "15 gemischte Übungen (4 Multiple Choice, 3 Lückentexte, 4 interaktive Satzglieder-Aufgaben, 4 freie Aufgaben): Partizip I und II, Pflichtkommas vs. mögliches Komma, Umformungen sowie gezielte Wiederholung zu Adversativsatz, Relativsatz und Satzklammer.",
+  "label": "Deutsch · Klasse 8 · Übung 3",
   "questions": [
     {
-      "id": "ger2701-002-mcq-relative-clause-anatomy",
+      "id": "ger2701-003-mcq-comma-decision",
       "type": "mcq",
-      "topic": "Relativsatz bestimmen",
+      "topic": "Pflichtkommas bei Partizipgruppen",
       "skills": [
-        "relative.identify-pronoun-and-preposition",
-        "relative.antecedent"
+        "participle.commas",
+        "participle.optional-vs-mandatory"
       ],
-      "prompt": "Untersuche das Satzgefüge: „Der Turm, auf dem die Wetterstation steht, bietet einen weiten Blick.“ Welche Bestimmung trifft genau zu?",
+      "prompt": "Bei welchen der folgenden Sätze sind die Kommas um die Partizipgruppe Pflicht (Pflichtkommas)?",
       "options": [
         {
           "id": "a",
-          "text": "Es ist ein eingeschobener Relativsatz / Attributsatz. Bezugswort ist „Turm“, „auf“ ist die Präposition und „dem“ ist das Relativpronomen."
+          "text": "„Die Urkunde erst gestern gedruckt hing schon im Flur.“"
         },
         {
           "id": "b",
-          "text": "Es ist ein Relativsatz. Bezugswort ist „Turm“ und „auf dem“ bildet zusammen das Relativpronomen."
+          "text": "„In einen dicken Schal gehüllt so wartete Ben am Bahnhof.“"
         },
         {
           "id": "c",
-          "text": "Es ist ein Lokalsatz, weil „auf dem“ einen Ort beschreibt; ein Bezugswort gibt es nicht."
+          "text": "„Laut vor sich hin pfeifend lief Mia über den Schulhof.“"
         },
         {
           "id": "d",
-          "text": "Es ist ein Relativsatz mit dem Bezugswort „Wetterstation“ und dem Relativpronomen „dem“."
-        }
-      ],
-      "correct": [
-        "a"
-      ],
-      "explanation": "Der eingeschobene Nebensatz erläutert das vorausgehende Nomen „Turm“ (Bezugswort). „auf“ ist eine Präposition vor dem eigentlichen Relativpronomen „dem“ – das Komma steht immer vor der Präposition."
-    },
-    {
-      "id": "ger2701-002-mcq-adverbial-types-and-probes",
-      "type": "mcq",
-      "topic": "Adverbialsatzarten und Frageproben",
-      "skills": [
-        "adverbial.classify-types",
-        "adverbial.question-probe"
-      ],
-      "prompt": "Bei welchen der folgenden Sätze stimmen Nebensatzart und Frageprobe genau?",
-      "options": [
-        {
-          "id": "a",
-          "text": "„Es war bereits dunkel, sodass wir die Karte kaum noch lesen konnten.“ → Konsekutivsatz (Mit welcher Folge …?)"
-        },
-        {
-          "id": "b",
-          "text": "„Lukas fand den Ausgang, indem er den grünen Pfeilen folgte.“ → Modalsatz (Wie …?)"
-        },
-        {
-          "id": "c",
-          "text": "„Obwohl der Pfad matschig war, wanderten wir weiter.“ → Kausalsatz (Warum …?)"
-        },
-        {
-          "id": "d",
-          "text": "„Am Samstag war das Bad überfüllt, wohingegen es am Dienstag fast leer war.“ → Temporalsatz (Wann …?)"
+          "text": "„Die sorgfältig verpackten Pakete kamen unbeschädigt an.“"
         }
       ],
       "correct": [
         "a",
         "b"
       ],
-      "explanation": "„sodass“ leitet einen Konsekutivsatz (Folge: Mit welcher Folge?) und „indem“ einen Modalsatz (Art und Weise/Mittel: Wie?) ein. „Obwohl“ bildet einen Konzessivsatz (Trotz welcher Umstände?) und „wohingegen“ einen Adversativsatz (Was passiert im Gegensatz zu …?)."
+      "explanation": "Pflichtkommas stehen (a) bei einer eingeschobenen Erläuterung zum Nomen („Die Urkunde, erst gestern gedruckt, hing …“) und (b) wenn ein hinweisendes Wort wie „so“ die Partizipgruppe wieder aufnimmt („…, so wartete Ben …“). In (c) ist das Komma nur möglich (,). In (d) steht die Partizipgruppe als Attribut vor dem Nomen – ohne Komma."
     },
     {
-      "id": "ger2701-002-mcq-cause-result-purpose-waehrend",
+      "id": "ger2701-003-mcq-tense-match-relativsatz",
       "type": "mcq",
-      "topic": "Grund, Folge, Ziel und „während“",
+      "topic": "Partizipgruppe → Relativsatz (Tempus)",
       "skills": [
-        "adverbial.cause-result-purpose",
-        "adverbial.waehrend-dual-role"
-      ],
-      "prompt": "Welche Aussagen über die genaue Adverbialsatzart sind richtig?",
-      "options": [
-        {
-          "id": "a",
-          "text": "„Die Straße ist vereist, sodass der Bus langsamer fährt.“ → Konsekutivsatz (Folge)"
-        },
-        {
-          "id": "b",
-          "text": "„Die Klasse nimmt eine Abkürzung, damit sie den Zug noch erreicht.“ → Finalsatz (Ziel/Absicht)"
-        },
-        {
-          "id": "c",
-          "text": "„Während mein Bruder gern wandert, fahre ich lieber Rad.“ → Temporalsatz (Gleichzeitigkeit)"
-        },
-        {
-          "id": "d",
-          "text": "„Der Zug hatte Verspätung, weil ein Baum auf den Gleisen lag.“ → Konsekutivsatz (Folge)"
-        }
-      ],
-      "correct": [
-        "a",
-        "b"
-      ],
-      "explanation": "„sodass“ drückt eine Folge aus (Konsekutivsatz), „damit“ ein Ziel/eine Absicht (Finalsatz) und „weil“ einen Grund (Kausalsatz). Bei „Während mein Bruder gern wandert, fahre ich lieber Rad“ werden zwei Gegensätze verglichen (ersetzbar durch „wohingegen“): Es ist ein Adversativsatz, kein Temporalsatz."
-    },
-    {
-      "id": "ger2701-002-mcq-tense-consistency-transform",
-      "type": "mcq",
-      "topic": "Tempus beim Umformen beibehalten",
-      "skills": [
-        "adverbial.phrase-to-clause",
+        "participle.to-relative-clause",
         "grammar.tense-consistency"
       ],
-      "prompt": "Forme die Wortgruppe am Satzanfang tempusgerecht in einen Adverbialsatz mit Vollverb um: „Wegen des heftigen Sturms fielen alle Fähren aus.“ Welche Variante ist richtig?",
+      "prompt": "Forme die vorangestellte Partizipgruppe tempusgerecht in einen Relativsatz um: „Der vor dem Tor wartende Bus fuhr endlich los.“ Welche Variante ist richtig?",
       "options": [
         {
           "id": "a",
-          "text": "„Weil es heftig stürmte, fielen alle Fähren aus.“"
+          "text": "„Der Bus, der vor dem Tor wartete, fuhr endlich los.“"
         },
         {
           "id": "b",
-          "text": "„Weil es heftig stürmt, fielen alle Fähren aus.“"
+          "text": "„Der Bus, der vor dem Tor wartet, fuhr endlich los.“"
         },
         {
           "id": "c",
-          "text": "„Weil es einen heftigen Sturm gibt, fielen alle Fähren aus.“"
+          "text": "„Der Bus der vor dem Tor wartete fuhr endlich los.“"
         },
         {
           "id": "d",
-          "text": "„Sodass es heftig stürmte, fielen alle Fähren aus.“"
+          "text": "„Der Bus, vor dem Tor wartend, fuhr endlich los.“"
         }
       ],
       "correct": [
         "a"
       ],
-      "explanation": "Der Hauptsatz „fielen alle Fähren aus“ steht im Präteritum, deshalb muss auch der Kausalsatz im Präteritum stehen („stürmte“, nicht Präsens „stürmt“). Zudem wird das Nomen „Sturm“ sauber in das Vollverb „stürmen“ aufgelöst."
+      "explanation": "Der Hauptsatz steht im Präteritum („fuhr … los“), daher muss auch das gebeugte Verb im Relativsatz im Präteritum stehen („wartete“, nicht „wartet“). Zudem wird der eingeschobene Relativsatz durch paarige Kommas abgetrennt."
     },
     {
-      "id": "ger2701-002-cloze-relative-pronouns",
-      "type": "cloze",
-      "topic": "Relativpronomen mit Präposition",
+      "id": "ger2701-003-mcq-participle-ii-passive-rewrite",
+      "type": "mcq",
+      "topic": "Relativsatz → Partizipgruppe vor dem Nomen",
       "skills": [
-        "relative.identify-pronoun-and-preposition"
+        "participle.from-relative-clause",
+        "participle.commas"
       ],
-      "prompt": "Ergänze jeweils die passende Präposition und das gebeugte Relativpronomen (z. B. „in dem“).",
-      "sentence": "Die Hütte, {{blank}} wir Schutz fanden, lag im Tal. Die Fähre, {{blank}} die Klasse lange wartete, hatte Verspätung.",
+      "prompt": "Forme den Relativsatz in eine vorangestellte Partizipgruppe vor dem Nomen um: „Die Bücher, die im Keller gelagert wurden, rochen muffig.“",
+      "options": [
+        {
+          "id": "a",
+          "text": "„Die im Keller gelagerten Bücher rochen muffig.“"
+        },
+        {
+          "id": "b",
+          "text": "„Die, im Keller gelagerten, Bücher rochen muffig.“"
+        },
+        {
+          "id": "c",
+          "text": "„Die im Keller lagernden Bücher rochen muffig.“"
+        },
+        {
+          "id": "d",
+          "text": "„Die Bücher, die im Keller lagerten, rochen muffig.“"
+        }
+      ],
+      "correct": [
+        "a"
+      ],
+      "explanation": "Bei der Passivbedeutung („gelagert wurden“) wird das Partizip II („gelagerten“) verwendet. Weil die Gruppe direkt zwischen Artikel und Nomen steht, entfällt jedes Komma."
+    },
+    {
+      "id": "ger2701-003-mcq-set002-adversativ-vs-temporal",
+      "type": "mcq",
+      "topic": "Adversativsatz vs. Temporalsatz",
+      "skills": [
+        "adverbial.classify-types",
+        "adverbial.waehrend-dual-role",
+        "adverbial.cause-result-purpose"
+      ],
+      "prompt": "Bei welchen Sätzen ist die angegebene Adverbialsatzart genau richtig?",
+      "options": [
+        {
+          "id": "a",
+          "text": "„Im Juli war der Strand voll, wohingegen er im Oktober fast leer war.“ → Adversativsatz"
+        },
+        {
+          "id": "b",
+          "text": "„Die Straße war vereist, sodass der Bus langsamer fuhr.“ → Konsekutivsatz"
+        },
+        {
+          "id": "c",
+          "text": "„Am Samstag spielte unser Team früh, wohingegen es am Sonntag erst abends antrat.“ → Temporalsatz"
+        },
+        {
+          "id": "d",
+          "text": "„Während es im Tal regnete, schien auf dem Gipfel die Sonne.“ → Temporalsatz"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": "„wohingegen“ und das gegensätzliche „während“ leiten immer einen Adversativsatz ein (Was passiert im Gegensatz dazu?) – auch wenn Zeitangaben wie „Samstag/Sonntag“ oder „Juli/Oktober“ vorkommen. „sodass“ leitet einen Konsekutivsatz (Folge) ein."
+    },
+    {
+      "id": "ger2701-003-cloze-participle-formation",
+      "type": "cloze",
+      "topic": "Partizip I und Partizip II bilden",
+      "skills": [
+        "participle.form-i-and-ii"
+      ],
+      "prompt": "Bilde die passende Partizipform (1: Partizip I von „summen“; 2: Partizip II von „blenden“; 3: gebeugtes Partizip II von „verpacken“ vor dem Nomen).",
+      "sentence": "Leise vor sich hin {{blank}}, ging Lena weiter. Von der Sonne {{blank}}, griff Tom zur Brille. Die sorgfältig {{blank}} Kisten kamen sicher an.",
       "blanks": [
         [
-          "in der"
+          "summend"
+        ],
+        [
+          "geblendet"
+        ],
+        [
+          "verpackten"
+        ]
+      ]
+    },
+    {
+      "id": "ger2701-003-cloze-comma-rule-justification",
+      "type": "cloze",
+      "topic": "Pflichtkommas begründen",
+      "skills": [
+        "participle.comma-justification"
+      ],
+      "prompt": "Vervollständige die beiden Begründungen für die Pflichtkommas.",
+      "sentence": "In „Die Vitrine, erst am Morgen gereinigt, glänzte im Licht.“ sind die Kommas Pflicht, weil die eingeschobene Partizipgruppe das Nomen {{blank}} näher erläutert. In „Fest in eine Decke gewickelt, so saß Noah auf der Bank.“ ist das Komma Pflicht, weil das hinweisende Wort {{blank}} auf die Partizipgruppe verweist.",
+      "blanks": [
+        [
+          "Vitrine"
+        ],
+        [
+          "so"
+        ]
+      ]
+    },
+    {
+      "id": "ger2701-003-cloze-set002-transforms-and-umlaut",
+      "type": "cloze",
+      "topic": "Umformungen, Umlaut und Relativpronomen",
+      "skills": [
+        "adverbial.clause-to-phrase",
+        "adverbial.phrase-to-clause",
+        "relative.identify-pronoun-and-preposition"
+      ],
+      "prompt": "Ergänze die fehlenden Wörter (achte auf Genitiv, starke Verbformen mit Umlaut sowie Präposition + Relativpronomen).",
+      "sentence": "Obwohl die Sonne schien, blieb es kühl. → Trotz des {{blank}} blieb es kühl. Bei starkem Frost fällt das Spiel aus. → Wenn es stark {{blank}}, {{blank}} das Spiel aus. Das ist die Fähre, {{blank}} wir lange warteten.",
+      "blanks": [
+        [
+          "Sonnenscheins"
+        ],
+        [
+          "friert"
+        ],
+        [
+          "fällt"
         ],
         [
           "auf die"
@@ -155,136 +203,202 @@ export const quiz = {
       ]
     },
     {
-      "id": "ger2701-002-cloze-weil-sodass-damit",
-      "type": "cloze",
-      "topic": "Grund, Folge und Ziel unterscheiden",
+      "id": "ger2701-003-sp-embedded-participle-3a",
+      "type": "sentence-parts",
+      "topic": "Eingeschobene Partizipgruppe markieren",
       "skills": [
-        "adverbial.cause-result-purpose"
+        "participle.boundaries",
+        "participle.commas"
       ],
-      "prompt": "Ergänze jeweils das passende Einleitewort (weil, sodass oder damit). Achte auf Ziel, Folge und Grund.",
-      "sentence": "Wir ziehen warme Jacken an, {{blank}} wir auf dem Berg nicht frieren. Der Weg war glatt, {{blank}} die Gruppe sehr vorsichtig ging. Die Wanderung wird verschoben, {{blank}} ein Gewitter aufzieht.",
-      "blanks": [
+      "prompt": "Markiere das Bezugswort, die eingeschobene Partizipgruppe (mit allen dazugehörigen Wörtern) und das Prädikat.",
+      "mode": "free",
+      "labels": [
+        "Bezugswort",
+        "Partizipgruppe",
+        "Prädikat"
+      ],
+      "chunks": [
         [
-          "damit"
+          "Die Vitrine,",
+          0
         ],
         [
-          "sodass"
+          "erst am Morgen gereinigt,",
+          1
         ],
         [
-          "weil"
+          "glänzte",
+          2
+        ],
+        [
+          "im Licht.",
+          null
         ]
       ]
     },
     {
-      "id": "ger2701-002-cloze-noun-to-verb-tense",
-      "type": "cloze",
-      "topic": "Wortgruppe → Adverbialsatz (Tempus & Vollverb)",
+      "id": "ger2701-003-sp-resumptive-so-3a",
+      "type": "sentence-parts",
+      "topic": "Partizipgruppe und Signalwort „so“",
       "skills": [
-        "adverbial.phrase-to-clause",
-        "grammar.tense-consistency"
+        "participle.boundaries",
+        "participle.optional-vs-mandatory"
       ],
-      "prompt": "Löse die Wortgruppen in Nebensätze mit Vollverb auf. Achte genau auf das Tempus des Hauptsatzes! (Satz 1: „Obwohl“ + Form von „regnen“; Satz 2: „Weil“ + Form von „ausfallen“).",
-      "sentence": "Trotz des starken Regens ging die Gruppe los. → {{blank}} es stark {{blank}}, ging die Gruppe los. Wegen des Stromausfalls bleibt der Keller dunkel. → {{blank}} der Strom {{blank}}, bleibt der Keller dunkel.",
-      "blanks": [
+      "prompt": "Markiere die ganze Partizipgruppe, das hinweisende Wort und das Subjekt des Hauptsatzes.",
+      "mode": "free",
+      "labels": [
+        "Partizipgruppe",
+        "Hinweisendes Wort",
+        "Subjekt"
+      ],
+      "chunks": [
         [
-          "Obwohl"
+          "Fest in eine Decke gewickelt,",
+          0
         ],
         [
-          "regnete"
+          "so",
+          1
         ],
         [
-          "Weil",
-          "Da"
+          "saß",
+          null
         ],
         [
-          "ausfällt",
-          "ausgefallen ist"
+          "Noah",
+          2
+        ],
+        [
+          "auf der Bank.",
+          null
         ]
       ]
     },
     {
-      "id": "ger2701-002-cloze-nachdem-vorzeitigkeit",
-      "type": "cloze",
-      "topic": "„nachdem“ und Vorzeitigkeit",
+      "id": "ger2701-003-sp-prenominal-and-split-verb",
+      "type": "sentence-parts",
+      "topic": "Vorangestellte Partizipgruppe und Satzklammer",
+      "skills": [
+        "participle.boundaries",
+        "grammar.separable-verb-bracket"
+      ],
+      "prompt": "Markiere die vorangestellte Partizipgruppe (ohne Artikel), das Bezugswort und das zweiteilige Prädikat (nutze „+ Teil“ für den zweiten Verbteil).",
+      "mode": "free",
+      "labels": [
+        "Partizipgruppe",
+        "Bezugswort",
+        "Prädikat"
+      ],
+      "chunks": [
+        [
+          "Der",
+          null
+        ],
+        [
+          "vor dem Tor wartende",
+          0
+        ],
+        [
+          "Bus",
+          1
+        ],
+        [
+          "fuhr",
+          2
+        ],
+        [
+          "endlich",
+          null
+        ],
+        [
+          "los.",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ger2701-003-sp-set002-temporal-split-verb",
+      "type": "sentence-parts",
+      "topic": "Temporalsatz und getrenntes Verb im Hauptsatz",
       "skills": [
         "adverbial.temporal-vorzeitigkeit",
+        "grammar.separable-verb-bracket"
+      ],
+      "prompt": "Markiere den ganzen Temporalsatz, das Subjekt des Hauptsatzes und das getrennte Prädikat des Hauptsatzes (nutze „+ Teil“).",
+      "mode": "free",
+      "labels": [
+        "Temporalsatz",
+        "Subjekt",
+        "Prädikat (Hauptsatz)"
+      ],
+      "chunks": [
+        [
+          "Nachdem die Probe geendet hatte,",
+          0
+        ],
+        [
+          "räumte",
+          2
+        ],
+        [
+          "die Gruppe",
+          1
+        ],
+        [
+          "den Saal",
+          null
+        ],
+        [
+          "auf.",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ger2701-003-frq-3a-punctuate-and-justify",
+      "type": "frq",
+      "topic": "Kommas setzen, Partizip I/II bestimmen und begründen",
+      "skills": [
+        "participle.form-i-and-ii",
+        "participle.optional-vs-mandatory",
+        "participle.comma-justification"
+      ],
+      "prompt": "Schreibe die vier Sätze ab: Setze Pflichtkommas eindeutig und mögliche Kommas in Klammern (,). Bestimme jeweils Partizip I oder Partizip II und begründe alle Pflichtkommas in vollständigen Sätzen.\n\na) Laut vor sich hin singend räumte Clara ihr Zimmer auf.\nb) Die Briefe erst gestern abgestempelt lagen noch im Korb.\nc) Von der Kälte durchfroren so trank Emil heißen Tee.\nd) Maja die schwere Tasche über der Schulter tragend betrat die Halle."
+    },
+    {
+      "id": "ger2701-003-frq-3b-3c-join-with-participle",
+      "type": "frq",
+      "topic": "Hauptsätze mit Partizipgruppen verbinden",
+      "skills": [
+        "participle.from-main-clauses",
+        "participle.commas",
         "grammar.tense-consistency"
       ],
-      "prompt": "Achte bei Temporalsätzen mit „nachdem“ auf die Vorzeitigkeit: Ergänze jeweils die passende Form von „sein“ für das Perfekt (Präsens-Hauptsatz) bzw. Plusquamperfekt (Präteritum-Hauptsatz).",
-      "sentence": "Nachdem der Zug am Gleis angekommen {{blank}}, steigen alle Fahrgäste aus. Nachdem der Zug am Gleis angekommen {{blank}}, stiegen alle Fahrgäste aus.",
-      "blanks": [
-        [
-          "ist"
-        ],
-        [
-          "war"
-        ]
-      ]
+      "prompt": "Verbinde jeweils die beiden Hauptsätze mithilfe einer Partizipgruppe. Achte auf die Kommasetzung und behalte das Tempus des Hauptsatzes bei.\n\na) Als vorangestellte Partizip-I-Gruppe: Noor saß am Fenster. Dabei skizzierte sie den Bahnhof.\nb) Als eingeschobene Partizip-II-Gruppe nach „Fotos“: Die Fotos hingen schon an der Wand. Sie waren am Morgen aufgehängt worden."
     },
     {
-      "id": "ger2701-002-cloze-clause-to-noun-phrase",
-      "type": "cloze",
-      "topic": "Adverbialsatz → Wortgruppe",
-      "skills": [
-        "adverbial.clause-to-phrase"
-      ],
-      "prompt": "Ergänze die passende Präposition am Satzanfang (Trotz, Wegen oder Bei), um den jeweiligen Adverbialsatz bedeutungsgleich als Wortgruppe auszudrücken.",
-      "sentence": "{{blank}} des starken Nebels startete die Fähre. {{blank}} der Sperrung der Straße fährt der Bus einen Umweg. {{blank}} einer Verspätung des Busses warten alle am Eingang.",
-      "blanks": [
-        [
-          "Trotz"
-        ],
-        [
-          "Wegen"
-        ],
-        [
-          "Bei"
-        ]
-      ]
-    },
-    {
-      "id": "ger2701-002-frq-analyze-and-punctuate",
+      "id": "ger2701-003-frq-3b-3c-relative-and-prenominal",
       "type": "frq",
-      "topic": "Kommas setzen und Nebensatzarten bestimmen",
+      "topic": "Relativsatz ↔ vorangestellte Partizipgruppe",
       "skills": [
-        "relative.identify-pronoun-and-preposition",
+        "participle.from-relative-clause",
+        "participle.to-relative-clause",
+        "grammar.tense-consistency"
+      ],
+      "prompt": "Forme die Sätze wie angegeben um. Achte genau auf das Tempus (Präteritum) und die Kommasetzung!\n\na) Relativsatz → vorangestellte Partizipgruppe vor dem Nomen: Die Kisten, die sorgfältig beschriftet wurden, standen im Flur.\nb) Vorangestellte Partizipgruppe → Relativsatz: Die noch am Bahnsteig stehenden Fahrgäste winkten dem Zug hinterher."
+    },
+    {
+      "id": "ger2701-003-frq-set002-check",
+      "type": "frq",
+      "topic": "Sicherheitscheck zu Übung 2",
+      "skills": [
         "adverbial.classify-types",
-        "punctuation.subordinate-clauses"
+        "adverbial.clause-to-phrase",
+        "relative.identify-pronoun-and-preposition"
       ],
-      "prompt": "Schreibe die vier Sätze mit allen fehlenden Kommas ab und benenne jeweils die genaue Nebensatzart. Bei Satz a) nenne zusätzlich das Bezugswort, die Präposition und das Relativpronomen.\n\na) Das Archiv in dem die alten Pläne liegen ist heute geschlossen.\nb) Die Straße war überflutet sodass wir einen Umweg fuhren.\nc) Sobald der Gong ertönt gehen alle in die Klasse zurück.\nd) Mia merkt sich die Vokabeln indem sie sie laut vorspricht."
-    },
-    {
-      "id": "ger2701-002-frq-phrase-to-clause-2a",
-      "type": "frq",
-      "topic": "Wortgruppe → Adverbialsatz",
-      "skills": [
-        "adverbial.phrase-to-clause",
-        "adverbial.question-probe",
-        "grammar.tense-consistency"
-      ],
-      "prompt": "Forme die Wortgruppe am Satzanfang jeweils in einen Adverbialsatz mit Vollverb um. Achte darauf, das Tempus des Hauptsatzes beizubehalten! Nenne zu jedem Satz die genaue Nebensatzart und formuliere die passende Frageprobe als vollständigen Fragesatz.\n\na) Wegen der Sperrung der Brücke nahm der Bus eine andere Route.\nb) Bei starkem Frost bleibt der Sportplatz geschlossen."
-    },
-    {
-      "id": "ger2701-002-frq-clause-to-phrase-2b",
-      "type": "frq",
-      "topic": "Adverbialsatz → Wortgruppe",
-      "skills": [
-        "adverbial.clause-to-phrase"
-      ],
-      "prompt": "Ersetze jeden Adverbialsatz durch eine bedeutungsäquivalente adverbiale Bestimmung als Wortgruppe (ohne Nebensatz und ohne Komma). Schreibe jeweils den ganzen Satz auf.\n\na) Obwohl die Sonne schien, blieb es im Wald sehr kühl.\nb) Weil die Ausstellung umgebaut wird, ist der zweite Stock gesperrt."
-    },
-    {
-      "id": "ger2701-002-frq-combine-main-clauses-2c-2d",
-      "type": "frq",
-      "topic": "Hauptsätze verbinden: Zeit, Folge und Ziel",
-      "skills": [
-        "adverbial.cause-result-purpose",
-        "adverbial.temporal-vorzeitigkeit",
-        "grammar.tense-consistency"
-      ],
-      "prompt": "Verbinde jeweils die beiden Hauptsätze zu einem einzigen Satzgefüge. Nutze das vorgegebene Einleitewort, achte auf Tempus bzw. Vorzeitigkeit (und lasse überflüssige Modalverben wie „soll“ weg) und benenne jeweils die genaue Nebensatzart.\n\na) Die Probe endete. Direkt danach räumte die Gruppe den Saal auf. (nachdem)\nb) Der Wind wurde stärker. Die Segelboote kehrten in den Hafen zurück. (sodass)\nc) Leon packt einen Ersatzstift ein. Er soll in der Arbeit ohne Pause weiterschreiben. (damit)"
+      "prompt": "Kurzer Sicherheitscheck zu Übung 2 – beantworte alle Teilaufgaben vollständig (Satzart, Kommas, Punkt am Satzende, Rechtschreibung):\n\na) Schreibe den Satz mit Komma ab und benenne die genaue Nebensatzart: „Am Montag war das Museum leer wohingegen es am Sonntag voll war.“\nb) Forme zu einer Wortgruppe ohne Komma um: „Obwohl es stark schneite, fuhr der Zug pünktlich ab.“\nc) Schreibe den Satz mit Kommas ab und nenne Nebensatzart, Bezugswort, Präposition und Relativpronomen: „Der Raum in dem das Modell steht ist im ersten Stock.“"
     }
   ],
   "testId": "german-grade-8-2027-01",
-  "canonicalPath": "./tests/german-grade-8-2027-01/002-relative-and-adverbial-clauses/"
+  "canonicalPath": "./tests/german-grade-8-2027-01/003-participles-and-sentence-parts/"
 };

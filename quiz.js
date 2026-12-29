@@ -1,6 +1,59 @@
 export const isFRQ = question => question.type === 'frq';
 export const isCloze = question => question.type === 'cloze';
-const questionTypes = ['mcq', 'cloze', 'frq'];
+export const isSentence = q => q.type === 'sentence-parts';
+export const isMultiPart = q => isCloze(q) || isSentence(q);
+export const sentenceHeading = 'SATZGLIEDER-ANTWORTEN';
+
+function validateSentence(q) {
+  const validText = value => typeof value === 'string' && value.trim() && !/[\r\n]/.test(value);
+  if ((q.mode !== undefined && !['free', 'chunks'].includes(q.mode)) ||
+      !Array.isArray(q.labels) || !q.labels.length || !q.labels.every(validText) ||
+      new Set(q.labels.map(label => label.trim())).size !== q.labels.length ||
+      !Array.isArray(q.chunks) || !q.chunks.every(chunk => Array.isArray(chunk) && chunk.length === 2 &&
+        validText(chunk[0]) && (chunk[1] === null || (Number.isInteger(chunk[1]) && chunk[1] >= 0 && chunk[1] < q.labels.length))) ||
+      !q.labels.every((_, i) => q.chunks.some(([, row]) => row === i))) {
+    throw new Error('Ungültige Satzglieder: ' + q.id);
+  }
+}
+
+// Word positions distinguish repeated words and preserve discontinuous selections.
+export function sentenceParts(q) {
+  const words = [];
+  const solutions = q.labels.map(() => []);
+  const groups = q.chunks.map(([phrase, row]) => phrase.trim().split(/\s+/).map(word => {
+    const id = words.length;
+    words.push(word);
+    if (row !== null) solutions[row].push(id);
+    return id;
+  }));
+  return { words, groups, solutions };
+}
+
+export function phrase(words, ids) {
+  return ids.map((id, i) => {
+    const gap = i && id !== ids[i - 1] + 1;
+    return (gap ? '… ' : '') + words[id].replace(/[,.!?;:]+$/, '');
+  }).join(' ');
+}
+
+export function validResponses(q, responses, checked = true) {
+  if (isCloze(q)) return validClozeResponses(q, responses);
+  const { words, groups } = sentenceParts(q);
+  return Array.isArray(responses) && responses.length === q.labels.length &&
+    responses.every(ids => Array.isArray(ids) && (!checked || ids.length > 0) &&
+      ids.every((id, i) => Number.isInteger(id) && id >= 0 && id < words.length && (!i || id > ids[i - 1])) &&
+      (q.mode !== 'chunks' || groups.every(group => group.every(id => ids.includes(id) === ids.includes(group[0])))));
+}
+
+export function partResults(q, responses = []) {
+  if (isCloze(q)) return blankResults(q, responses);
+  return sentenceParts(q).solutions.map((ids, i) => {
+    if (!responses[i]?.length) return 'unanswered';
+    return ids.join() === responses[i].join() ? 'correct' : 'incorrect';
+  });
+}
+
+const questionTypes = ['mcq', 'cloze', 'sentence-parts', 'frq'];
 const questionType = question => question.type || 'mcq';
 export const clozeParts = question => question.sentence.split('{{blank}}');
 const normalizeBlank = value => value.normalize('NFC').trim().replace(/\s+/g, ' ');
@@ -14,34 +67,39 @@ export function blankResults(question, responses = []) {
     return accepted.some(answer => normalizeBlank(answer) === value) ? 'correct' : 'incorrect';
   });
 }
-export const blankLabels = { correct: 'Richtig', incorrect: 'Falsch', unanswered: 'Nicht beantwortet' };
+export const partLabels = { correct: 'Richtig', incorrect: 'Falsch', unanswered: 'Nicht beantwortet' };
 export const clozeReportHeading = 'LÜCKENTEXT-ANTWORTEN';
 export const frqReportHeading = 'FREIE ANTWORTEN – nicht bewertet; externe Prüfung erforderlich';
-export function clozeMissCounts(original, retries) {
+export function partMissCounts(original, retries) {
   const attempts = [original, ...retries];
   return original.map((_, index) => attempts.filter(statuses => statuses[index] !== 'correct').length);
 }
-export function clozeReportLines(question, responses, retries = []) {
-  const responseLines = (values, statuses) => statuses.map((status, i) =>
-    `Lücke ${i + 1}: ${JSON.stringify(values[i])} · ${blankLabels[status]} · Lösungen: ${question.blanks[i].join(' / ')}`);
-  const original = blankResults(question, responses);
-  const retryStatuses = retries.map(retry => blankResults(question, retry.responses));
-  const repeats = clozeMissCounts(original, retryStatuses).flatMap((misses, index) =>
-    misses > 1 ? [`Lücke ${index + 1} (${misses}/${retries.length + 1} Versuche)`] : []);
-  return [question.sentence.replaceAll('{{blank}}', '___'), ...responseLines(responses, original),
+export function partReportLines(question, responses, retries = []) {
+  const parts = isSentence(question) ? sentenceParts(question) : null;
+  const responseLines = (values, statuses) => statuses.map((status, i) => {
+    if (!parts) return `Lücke ${i + 1}: ${JSON.stringify(values[i])} · ${partLabels[status]} · Lösungen: ${question.blanks[i].join(' / ')}`;
+    const { words, solutions } = parts;
+    return `Zuordnung ${i + 1}: ${JSON.stringify(values[i])} · ${question.labels[i]}: ${phrase(words, values[i])} · ${partLabels[status]} · Lösung: ${phrase(words, solutions[i])}`;
+  });
+  const original = partResults(question, responses);
+  const retryStatuses = retries.map(retry => partResults(question, retry.responses));
+  const repeats = partMissCounts(original, retryStatuses).flatMap((misses, index) =>
+    misses > 1 ? [`${parts ? 'Zuordnung' : 'Lücke'} ${index + 1} (${misses}/${retries.length + 1} Versuche)`] : []);
+  return [parts ? parts.words.join(' ') : question.sentence.replaceAll('{{blank}}', '___'), ...responseLines(responses, original),
     ...retries.flatMap((retry, index) => [`Wiederholung ${retry.round}:`, ...responseLines(retry.responses, retryStatuses[index])]),
     ...(repeats.length ? [`Wiederholt falsch oder leer: ${repeats.join(', ')}`] : [])];
 }
 
-export function clozeRetryRounds(quiz, attempt) {
+export function partRetryRounds(quiz, attempt) {
   if (attempt.mode !== 'missed') return [];
-  const submitted = quiz.questions.filter(q => isCloze(q) && attempt.answers[q.id]?.checked);
+  const submitted = quiz.questions.filter(q => isMultiPart(q) && attempt.answers[q.id]?.checked);
+  // Keep the existing storage key so older attempts retain their retry history.
   const history = attempt.clozeRetryHistory ?? [];
   if (!submitted.length) return history;
   return [...history, Object.fromEntries(submitted.map(q => [q.id, attempt.answers[q.id].responses]))];
 }
 
-export function clozeQuestionRetries(rounds, questionId) {
+export function questionRetries(rounds, questionId) {
   return rounds.flatMap((answers, index) => Object.hasOwn(answers, questionId)
     ? [{ round: index + 1, responses: answers[questionId] }]
     : []);
@@ -79,7 +137,9 @@ export function validateQuiz(quiz) {
   for (const q of quiz.questions) {
     if (!q.id || ids.has(q.id) || !q.prompt || !questionTypes.includes(questionType(q))) throw new Error('Ungültige Frage: ' + q.id);
     if (!validPassage(q.passage)) throw new Error('Ungültiger Lesetext: ' + q.id);
-    if (isCloze(q)) {
+    if (isSentence(q)) {
+      validateSentence(q);
+    } else if (isCloze(q)) {
       if (typeof q.sentence !== 'string' || !Array.isArray(q.blanks) || !q.blanks.length ||
           clozeParts(q).length !== q.blanks.length + 1 ||
           q.blanks.some(accepted => !Array.isArray(accepted) || !accepted.length ||
@@ -102,7 +162,7 @@ export function validAttempt(quiz, state, allowOriginal = true) {
       !state.clozeRetryHistory.every(round => round && typeof round === 'object' && !Array.isArray(round) &&
         Object.keys(round).length > 0 && Object.entries(round).every(([id, responses]) => {
           const q = quiz.questions.find(q => q.id === id);
-          return q && isCloze(q) && validClozeResponses(q, responses);
+          return q && isMultiPart(q) && validResponses(q, responses);
         })))) return false;
   if (Object.keys(state.answers).some(id => !state.order.includes(id))) return false;
   const furthest = state.furthestIndex ?? state.index;
@@ -117,8 +177,8 @@ export function validAttempt(quiz, state, allowOriginal = true) {
     const a = state.answers[id];
     if (isFRQ(q)) {
       if (a && (typeof a.text !== 'string' || typeof a.checked !== 'boolean')) return false;
-    } else if (isCloze(q)) {
-      if (a && (!validClozeResponses(q, a.responses) || typeof a.checked !== 'boolean')) return false;
+    } else if (isMultiPart(q)) {
+      if (a && (!validResponses(q, a.responses, a.checked) || typeof a.checked !== 'boolean')) return false;
     } else {
       const order = state.optionOrder[id];
       if (!Array.isArray(order) || order.length !== q.options.length || new Set(order).size !== order.length || order.some(o => !q.options.some(x => x.id === o))) return false;
@@ -134,27 +194,44 @@ export function mcqSummary(quiz, attempt) {
   const wrong = ids.filter(id => !isCorrect(quiz.questions.find(q => q.id === id), attempt.answers[id]?.selected || []));
   return { total: ids.length, correct: ids.length - wrong.length, wrong };
 }
-export function clozeSummary(quiz, attempt) {
-  const questions = attempt.order.map(id => quiz.questions.find(q => q.id === id)).filter(isCloze);
-  const results = questions.map(q => ({ id: q.id, blanks: blankResults(q, attempt.answers[q.id]?.responses) }));
-  const blanks = results.flatMap(result => result.blanks);
+export const clozeSummary = (quiz, attempt) => partSummary(quiz, attempt, isCloze);
+export const sentenceSummary = (quiz, attempt) => partSummary(quiz, attempt, isSentence);
+function partSummary(quiz, attempt, matches) {
+  const questions = attempt.order.map(id => quiz.questions.find(q => q.id === id)).filter(matches);
+  const results = questions.map(q => ({ id: q.id, statuses: partResults(q, attempt.answers[q.id]?.responses) }));
+  const statuses = results.flatMap(result => result.statuses);
   return {
-    total: blanks.length,
-    correct: blanks.filter(status => status === 'correct').length,
-    wrong: results.filter(result => result.blanks.some(status => status !== 'correct')).map(result => result.id)
+    total: statuses.length,
+    correct: statuses.filter(status => status === 'correct').length,
+    wrong: results.filter(result => result.statuses.some(status => status !== 'correct')).map(result => result.id)
   };
 }
+export function gradedSummaries(quiz, attempt) {
+  return [
+    { type: 'mcq', label: 'MCQ', ...mcqSummary(quiz, attempt) },
+    { type: 'cloze', label: 'Lücken', ...clozeSummary(quiz, attempt) },
+    { type: 'sentence-parts', label: 'Zuordnungen', ...sentenceSummary(quiz, attempt) }
+  ].filter(score => score.total > 0).map(score => ({
+    ...score, percent: Math.round(score.correct / score.total * 100)
+  }));
+}
+
 export function buildReport(quiz, attempt, url) {
   const full = attempt.original || attempt;
-  const score = mcqSummary(quiz, full);
-  const clozeRounds = clozeRetryRounds(quiz, attempt);
-  const mcqNote = clozeRounds.length ? 'Ein Punkt pro vollständig richtiger MCQ-Antwort im ersten Versuch.' : 'Ein Punkt pro vollständig richtiger Antwort. Wiederholungen sind nicht enthalten.';
-  const lines = [quiz.label, `Test: ${quiz.title}`, `Testversion: ${quiz.version}`, `Link: ${url}`, ...(quiz.passage ? ['', 'TEXTGRUNDLAGE', ...passageLines(quiz.passage)] : []), '', 'MCQ – ursprünglicher vollständiger Versuch', `Ergebnis: ${score.correct} von ${score.total} richtig${score.total ? ` (${Math.round(score.correct / score.total * 100)} %)` : ''}`, mcqNote, ''];
+  const scores = gradedSummaries(quiz, full);
+  const rounds = partRetryRounds(quiz, attempt);
+  const lines = [quiz.label, `Test: ${quiz.title}`, `Testversion: ${quiz.version}`, `Link: ${url}`, ...(quiz.passage ? ['', 'TEXTGRUNDLAGE', ...passageLines(quiz.passage)] : []), ''];
+  if (scores.length) {
+    lines.push('Ergebnis · ursprünglicher Versuch');
+    for (const score of scores) {
+      lines.push(`${score.label}: ${score.correct} von ${score.total} richtig (${score.percent} %)`);
+    }
+    lines.push('');
+  }
   for (const type of questionTypes) {
     const ids = full.order.filter(id => questionType(quiz.questions.find(q => q.id === id)) === type);
-    if (type === 'cloze' && !ids.length) continue;
-    lines.push({ mcq: 'MULTIPLE-CHOICE-ANTWORTEN', cloze: clozeReportHeading, frq: frqReportHeading }[type], '');
-    if (!ids.length) lines.push('Keine Fragen dieses Typs.', '');
+    if (!ids.length) continue;
+    lines.push({ mcq: 'MULTIPLE-CHOICE-ANTWORTEN', cloze: clozeReportHeading, 'sentence-parts': sentenceHeading, frq: frqReportHeading }[type], '');
     ids.forEach((id, index) => {
       const q = quiz.questions.find(q => q.id === id), a = full.answers[id];
       lines.push(`${index + 1}. ${q.prompt}`);
@@ -162,7 +239,7 @@ export function buildReport(quiz, attempt, url) {
       if (q.image) lines.push(`Bildbeschreibung: ${q.image.alt}`);
       if (q.mermaid) lines.push(`Diagrammbeschreibung: ${q.diagramDescription || 'Siehe Testlink.'}`);
       if (isFRQ(q)) lines.push('Antwort:', a?.text.trim() ? a.text : 'Nicht beantwortet');
-      else if (isCloze(q)) lines.push(...clozeReportLines(q, a.responses, clozeQuestionRetries(clozeRounds, id)));
+      else if (isMultiPart(q)) lines.push(...partReportLines(q, a.responses, questionRetries(rounds, id)));
       else {
         const labels = ids => ids.map(oid => q.options.find(o => o.id === oid).text).join('; ');
         lines.push(`Ergebnis: ${!a.selected.length ? 'Nicht beantwortet' : isCorrect(q, a.selected) ? 'Richtig' : 'Falsch'}`, `Gewählt: ${labels(a.selected)}`, `Richtig: ${labels(q.correct)}`);
