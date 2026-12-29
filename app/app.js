@@ -9,7 +9,7 @@ import { bindSentence } from './sentence.js';
 import {
   createAttempt, isCorrect, validateQuiz, isFRQ, isMultiPart, isSentence,
   clozeParts, partLabels, sentenceParts, phrase, partResults,
-  mcqSummary, clozeSummary, sentenceSummary, partRetryRounds, questionRetries, partMissCounts, buildReport
+  gradedSummaries, partRetryRounds, questionRetries, partMissCounts, buildReport
 } from './quiz.js';
 const app = document.querySelector('#app');
 const latestNavigation = document.querySelector('.latest-navigation');
@@ -88,7 +88,7 @@ function storageNote() {
   document.querySelector('#storage-note').textContent = storageAvailable ? 'Deine Antworten bleiben gespeichert, bis du diesen Test neu startest.' : 'Speichern ist nicht verfügbar. Dieser Versuch bleibt nur bis zum Neuladen erhalten.';
 }
 function question(id) { return quiz.questions.find(q => q.id === id); }
-function missed() { return [...mcqSummary(quiz, state).wrong, ...clozeSummary(quiz, state).wrong, ...sentenceSummary(quiz, state).wrong]; }
+function missed(scores) { return scores.flatMap(score => score.wrong); }
 function fullAttempt() { return state.original || state; }
 function reportText() { return buildReport(quiz, state, new URL(publishedQuiz.canonicalPath || './', location.href).href); }
 function intro() {
@@ -323,19 +323,27 @@ function reviewQuestion(id, index, attempt, rounds) {
   const correct = isCorrect(q, a.selected);
   return `<details><summary><span class="review-status ${correct ? 'success' : 'failure'}" aria-label="${!a.selected.length ? 'Nicht beantwortet' : correct ? 'Richtig' : 'Falsch'}">${correct ? '✓' : '×'}</span><span lang="${esc(q.language || quiz.language)}">${index+1}. ${esc(q.prompt)}</span><span aria-hidden="true">+</span></summary><div class="review-body" lang="${esc(q.language || quiz.language)}">${media(q)}${!a.selected.length ? '<p>Nicht beantwortet</p>' : ''}<ul>${attempt.optionOrder[id].map(oid => { const o=q.options.find(o=>o.id===oid); return `<li class="${q.correct.includes(oid) ? 'review-correct' : ''}">${esc(o.text)} <small>${a.selected.includes(oid) ? '· Deine Auswahl ' : ''}${q.correct.includes(oid) ? '· Richtig' : ''}</small></li>`; }).join('')}</ul>${q.explanation ? `<p>${esc(q.explanation)}</p>` : ''}</div></details>`;
 }
+function scoreRows(scores) {
+  return scores.map(({ type, label, correct, total, percent }) => {
+    const className = type === 'sentence-parts' ? 'sentence-score' : `${type}-score`;
+    return `<p class="score-row ${className}"><strong>${label}</strong>
+      <span class="score">${correct} / ${total}</span><span class="muted">${percent} %</span></p>`;
+  }).join('');
+}
 function results() {
   const full = fullAttempt();
-  const score = mcqSummary(quiz, full);
-  const clozeScore = clozeSummary(quiz, full);
-  const sentenceScore = sentenceSummary(quiz, full);
-  const matchScore = score => score.total ? `<p class="sentence-score"><strong>${score.correct} / ${score.total}</strong> Zuordnungen richtig.</p>` : '';
+  const scores = gradedSummaries(quiz, full);
+  const retryScores = state.original && state.done ? gradedSummaries(quiz, state) : [];
   const frqs = full.order.filter(id => isFRQ(question(id)));
-  const retryScore = state.original && state.done ? mcqSummary(quiz, state) : null;
-  const retryCloze = retryScore ? clozeSummary(quiz, state) : null;
-  const retrySentence = retryScore ? sentenceSummary(quiz, state) : null;
   const rounds = partRetryRounds(quiz, state);
-  const wrong = state.done ? missed() : [];
-  return `<section class="workspace"><article class="result-card"><div class="eyebrow">Gesamtbericht · ursprünglicher Versuch</div><h2 id="view-title" tabindex="-1">Deine Ergebnisse auf einen Blick.</h2>${score.total ? `<div class="score">${score.correct}<span> / ${score.total}</span></div><p>MCQ richtig beantwortet · ${Math.round(score.correct/score.total*100)} %</p>` : ''}${clozeScore.total ? `<p class="cloze-score"><strong>${clozeScore.correct} / ${clozeScore.total}</strong> Lücken richtig ausgefüllt.</p>` : ''}${matchScore(sentenceScore)}${frqs.length ? `<p class="muted">${frqs.length} freie Antworten · nicht bewertet</p>` : ''}${score.total ? '<p class="muted">Ein Punkt pro vollständig richtiger MCQ-Antwort.</p>' : ''}<div class="actions">${wrong.length ? `<button class="secondary" id="retry-missed">${wrong.length} Fehler wiederholen <span aria-hidden="true">→</span></button>` : ''}${!state.done ? '<button class="secondary" id="continue-retry">Wiederholung fortsetzen</button>' : ''}<button class="secondary" id="retry-all">Gesamten Test neu starten</button></div></article>${retryScore ? `<aside class="retry-result"><h2>${retryCloze.total || retrySentence.total ? 'Wiederholung' : 'MCQ-Wiederholung'}</h2>${retryScore.total ? `<p><strong>${retryScore.correct} / ${retryScore.total}</strong> richtig.</p>` : ''}${retryCloze.total ? `<p><strong>${retryCloze.correct} / ${retryCloze.total}</strong> Lücken richtig ausgefüllt.</p>` : ''}${matchScore(retrySentence)}<p>Die Punktzahl oben stammt aus dem ersten Versuch.</p></aside>` : ''}${sharePanel()}<section class="review"><h2>Deine Antworten im Überblick</h2>${frqs.length ? '<p class="muted">Freie Antworten bleiben bearbeitbar.</p>' : ''}${full.order.map((id, i) => reviewQuestion(id, i, full, rounds)).join('')}</section></section>`;
+  const wrong = state.done ? missed(state.original ? retryScores : scores) : [];
+  return `<section class="workspace"><article class="result-card"><div class="eyebrow">Gesamtbericht · ursprünglicher Versuch</div><h2 id="view-title" tabindex="-1">Deine Ergebnisse auf einen Blick.</h2>
+    ${scoreRows(scores)}
+    ${frqs.length ? `<p class="muted">${frqs.length} freie Antworten · nicht bewertet</p>` : ''}
+    ${scores.some(score => score.type === 'mcq') ? '<p class="muted">Ein Punkt pro vollständig richtiger MCQ-Antwort.</p>' : ''}
+    <div class="actions">${wrong.length ? `<button class="secondary" id="retry-missed">${wrong.length} Fehler wiederholen <span aria-hidden="true">→</span></button>` : ''}${!state.done ? '<button class="secondary" id="continue-retry">Wiederholung fortsetzen</button>' : ''}<button class="secondary" id="retry-all">Gesamten Test neu starten</button></div></article>
+    ${retryScores.length ? `<aside class="retry-result"><h2>Wiederholung</h2>${scoreRows(retryScores)}<p>Die Punktzahl oben stammt aus dem ersten Versuch.</p></aside>` : ''}
+    ${sharePanel()}<section class="review"><h2>Deine Antworten im Überblick</h2>${frqs.length ? '<p class="muted">Freie Antworten bleiben bearbeitbar.</p>' : ''}${full.order.map((id, i) => reviewQuestion(id, i, full, rounds)).join('')}</section></section>`;
 }
 function sharePanel() {
   const share = fullAttempt().share;
@@ -402,7 +410,7 @@ function bindResults() {
   if (retry) retry.onclick = () => {
     const original = fullAttempt();
     const clozeRetryHistory = partRetryRounds(quiz, state);
-    state = { ...createAttempt(quiz, missed(), 'missed'), original, clozeRetryHistory };
+    state = { ...createAttempt(quiz, missed(gradedSummaries(quiz, state)), 'missed'), original, clozeRetryHistory };
     reportView = false; save(); render(true);
   };
   const resume = document.querySelector('#continue-retry');

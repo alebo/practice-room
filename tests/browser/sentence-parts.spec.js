@@ -33,6 +33,10 @@ test('drag across a clause, correct a pair, and grade the whole sentence', async
   await page.reload();
   await expect(words.first()).toBeDisabled();
   await page.locator('#next').click();
+  await expect(page.locator('.result-card .score-row')).toHaveCount(1);
+  await expect(page.locator('.result-card')).not.toContainText(/MCQ|Lücken|freie Antworten/);
+  await expect(page.locator('#report-text')).toHaveValue(/Zuordnungen: 3 von 3 richtig \(100 %\)/);
+  await expect(page.locator('#report-text')).not.toHaveValue(/MCQ|0 von 0|Keine Fragen/);
   await expect(page.locator('.result-card .sentence-score')).toContainText('3 / 3');
   await expect(page.locator('#report-text')).toHaveValue(/Subjektsatz: Dass du heute kommst/);
 });

@@ -196,17 +196,32 @@ function partSummary(quiz, attempt, matches) {
     wrong: results.filter(result => result.statuses.some(status => status !== 'correct')).map(result => result.id)
   };
 }
+export function gradedSummaries(quiz, attempt) {
+  return [
+    { type: 'mcq', label: 'MCQ', ...mcqSummary(quiz, attempt) },
+    { type: 'cloze', label: 'Lücken', ...clozeSummary(quiz, attempt) },
+    { type: 'sentence-parts', label: 'Zuordnungen', ...sentenceSummary(quiz, attempt) }
+  ].filter(score => score.total > 0).map(score => ({
+    ...score, percent: Math.round(score.correct / score.total * 100)
+  }));
+}
+
 export function buildReport(quiz, attempt, url) {
   const full = attempt.original || attempt;
-  const score = mcqSummary(quiz, full);
+  const scores = gradedSummaries(quiz, full);
   const rounds = partRetryRounds(quiz, attempt);
-  const mcqNote = rounds.length ? 'Ein Punkt pro vollständig richtiger MCQ-Antwort im ersten Versuch.' : 'Ein Punkt pro vollständig richtiger Antwort. Wiederholungen sind nicht enthalten.';
-  const lines = [quiz.label, `Test: ${quiz.title}`, `Testversion: ${quiz.version}`, `Link: ${url}`, '', 'MCQ – ursprünglicher vollständiger Versuch', `Ergebnis: ${score.correct} von ${score.total} richtig${score.total ? ` (${Math.round(score.correct / score.total * 100)} %)` : ''}`, mcqNote, ''];
+  const lines = [quiz.label, `Test: ${quiz.title}`, `Testversion: ${quiz.version}`, `Link: ${url}`, ''];
+  if (scores.length) {
+    lines.push('Ergebnis · ursprünglicher Versuch');
+    for (const score of scores) {
+      lines.push(`${score.label}: ${score.correct} von ${score.total} richtig (${score.percent} %)`);
+    }
+    lines.push('');
+  }
   for (const type of questionTypes) {
     const ids = full.order.filter(id => questionType(quiz.questions.find(q => q.id === id)) === type);
-    if (['cloze', 'sentence-parts'].includes(type) && !ids.length) continue;
+    if (!ids.length) continue;
     lines.push({ mcq: 'MULTIPLE-CHOICE-ANTWORTEN', cloze: clozeReportHeading, 'sentence-parts': sentenceHeading, frq: frqReportHeading }[type], '');
-    if (!ids.length) lines.push('Keine Fragen dieses Typs.', '');
     ids.forEach((id, index) => {
       const q = quiz.questions.find(q => q.id === id), a = full.answers[id];
       lines.push(`${index + 1}. ${q.prompt}`);

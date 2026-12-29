@@ -38,7 +38,7 @@ test('German B1 blanks preserve drafts, show inline feedback and report multiple
   await page.reload();
   await expect(sentence.locator('.cloze-solution')).toHaveText(['Lösung: mit', 'Lösung: an']);
   await page.getByRole('button',{name:'Ergebnis ansehen'}).click();
-  await expect(page.locator('.cloze-score')).toContainText('1 / 3');
+  await expect(page.locator('.result-card .cloze-score')).toContainText('1 / 3');
   await expect(page.locator('.review-body li')).toHaveText(['fängst','mit','an']);
   await page.getByRole('button',{name:'1 Fehler wiederholen'}).click();
   await first.fill('fängst');
@@ -56,7 +56,7 @@ test('German B1 blanks preserve drafts, show inline feedback and report multiple
   await page.getByRole('button',{name:'Ergebnis ansehen'}).click();
   await expect(page.locator('.retry-result')).toContainText('3 / 3');
   await page.reload();
-  await expect(page.locator('.cloze-score')).toContainText('1 / 3');
+  await expect(page.locator('.result-card .cloze-score')).toContainText('1 / 3');
   const review = page.locator('.review-body');
   await expect(review).toContainText('2 von 3 Versuchen falsch oder leer');
   await expect(review).toContainText('Wiederholung 1 · „auf“ · Falsch');
@@ -84,9 +84,9 @@ test('published set: all ten multi-answer questions, explanations and copyable r
     await page.getByRole('button',{name:i===quiz.questions.length-1?'Ergebnis ansehen':'Nächste Frage'}).click();
   }
   expect(seen.size).toBe(10);
-  await expect(page.locator('.score')).toHaveText('10 / 10');
+  await expect(page.locator('.result-card .score')).toHaveText('10 / 10');
   await page.reload();
-  await expect(page.locator('.score')).toHaveText('10 / 10');
+  await expect(page.locator('.result-card .score')).toHaveText('10 / 10');
   await expect(page.locator('[data-frq]')).toHaveCount(0);
   await page.getByRole('button',{name:'Als Text kopieren',exact:true}).click();
   await expect(page.locator('#copy-status')).toContainText('Bericht kopiert');

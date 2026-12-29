@@ -39,9 +39,9 @@ test('complete, reload, review, retry missed, and restart', async ({page}) => {
     await expect(page.locator('.feedback')).toContainText('Richtig!');
     await page.getByRole('button',{name:i===quiz.questions.length-1?'Ergebnis ansehen':'Nächste Frage'}).click();
   }
-  await expect(page.locator('.score')).toHaveText('4 / 5');
+  await expect(page.locator('.result-card .score')).toHaveText('4 / 5');
   await page.reload();
-  await expect(page.locator('.score')).toHaveText('4 / 5');
+  await expect(page.locator('.result-card .score')).toHaveText('4 / 5');
   await expect(page.locator('.review details')).toHaveCount(7);
   await page.locator('.review summary').first().click();
   await expect(page.locator('.review details').first().locator('.review-body')).toBeVisible();
@@ -50,12 +50,12 @@ test('complete, reload, review, retry missed, and restart', async ({page}) => {
   for(const id of first.correct) await page.locator(`input[value="${id}"]`).check();
   await page.getByRole('button',{name:'Antwort prüfen'}).click();
   await page.getByRole('button',{name:'Ergebnis ansehen'}).click();
-  await expect(page.locator('.score')).toHaveText('4 / 5');
+  await expect(page.locator('.result-card .score')).toHaveText('4 / 5');
   await expect(page.locator('.retry-result')).toContainText('1 / 1');
   await expect(page.getByRole('button',{name:/Fehler wiederholen/})).toHaveCount(0);
   await page.getByRole('button',{name:'Gesamten Test neu starten'}).click();
   await page.getByRole('button',{name:'Weiterüben',exact:true}).click();
-  await expect(page.locator('.score')).toHaveText('4 / 5');
+  await expect(page.locator('.result-card .score')).toHaveText('4 / 5');
   await expect(page.locator('.retry-result')).toContainText('1 / 1');
   await page.getByRole('button',{name:'Gesamten Test neu starten'}).click();
   await page.getByRole('button',{name:'Neu starten',exact:true}).click();
@@ -140,7 +140,7 @@ test('FRQ drafts, skipped answers, edits, copying, fallback and original report 
   await expect(page.locator('#free-answer')).toHaveValue(text);
   await page.getByRole('button',{name:'Weiter',exact:true}).click();
   await page.getByRole('button',{name:'Ergebnis ansehen',exact:true}).click();
-  await expect(page.locator('.score')).toHaveText('4 / 5');
+  await expect(page.locator('.result-card .score')).toHaveText('4 / 5');
   await expect(page.locator('.response-status').last()).toHaveText('Nicht beantwortet');
   await page.getByRole('button',{name:'Als Text kopieren',exact:true}).click();
   await expect(page.locator('#copy-status')).toContainText('Bericht kopiert');
@@ -163,7 +163,7 @@ test('FRQ drafts, skipped answers, edits, copying, fallback and original report 
   await page.getByRole('button',{name:'Antwort prüfen'}).click();
   await page.getByRole('button',{name:'Ergebnis ansehen'}).click();
   await page.reload();
-  await expect(page.locator('.score')).toHaveText('4 / 5');
+  await expect(page.locator('.result-card .score')).toHaveText('4 / 5');
   await expect(page.locator('.retry-result')).toContainText('1 / 1');
   await page.getByRole('button',{name:'Als Text kopieren',exact:true}).click();
   await expect(page.locator('#copy-status')).toContainText('Bericht kopiert');
@@ -185,7 +185,7 @@ test('completed answers remain copyable after reopening and a content update unt
   await page.locator('#free-answer').fill('Gespeicherte Antwort vor dem Update.');
   await page.getByRole('button',{name:'Weiter',exact:true}).click();
   await page.getByRole('button',{name:'Ergebnis ansehen',exact:true}).click();
-  await expect(page.locator('.score')).toHaveText('4 / 5');
+  await expect(page.locator('.result-card .score')).toHaveText('4 / 5');
   const saved=await page.evaluate(k=>localStorage.getItem(k),key);
   const updated={...quiz,version:quiz.version+1,title:'Aktualisierter Test'};
   await context.route('**/questions.js*',route=>route.fulfill({contentType:'text/javascript',body:`export const quiz = ${JSON.stringify(updated)};`}));
@@ -193,7 +193,7 @@ test('completed answers remain copyable after reopening and a content update unt
   const reopened=await context.newPage();
   await reopened.goto('/');
   await expect(reopened.locator('h1')).toHaveText(quiz.title);
-  await expect(reopened.locator('.score')).toHaveText('4 / 5');
+  await expect(reopened.locator('.result-card .score')).toHaveText('4 / 5');
   await expect(reopened.locator('[data-frq]').first()).toHaveValue('Gespeicherte Antwort vor dem Update.');
   await reopened.getByRole('button',{name:'Als Text kopieren',exact:true}).click();
   await expect(reopened.locator('#copy-status')).toContainText('Bericht kopiert');
@@ -203,7 +203,7 @@ test('completed answers remain copyable after reopening and a content update unt
   expect(await reopened.evaluate(k=>localStorage.getItem(k),key)).toBe(saved);
   await reopened.getByRole('button',{name:'Gesamten Test neu starten'}).click();
   await reopened.getByRole('button',{name:'Weiterüben',exact:true}).click();
-  await expect(reopened.locator('.score')).toHaveText('4 / 5');
+  await expect(reopened.locator('.result-card .score')).toHaveText('4 / 5');
   await reopened.getByRole('button',{name:'Gesamten Test neu starten'}).click();
   await reopened.locator('#confirm-restart').click();
   await expect(reopened.locator('h1')).toHaveText(updated.title);
@@ -228,9 +228,9 @@ test('MCQs can be explicitly left unanswered, persist on reload and enter retry'
     }
     await page.getByRole('button',{name:i===quiz.questions.length-1?'Ergebnis ansehen':isFRQ(q)?'Weiter':'Nächste Frage',exact:true}).click();
   }
-  await expect(page.locator('.score')).toHaveText('0 / 5');
+  await expect(page.locator('.result-card .score')).toHaveText('0 / 5');
   await page.reload();
-  await expect(page.locator('.score')).toHaveText('0 / 5');
+  await expect(page.locator('.result-card .score')).toHaveText('0 / 5');
   await page.getByRole('button',{name:'5 Fehler wiederholen'}).click();
   const saved=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);
   expect(JSON.stringify(saved)).toContain(first.id);

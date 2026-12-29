@@ -83,7 +83,10 @@ test('FRQ-only tests have no MCQ score and restore skipped answers',()=>{
   const a=completed(source);
   assert.equal(validAttempt(source,a),true);
   assert.equal(mcqSummary(source,a).total,0);
-  assert.ok(!buildReport(source,a,'https://example.org').includes('NaN'));
+  const report = buildReport(source, a, 'https://example.org');
+  assert.doesNotMatch(report, /NaN|0 von 0|MCQ|MULTIPLE-CHOICE|Keine Fragen|Ergebnis ·/);
+  assert.match(report, /FREIE ANTWORTEN/);
+  assert.equal(Object.keys(parseReport(report, source)).length, source.questions.length);
 });
 
 test('all exercise sets are valid', async () => { for (const {quiz} of await listSets()) validateQuiz(quiz); });
@@ -206,6 +209,9 @@ test('sentence matching in a mixed set preserves exact positions, original score
   retry.answers.matching = { responses: solutions, checked: true };
   assert.equal(validAttempt(source, retry), true);
   const report = buildReport(source, retry, 'https://example.org/');
+  assert.match(report, /MCQ: 5 von 5 richtig .*100 %/);
+  assert.match(report, /Lücken: 1 von 1 richtig .*100 %/);
+  assert.match(report, /Zuordnungen: 1 von 3 richtig .*33 %/);
   assert.match(report, /ruft … an/);
   const answers = parseReport(report, source);
   assert.deepEqual(answers.matching, { type: 'sentence-parts', correct: false, responses, retries: [{ round: 1, responses: solutions }] });
@@ -214,4 +220,27 @@ test('sentence matching in a mixed set preserves exact positions, original score
   const evidence = skills.flatMap(skill => skill.evidence).find(item => item.questionId === split.id);
   assert.deepEqual(evidence.pairResults, ['incorrect', 'correct', 'incorrect']);
   assert.deepEqual(evidence.retries[0].pairResults, ['correct', 'correct', 'correct']);
+});
+
+test('single-type reports include only the score and answers for that type', () => {
+  const cases = [
+    [quiz.questions.find(q => q.options), 'MCQ', 'MULTIPLE-CHOICE-ANTWORTEN'],
+    [{ id: 'one', type: 'cloze', prompt: 'Ergänze.', sentence: 'Sie {{blank}} an.', blanks: [['ruft']] },
+      'Lücken', 'LÜCKENTEXT-ANTWORTEN', ['ruft']],
+    [split, 'Zuordnungen', 'SATZGLIEDER-ANTWORTEN', [[2], [0, 1], [3, 4]]]
+  ];
+  for (const [q, label, heading, responses] of cases) {
+    const source = { ...quiz, questions: [q] };
+    const attempt = completed(source);
+    if (responses) attempt.answers[q.id] = { responses, checked: true };
+    const report = buildReport(source, attempt, 'https://example.org');
+    assert.doesNotMatch(report, /0 von 0|Keine Fragen|FREIE ANTWORTEN|NaN/);
+    assert.ok(report.includes(heading));
+    for (const [, otherLabel, otherHeading] of cases) {
+      assert.equal(report.includes(otherLabel + ': '), label === otherLabel);
+      assert.equal(report.includes(otherHeading), heading === otherHeading);
+    }
+    if (responses) assert.doesNotMatch(report, /MCQ/);
+    assert.equal(parseReport(report, source)[q.id].correct, q !== split);
+  }
 });
