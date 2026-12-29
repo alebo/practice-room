@@ -1,4 +1,4 @@
-import { clozeRetryRounds, createAttempt, validAttempt, validateQuiz } from './quiz.js';
+import { partRetryRounds, createAttempt, validAttempt, validateQuiz } from './quiz.js';
 
 // Keep the public quiz separate from the snapshot used by an existing attempt.
 // Unknown or incompatible saved data must never be silently replaced.
@@ -13,7 +13,7 @@ export function restoreSavedAttempt(publishedQuiz, raw) {
     const { quizSnapshot, storageVersion, ...state } = saved;
     if (state.mode === 'missed' && state.clozeRetryHistory === undefined) {
       state.clozeRetryHistory = [];
-      if (state.original.share && clozeRetryRounds(quiz, state).length) state.original.share.stale = true;
+      if (state.original.share && partRetryRounds(quiz, state).length) state.original.share.stale = true;
     }
     return { mode: 'restored', quiz, state };
   } catch {

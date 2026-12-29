@@ -21,7 +21,7 @@ await rm(dist,{recursive:true,force:true});
 await mkdir(dist,{recursive:true});
 const version = content => createHash('sha256').update(content).digest('hex').slice(0,12);
 const versions = {};
-for (const file of ['quiz.js','storage.js','privatebin.js','app.js','styles.css']) {
+for (const file of ['quiz.js','storage.js','privatebin.js','sentence.js','app.js','styles.css']) {
   let source = await readFile(path.join(root,'app',file), 'utf8');
   for (const [dependency, hash] of Object.entries(versions)) {
     source = source.replaceAll(`from './${dependency}'`, `from './${dependency}?v=${hash}'`);
@@ -68,7 +68,9 @@ for (const item of sets) {
 // Explicitly opt into test-only assets; ordinary and published builds exclude them.
 if (values.fixtures) {
   await copyImages(path.join(root,'tests/fixtures/assets'),path.join(dist,'assets'));
-  await cp(path.join(root,'tests/fixtures/sentence-parts'),path.join(dist,'sentence-parts'),{recursive:true});
+  const directory = path.join(root,'tests/fixtures/sentence-parts');
+  const quiz = await readJSON(path.join(directory,'quiz.json'));
+  await renderSet({ quiz, directory, test:quiz.id },path.join(dist,'sentence-parts'),'../','./');
 }
 await mkdir(path.join(dist,'vendor/mermaid/chunks'),{recursive:true});
 await cp(path.join(root,'node_modules/mermaid/dist/mermaid.esm.min.mjs'),path.join(dist,'vendor/mermaid/mermaid.esm.min.mjs'));

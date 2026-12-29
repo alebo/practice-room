@@ -111,12 +111,36 @@ A quiz contains `id`, integer `version`, `language`, `title`, `subtitle`, `label
 
 - MCQ: `type: "mcq"` (or omitted), `prompt`, `options: [{id, text}]`, `correct: [optionId, ...]`, and optional `explanation`.
 - Fill in the blanks: `type: "cloze"`, `prompt`, `sentence` with one `{{blank}}` per input, and `blanks` with one array of accepted strings per input in sentence order. For example, `"sentence": "Wir {{blank}} gestern {{blank}}.", "blanks": [["sind"], ["gelaufen", "gerannt"]]`. Matching preserves case and accents, normalizes Unicode to NFC, and ignores leading, trailing, and repeated whitespace. **Antwort prüfen** marks each input in place and locks the responses for that attempt. The review shows accepted answers and a score per blank.
+- Sentence matching: `type: "sentence-parts"`. Each label earns one point for the exact selection. Checking requires a selection for every label. A missed label makes the sentence eligible for retry.
 - FRQ: `type: "frq"`, `prompt`; no options, automatic grade, or model answer. Plain multiline text only; skipping is allowed and answers can be edited in final review.
 - Shared optional fields: `topic` (display label), `language`, `skills` (stable English concept tags, such as `digestion.mouth`), `image: {src: "./assets/example.svg", alt: "..."}`, `mermaid`, and `diagramDescription`.
 
-Questions shuffle within sections in the order MCQ, fill-in-the-blank, and FRQ. MCQ options also shuffle. Only the exact correct set earns an MCQ point. Avoid position-dependent options. Browser answers use `localStorage` under `lernraum:<quiz-id>`, with the complete question snapshot, drafts, selections, order, and original/retry state. There is no app expiration. Reloading or reopening the same set restores the saved attempt. Copying does not clear it. Incompatible legacy data is preserved with a raw-data copy option until an explicit reset. Browser data clearing, private browsing, or unavailable storage can prevent persistence.
+Questions shuffle within sections in the order MCQ, fill-in-the-blank, sentence matching, and FRQ. MCQ options also shuffle. Only the exact correct set earns an MCQ point. Avoid position-dependent options. Browser answers use `localStorage` under `lernraum:<quiz-id>`, with the complete question snapshot, drafts, selections, order, and original/retry state. There is no app expiration. Reloading or reopening the same set restores the saved attempt. Copying does not clear it. Incompatible legacy data is preserved with a raw-data copy option until an explicit reset. Browser data clearing, private browsing, or unavailable storage can prevent persistence.
 
 The UI remains German and content is rendered as plain text, except explicitly supplied images and Mermaid diagrams. FRQs are not automatically assessed. Retry scores remain separate from the original full-test report.
+
+### Sentence matching
+
+Add this object to the `questions` array of a set's `quiz.json`.
+
+```json
+{
+  "id": "split-predicate",
+  "type": "sentence-parts",
+  "mode": "free",
+  "prompt": "Bestimme Subjekt und Prädikat.",
+  "labels": ["Subjekt", "Prädikat"],
+  "chunks": [["Der neue Schüler", 0], ["ruft", 1], ["seinen Freund", null], ["an.", 1]],
+  "explanation": "„Ruft“ und „an“ bilden zusammen das Prädikat."
+}
+```
+
+Write chunks in sentence order. Each pair contains the text and its zero-based index in `labels`. Use `null` for unasked words. Repeat an index for separated parts. Every label needs a solution. The app joins chunks with spaces and checks word positions, so repeated words remain distinct. Attach punctuation to adjacent words.
+
+- `"mode": "free"` (default) lets learners drag across words or tap the two endpoints. Use **+ Teil** for separated words.
+- `"mode": "chunks"` displays the chunks as draggable units. Learners can also select a label and then click or tap a unit.
+
+Run `node scripts/build.mjs --fixtures` and then `npm start` to open the [local example set](http://127.0.0.1:4173/sentence-parts/). Its [quiz.json](tests/fixtures/sentence-parts/quiz.json) demonstrates both modes.
 
 ## Import answers and prepare targeted follow-up questions
 
@@ -127,7 +151,7 @@ npm run answers:import -- --learner learner-001 --test biology-grade-8-2026-11 -
 npm run answers:gaps -- --learner learner-001 --test biology-grade-8-2026-11
 ```
 
-Import checks the title and version and matches every question and selected option to that quiz. It rejects mismatches and duplicate reports, preserves raw text and the quiz snapshot, and recalculates MCQ and fill-in-the-blank results. An ambiguous text report is rejected for manual clarification. The importer treats the literal FRQ response “Nicht beantwortet” as skipped.
+Import checks the title and version and matches every question and selected option to that quiz. It rejects mismatches and duplicate reports, preserves raw text and the quiz snapshot, and recalculates MCQ, sentence matching, and fill-in-the-blank results. An ambiguous text report is rejected for manual clarification. The importer treats the literal FRQ response “Nicht beantwortet” as skipped.
 
 ### Share and import a PrivateBin link
 

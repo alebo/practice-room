@@ -25,9 +25,11 @@ When authoring from supplied materials, read `content/tests/<test>/sources/READM
 | --- | --- |
 | Single-answer MCQ | `type: 'mcq'` or omitted. One option ID in `correct`; visitor selects one option. |
 | Multiple-answer MCQ | Same schema, with multiple option IDs in `correct`; visitor selects all applicable options. |
+| Fill in the blanks | `type: 'cloze'`. Use `{{blank}}` in `sentence` and one array of accepted answers per blank in `blanks`. |
+| Sentence matching | `type: 'sentence-parts'` with `labels` and `chunks`. Use `mode: 'free'` for word selection or `mode: 'chunks'` for draggable phrases. |
 | Free response (FRQ) | `type: 'frq'`. Visitor writes multiline plain text. No automatic grading or model answer; an external verifier assesses the copied response. |
 
-MCQs appear first, followed by FRQs. Questions shuffle within each section, and MCQ options shuffle independently. Questions must stand on their own: avoid references to question position, option letters, “all of the above,” or an assumed previous answer. Refer to an option's content if a reference is necessary.
+Sections appear in this order: MCQs, fill-in-the-blank, sentence matching, then FRQs. Questions shuffle within each section, and MCQ options shuffle independently. Questions must stand on their own: avoid references to question position, option letters, “all of the above,” or an assumed previous answer. Refer to an option's content if a reference is necessary.
 
 MCQs award one point only for the exact correct set, with no partial credit. Visitors press **Antwort prüfen**, see the correct options and an optional explanation, then continue; checked MCQ answers cannot be edited. **Weiß ich nicht** submits an empty selection, shows the solution, and allows continuing. It earns no point, remains eligible for retry, and appears as **Nicht beantwortet** in the review and report. Imported evidence marks it as unanswered rather than inventing an incorrect choice. The **Zurück** button returns to earlier questions during an attempt. FRQs can be skipped, save drafts as the visitor types, and remain editable when revisited or in the final review. Navigation preserves later drafts across reloads; checked MCQs remain locked. Blank or whitespace-only responses appear as **Nicht beantwortet**.
 
@@ -37,7 +39,7 @@ Do not present attachments, drawing inputs, audio/video responses, automatic sho
 
 The `quiz.json` object contains `id`, integer `version`, default `language`, `title`, `subtitle`, `label`, and a `questions` array. Preserve stable IDs; increment `version` when changing test content. Browser attempts retain a full question snapshot and remain readable and copyable across version changes. Only an explicitly confirmed full restart replaces the saved answers with an attempt on the latest version. Incompatible legacy data is preserved for raw-data copying rather than overwritten.
 
-Every question needs a unique stable `id` and a plain-text `prompt`. Optional fields shared by MCQs and FRQs:
+Every question needs a unique stable `id` and a plain-text `prompt`. Shared optional fields:
 
 - `topic`: short display label.
 - `language`: language tag such as `de`, `en`, or `pl`; falls back to the quiz language. The UI and report labels stay German, while question content may use another language.
@@ -47,6 +49,8 @@ Every question needs a unique stable `id` and a plain-text `prompt`. Optional fi
 Plain-text prompts, options, and explanations are not interpreted as Markdown or HTML. Images and diagrams belong to the question; there is no dedicated media field for an individual answer option.
 
 For MCQs, provide `options: [{ id, text }, ...]`, with unique option IDs within each question, and a non-empty `correct` array of existing option IDs. Optional `explanation` appears after checking. Do not invent the correct answer or silently resolve an ambiguous source question; clarify material ambiguity with the user.
+
+For sentence matching, write unique `labels` in display order. Each `chunks` entry is `[text, zeroBasedLabelIndex]` in sentence order. Attach punctuation to adjacent words. Use `null` for unused chunks and repeat an index for split predicates. Give each label at least one chunk. For example, `"labels": ["Subjekt", "Prädikat"], "chunks": [["Sie", 0], ["ruft", 1], ["mich", null], ["an.", 1]]`. Free mode hides the boundaries. In chunks mode, keep each intended contiguous answer together. The learner fills all rows before checking. Each exact match earns one point. Use a distinct prompt or sentence for each question so reports can be imported. See `tests/fixtures/sentence-parts/quiz.json` for both modes.
 
 For FRQs, omit `options`, `correct`, and `explanation`. Do not put a model answer or grading rubric in the public question file as though it will be hidden from visitors. Prepare verifier-only guidance separately if requested.
 
@@ -86,6 +90,7 @@ The **Ergebnis zur Prüfung teilen** section prioritizes creating and copying a 
 
 - Test label, title, version, and link.
 - Original full-test MCQ score and per-question results, selected answers, and correct answers.
+- Fill-in-the-blank and sentence matching answers, corrections, and submitted retry rounds. Sentence evidence uses `pairResults` in label order.
 - Every FRQ prompt and its current edited response, or **Nicht beantwortet**; FRQs are explicitly ungraded.
 - Image `alt` descriptions and `diagramDescription` text. Visuals are not embedded, and Mermaid source is not included; the test link supplies visual context.
 

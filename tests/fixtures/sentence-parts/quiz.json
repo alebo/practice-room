@@ -1,0 +1,126 @@
+{
+  "id": "sentence-parts-demo",
+  "language": "de",
+  "version": 1,
+  "title": "Satzglieder bestimmen",
+  "label": "Deutsch · Grammatik",
+  "subtitle": "Ordne jedem Begriff die passenden Wörter zu.",
+  "questions": [
+    {
+      "id": "subject-clause",
+      "type": "sentence-parts",
+      "mode": "free",
+      "prompt": "Bestimme den Subjektsatz und die übrigen Satzglieder.",
+      "labels": [
+        "Subjektsatz",
+        "Prädikat",
+        "Akkusativobjekt"
+      ],
+      "chunks": [
+        [
+          "Dass du heute kommst,",
+          0
+        ],
+        [
+          "freut",
+          1
+        ],
+        [
+          "mich.",
+          2
+        ]
+      ],
+      "explanation": "Wer oder was freut mich? Der ganze Nebensatz ist das Subjekt."
+    },
+    {
+      "id": "object-clause",
+      "type": "sentence-parts",
+      "mode": "chunks",
+      "prompt": "Ordne die Bausteine des Satzes zu.",
+      "labels": [
+        "Objektsatz",
+        "Subjekt",
+        "Prädikat"
+      ],
+      "chunks": [
+        [
+          "Meine Schwester",
+          1
+        ],
+        [
+          "weiß,",
+          2
+        ],
+        [
+          "wo der Schlüssel liegt.",
+          0
+        ]
+      ],
+      "explanation": "Was weiß meine Schwester? Der Nebensatz gibt die Antwort."
+    },
+    {
+      "id": "split-verb",
+      "type": "sentence-parts",
+      "mode": "free",
+      "prompt": "Finde das zweiteilige Prädikat und die übrigen Satzglieder.",
+      "labels": [
+        "Prädikat",
+        "Akkusativobjekt",
+        "Subjekt"
+      ],
+      "chunks": [
+        [
+          "Der neue Schüler",
+          2
+        ],
+        [
+          "ruft",
+          0
+        ],
+        [
+          "seinen besten Freund",
+          1
+        ],
+        [
+          "an.",
+          0
+        ]
+      ],
+      "explanation": "„Ruft“ und „an“ bilden zusammen das Prädikat. Der Infinitiv lautet „anrufen“."
+    },
+    {
+      "id": "objects",
+      "type": "sentence-parts",
+      "mode": "chunks",
+      "prompt": "Ordne Subjekt und Objekte zu.",
+      "labels": [
+        "Dativobjekt",
+        "Subjekt",
+        "Akkusativobjekt"
+      ],
+      "chunks": [
+        [
+          "Nach der Pause",
+          null
+        ],
+        [
+          "zeigt",
+          null
+        ],
+        [
+          "Lina",
+          1
+        ],
+        [
+          "ihrer Freundin",
+          0
+        ],
+        [
+          "das Foto.",
+          2
+        ]
+      ],
+      "explanation": "Wem zeigt Lina das Foto? Ihrer Freundin. Was zeigt sie ihr? Das Foto."
+    }
+  ]
+}
