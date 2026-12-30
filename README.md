@@ -94,7 +94,7 @@ Browser checks explicitly build with sample assets; ordinary builds and publishi
 
    To preview a different homepage without saving that selection, use `npm run build -- --test biology-grade-8-2026-11 --set 003-targeted-practice`.
 
-4. Review locally, run relevant browser checks, and commit the app/content changes. Push source to `main` when sharing the changes.
+4. Review locally, run relevant browser checks, and commit all intended public changes. Before every deployment, push the source to `origin/main` as `alebo`. The publisher verifies that the build commit matches the current GitHub `main` tip. A local commit alone is insufficient.
 5. When publication is requested, run:
 
    ```sh

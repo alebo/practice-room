@@ -94,6 +94,8 @@ Respect user exclusions when authoring follow-up exercises. Keep learner-specifi
 
 ## Check and publish content
 
+Before any deployment, commit all intended public changes and push them to `origin/main` as `alebo`. Verify that the exact source commit matches the current GitHub `main` tip. Stop if the push or verification fails. This rule also applies to temporary checkouts and recovery builds.
+
 Run `npm test` and `npm run build` after editing question data. Use browser checks for new media or interaction changes; see `README.md`. The mixed-question sample lives in `tests/fixtures/` and is used only for regression coverage. Keep it independent of published content.
 
 `npm run publish:pages` publishes all sets and the selected homepage, using committed code/content and a clean build. Use it when publication is requested, then verify the Pages deployment and live URL. Do not manually synchronize duplicate question files. Ordinary builds exclude private evidence, source materials, text handouts, and test-only assets.
