@@ -9,6 +9,31 @@ async function current(page) {
   const prompt = await page.locator('#view-title').textContent();
   return quiz.questions.find(q=>q.prompt===prompt);
 }
+test('question navigation preserves drafts and only unlocks reached questions', async ({page}) => {
+  await page.goto('/');
+  const segments = page.locator('.question-nav button');
+  await expect(segments.nth(1)).toBeDisabled();
+  await page.keyboard.press('ArrowRight');
+  await expect(segments.first()).toHaveAttribute('aria-current','page');
+  await page.locator('#skip').click();
+  await expect(segments.first()).toHaveAccessibleName('Frage 1 · Nicht beantwortet');
+  await page.keyboard.press('ArrowRight');
+  await expect(segments.nth(1)).toHaveAttribute('aria-current','page');
+  const draft = page.locator('.option input').first();
+  await draft.check();
+  await draft.press('ArrowLeft');
+  await expect(segments.nth(1)).toHaveAttribute('aria-current','page');
+  await draft.check();
+  await segments.first().click();
+  await page.reload();
+  await expect(segments.first()).toHaveAttribute('aria-current','page');
+  await expect(segments.nth(2)).toBeDisabled();
+  await segments.nth(1).press('Enter');
+  await expect(draft).toBeChecked();
+  await expect(draft).toBeEnabled();
+  await expect(segments.nth(1)).toHaveAttribute('data-status','open');
+});
+
 test('complete, reload, review, retry missed, and restart', async ({page}) => {
   const errors=[]; page.on('pageerror',e=>errors.push(e.message));
   await page.goto('/');
