@@ -193,6 +193,12 @@ textarea{display:block;width:100%;min-width:0;resize:vertical;border:1px solid #
 .question-card textarea[readonly] {background:#f7f8f3;resize:vertical;field-sizing:content;min-height:6em}
 .card-bottom a.primary {text-decoration:none}
 
+.frq-prompt {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+
 .question-nav {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(24px, 1fr));
