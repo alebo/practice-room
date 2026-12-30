@@ -4,7 +4,8 @@ if (refreshToken) questionURL.searchParams.set('refresh', refreshToken);
 const { quiz: publishedQuiz } = await import(questionURL.href);
 let quiz = publishedQuiz;
 import { restoreSavedAttempt, serializeAttempt } from './storage.js?v=eb9a4dad961d';
-import { createShare } from './privatebin.js?v=04d0379024ec';
+import { grades, multipartStatus, readFeedback } from './feedback.js?v=1f3e51a796f3';
+import { createShare } from './privatebin.js?v=72bbd7519ab2';
 import { bindSentence } from './sentence.js?v=99c4371a1c75';
 import {
   createAttempt, isCorrect, validateQuiz, isFRQ, isMultiPart, isSentence,
@@ -33,49 +34,79 @@ let storageReadable = true;
 let recoveryRaw = null;
 let mermaidPromise;
 let renderNumber = 0;
-try {
-  validateQuiz(quiz);
-  let raw = null;
-  try { raw = localStorage.getItem(key); }
-  catch { storageAvailable = false; storageReadable = false; }
-  const restored = restoreSavedAttempt(publishedQuiz, raw);
-  if (restored.mode === 'recovery') {
-    recoveryRaw = restored.raw;
-    renderRecovery();
-  } else {
-    quiz = restored.quiz;
-    state = restored.state;
-    save();
-    render();
-  }
-} catch (error) {
-  app.innerHTML = '<h1>Die Übung konnte nicht geladen werden.</h1><p>Bitte versuche es später erneut.</p>';
-  console.error(error);
-}
-const latestButton = document.querySelector('#load-latest');
-latestButton.onclick = async () => {
-  if (!storageAvailable && !confirm('Deine Antworten konnten nicht gespeichert werden. Beim Neuladen gehen sie verloren. Trotzdem fortfahren?')) return;
-  const status = document.querySelector('#latest-status');
-  latestButton.disabled = true;
-  status.textContent = 'Neueste Übung wird gesucht …';
+const feedbackMode = location.hash.startsWith('#feedback=');
+window.addEventListener('hashchange', event => {
+  if ([event.oldURL, event.newURL].some(url => new URL(url).hash.startsWith('#feedback='))) location.reload();
+});
+if (feedbackMode) {
+  latestNavigation.remove();
+  document.querySelector('#restart-dialog').remove();
+  document.querySelector('#storage-note').textContent = 'Nur zur Ansicht · Dein Lernstand bleibt gespeichert.';
   try {
-    const root = new URL('./', import.meta.url);
-    const manifestURL = new URL('latest-sets.json', root);
-    const token = String(Date.now());
-    manifestURL.searchParams.set('refresh', token);
-    const response = await fetch(manifestURL, { cache: 'no-store' });
-    if (!response.ok) throw new Error('Latest set unavailable');
-    const sets = await response.json();
-    const route = sets[latestButton.dataset.test];
-    if (typeof route !== 'string' || !/^tests\/[a-z0-9-]+\/[a-z0-9-]+\/$/.test(route)) throw new Error('Invalid latest set');
-    const target = new URL(route, root);
-    target.searchParams.set('refresh', token);
-    location.assign(target.href);
+    validateQuiz(quiz);
+    const items = await readFeedback(quiz, location.hash);
+    startFeedback(items);
   } catch {
-    status.textContent = 'Die neueste Übung konnte nicht geladen werden. Bitte versuche es erneut.';
-    latestButton.disabled = false;
+    const message = location.hash.startsWith('#feedback=pb.')
+      ? 'Der Kurzlink ist abgelaufen, unvollständig oder momentan nicht erreichbar. Bitte nutze den vollständigen Link aus der Feedback-Datei.'
+      : 'Der Link ist unvollständig oder passt nicht zu dieser Testversion. Bitte fordere einen neuen Link an.';
+    app.innerHTML = `<section class="intro"><h1>Feedback nicht verfügbar</h1><p>${message}</p><a class="secondary" href="./">Zur Übung</a></section>`;
   }
-};
+} else {
+  startPractice();
+}
+
+function startPractice() {
+  document.querySelector('#cancel-restart').onclick = () => document.querySelector('#restart-dialog').close();
+  document.querySelector('#confirm-restart').onclick = () => {
+    document.querySelector('#restart-dialog').close();
+    quiz = publishedQuiz; recoveryRaw = null; storageReadable = true;
+    state = createAttempt(quiz); reportView = false; save(); render(true);
+  };
+  try {
+    validateQuiz(quiz);
+    let raw = null;
+    try { raw = localStorage.getItem(key); }
+    catch { storageAvailable = false; storageReadable = false; }
+    const restored = restoreSavedAttempt(publishedQuiz, raw);
+    if (restored.mode === 'recovery') {
+      recoveryRaw = restored.raw;
+      renderRecovery();
+    } else {
+      quiz = restored.quiz;
+      state = restored.state;
+      save();
+      render();
+    }
+  } catch (error) {
+    app.innerHTML = '<h1>Die Übung konnte nicht geladen werden.</h1><p>Bitte versuche es später erneut.</p>';
+    console.error(error);
+  }
+  const latestButton = document.querySelector('#load-latest');
+  latestButton.onclick = async () => {
+    if (!storageAvailable && !confirm('Deine Antworten konnten nicht gespeichert werden. Beim Neuladen gehen sie verloren. Trotzdem fortfahren?')) return;
+    const status = document.querySelector('#latest-status');
+    latestButton.disabled = true;
+    status.textContent = 'Neueste Übung wird gesucht …';
+    try {
+      const root = new URL('./', import.meta.url);
+      const manifestURL = new URL('latest-sets.json', root);
+      const token = String(Date.now());
+      manifestURL.searchParams.set('refresh', token);
+      const response = await fetch(manifestURL, { cache: 'no-store' });
+      if (!response.ok) throw new Error('Latest set unavailable');
+      const sets = await response.json();
+      const route = sets[latestButton.dataset.test];
+      if (typeof route !== 'string' || !/^tests\/[a-z0-9-]+\/[a-z0-9-]+\/$/.test(route)) throw new Error('Invalid latest set');
+      const target = new URL(route, root);
+      target.searchParams.set('refresh', token);
+      location.assign(target.href);
+    } catch {
+      status.textContent = 'Die neueste Übung konnte nicht geladen werden. Bitte versuche es erneut.';
+      latestButton.disabled = false;
+    }
+  };
+}
 function save() {
   try {
     if (!storageReadable || recoveryRaw !== null) throw new Error('Saved data is protected.');
@@ -154,22 +185,135 @@ async function renderDiagrams(generation) {
     }
   }
 }
+function startFeedback(items) {
+  document.title = quiz.title + ' · Feedback';
+  let index = 0;
+  const selectedRounds = new Map();
+
+  function show(focus = false) {
+    const item = items[index];
+    const { q, answer, retries } = item;
+    const round = selectedRounds.get(index) ?? 0;
+    const responses = round ? retries[round - 1].responses : answer;
+    const checkedAnswer = isFRQ(q) ? {text: answer, checked: true}
+      : isMultiPart(q) ? {responses, checked: true} : {selected: answer, checked: true};
+    const status = round ? multipartStatus(partResults(q, responses)) : item.status;
+    renderNumber++;
+    const view = {status, feedback: item.feedback, retries, round};
+    app.innerHTML = intro() + questionCard(q, checkedAnswer, index, items.length, view);
+    const form = document.querySelector('#answer-form');
+    form.onsubmit = event => event.preventDefault();
+    if (isSentence(q)) bindSentence(form, q, checkedAnswer);
+    form.onclick = event => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      if (button.dataset.round !== undefined) {
+        selectedRounds.set(index, Number(button.dataset.round));
+        show();
+        document.querySelector('[aria-current=step]').focus();
+      } else if (button.id === 'previous' || button.id === 'next') {
+        index += button.id === 'next' ? 1 : -1;
+        show(true);
+      }
+    };
+    if (focus) document.querySelector('#view-title').focus();
+    renderDiagrams(renderNumber);
+  }
+  show();
+}
+
+function retrySteps(retries, round) {
+  if (!retries.length) return '';
+  return `<nav class="retry-steps" aria-label="Versuche"><span>Versuch</span>${Array.from({length: retries.length + 1}, (_, index) =>
+    `<button type="button" data-round="${index}" aria-label="Versuch ${index + 1}" ${index === round ? 'aria-current="step"' : ''}>${index + 1}</button>`
+  ).join('')}</nav>`;
+}
+
 function exercise() {
-  const q = question(state.order[state.index]);
-  if (isFRQ(q)) return freeResponse(q);
-  if (isMultiPart(q)) return multiPartExercise(q);
-  const answer = state.answers[q.id] || { selected: [], checked: false };
+  const { index, order, answers } = state;
+  const q = question(order[index]);
+  return questionCard(q, answers[q.id], index, order.length);
+}
+
+function questionCard(q, answer, index, total, view = null) {
+  const completed = view ? index + 1 : state.order.filter(id => state.answers[id]?.checked).length;
+  const title = isFRQ(q) ? 'Freie Antwort' : isSentence(q) ? 'Satzglieder' : isMultiPart(q) ? 'Lückentext' : 'MCQ';
+  const topic = isMultiPart(q) ? esc(q.topic || title) : title + ' · ' + esc(q.topic || 'Übung');
+  const section = view ? 'Feedback · ' + title : practiceSection(q, title);
+  const last = index === total - 1;
+  const previous = index > 0 ? '<button class="secondary" id="previous" type="button">← Zurück</button>' : '';
+  let content;
+  if (isFRQ(q)) {
+    content = freeResponse(q, answer?.text || '', view);
+  } else if (isMultiPart(q)) {
+    content = multiPartExercise(q, answer, view);
+  } else {
+    const optionOrder = view ? q.options.map(o => o.id) : state.optionOrder[q.id];
+    content = choices(q, answer || {selected:[],checked:false}, optionOrder, view);
+  }
+  const actions = questionActions(q, answer, last, view);
+  const hint = !view && !isFRQ(q) && !isMultiPart(q) ? '<span class="bottom-hint">Nimm dir die Zeit, die du brauchst.</span>' : '';
+  return `<section class="workspace">
+    <div class="progress-row"><span>${section}</span><strong>${completed} / ${total}${view ? '' : ' abgeschlossen'}</strong></div>
+    <progress value="${completed}" max="${total}" aria-label="${view ? 'Frage' : 'Abgeschlossene Fragen'}"></progress>
+    <article class="question-card">
+      <div class="question-meta"><span>FRAGE ${String(index + 1).padStart(2,'0')} <span class="muted">/ ${String(total).padStart(2,'0')}</span></span><span class="topic">${topic}</span></div>
+      ${passage(q)}
+      <form id="answer-form">
+        ${content}
+        <div class="card-bottom">${previous || hint}${actions}</div>
+      </form>
+    </article>
+    <div class="under-card">${view ? (last ? '' : '<a class="text-button" href="./">Zur Übung</a>') : practiceFooter(q)}</div>
+  </section>`;
+}
+
+function questionActions(q, answer, last, view) {
+  if (view && last) {
+    return '<a class="primary" href="./">Zur Übung →</a>';
+  }
+  if (answer?.checked && (view || !isFRQ(q))) {
+    return `<button class="primary" id="next" type="button">${last ? 'Ergebnis ansehen' : 'Nächste Frage'} <span aria-hidden="true">→</span></button>`;
+  }
+  if (isFRQ(q)) {
+    return `<button class="primary" type="submit">${last ? 'Ergebnis ansehen' : 'Weiter'} <span aria-hidden="true">→</span></button>`;
+  }
+  if (isMultiPart(q)) {
+    return `<button class="primary" id="check" type="submit" ${isSentence(q) ? 'disabled' : ''}>${isSentence(q) ? 'Antworten prüfen' : 'Antwort prüfen'} <span aria-hidden="true">→</span></button>`;
+  }
+  return `<button class="secondary" id="skip" type="button">Weiß ich nicht</button><button class="primary" id="check" type="submit" ${answer?.selected.length ? '' : 'disabled'}>Antwort prüfen <span aria-hidden="true">→</span></button>`;
+}
+
+function practiceSection(q, title) {
+  if (isFRQ(q)) return 'Teil 2 · Freie Antworten';
+  if (isMultiPart(q)) return (state.mode === 'missed' ? 'Wiederholung · ' : '') + title;
+  return state.mode === 'missed' ? 'MCQ-Wiederholung' : 'Teil 1 · Multiple Choice';
+}
+
+function practiceFooter(q) {
+  const hint = isFRQ(q) ? '<span>Keine automatische Bewertung.</span>' : isMultiPart(q) ? '' :
+    '<span><span aria-hidden="true">✓</span> Lernen ohne Druck. Fehler gehören dazu.</span>';
+  return `${hint}${state.original ? '<button class="text-button" id="show-report">Gesamtbericht ansehen</button>' : ''}<button class="text-button" id="restart">Neu starten</button>`;
+}
+
+function gradedFeedback(view, detail = '') {
+  const {label, style} = grades[view.status];
+  const {feedback} = view;
+  return `<section class="feedback ${style}" tabindex="-1"><strong>${label}</strong>${detail}${feedback ? `<p class="review-text">${esc(feedback)}</p>` : ''}</section>`;
+}
+
+function choices(q, answer, optionOrder, view) {
   const multiple = q.correct.length > 1;
-  const completed = state.order.filter(id => state.answers[id]?.checked).length;
-  return `<section class="workspace"><div class="progress-row"><span>${state.mode === 'missed' ? 'MCQ-Wiederholung' : 'Teil 1 · Multiple Choice'}</span><strong>${completed} / ${state.order.length} abgeschlossen</strong></div><progress value="${completed}" max="${state.order.length}" aria-label="Abgeschlossene Fragen"></progress><article class="question-card"><div class="question-meta"><span>FRAGE ${String(state.index + 1).padStart(2,'0')} <span class="muted">/ ${String(state.order.length).padStart(2,'0')}</span></span><span class="topic">MCQ · ${esc(q.topic || 'Übung')}</span></div>${passage(q)}<form id="answer-form"><fieldset ${answer.checked ? 'disabled' : ''}><legend id="view-title" tabindex="-1" lang="${esc(q.language || quiz.language)}">${esc(q.prompt)}</legend><p class="selection-hint" id="selection-hint">${multiple ? 'Mehrere Antworten sind richtig. Wähle alle passenden aus.' : 'Genau eine Antwort ist richtig.'}</p>${media(q)}<div class="options" lang="${esc(q.language || quiz.language)}">${state.optionOrder[q.id].map((id, i) => {
+  return `<fieldset ${answer.checked ? 'disabled' : ''}><legend id="view-title" tabindex="-1" lang="${esc(q.language || quiz.language)}">${esc(q.prompt)}</legend><p class="selection-hint" id="selection-hint">${multiple ? 'Mehrere Antworten sind richtig. Wähle alle passenden aus.' : 'Genau eine Antwort ist richtig.'}</p>${media(q)}<div class="options" lang="${esc(q.language || quiz.language)}">${optionOrder.map((id, i) => {
     const option = q.options.find(o => o.id === id);
     const selected = answer.selected.includes(id);
     const correct = q.correct.includes(id);
     const status = answer.checked ? correct ? 'correct' : selected ? 'incorrect' : '' : '';
     return `<label class="option ${status}"><input type="${multiple ? 'checkbox' : 'radio'}" name="answer" value="${esc(id)}" ${selected ? 'checked' : ''} aria-describedby="selection-hint"><span class="option-letter" aria-hidden="true">${String.fromCharCode(65+i)}</span><span class="option-text">${esc(option.text)}</span>${answer.checked && (correct || selected) ? `<span class="answer-tag">${correct ? '✓ Richtig' : '× Falsch'}</span>` : ''}</label>`;
-  }).join('')}</div></fieldset><div id="feedback" aria-live="polite">${answer.checked ? feedback(q, answer) : ''}</div><div class="card-bottom">${state.index > 0 ? '<button class="secondary" id="previous" type="button">← Zurück</button>' : '<span class="bottom-hint">Nimm dir die Zeit, die du brauchst.</span>'}${answer.checked ? `<button class="primary" id="next" type="button">${state.index === state.order.length - 1 ? 'Ergebnis ansehen' : 'Nächste Frage'} <span aria-hidden="true">→</span></button>` : `<button class="secondary" id="skip" type="button">Weiß ich nicht</button><button class="primary" id="check" type="submit" ${answer.selected.length ? '' : 'disabled'}>Antwort prüfen <span aria-hidden="true">→</span></button>`}</div></form></article><div class="under-card"><span><span aria-hidden="true">✓</span> Lernen ohne Druck. Fehler gehören dazu.</span>${state.original ? '<button class="text-button" id="show-report">Gesamtbericht ansehen</button>' : ''}<button class="text-button" id="restart">Neu starten</button></div></section>`;
+  }).join('')}</div></fieldset><div id="feedback" aria-live="polite">${answer.checked ? feedback(q, answer, view) : ''}</div>`;
 }
-function feedback(q, answer) {
+function feedback(q, answer, view) {
+  if (view) return gradedFeedback(view, q.explanation ? `<p lang="${esc(q.language || quiz.language)}">${esc(q.explanation)}</p>` : '');
   const correct = isCorrect(q, answer.selected);
   return `<section class="feedback ${correct ? 'positive' : 'negative'}" tabindex="-1"><strong>${correct ? 'Richtig! Gut gemacht.' : !answer.selected.length ? 'Nicht beantwortet.' : 'Noch nicht ganz richtig.'}</strong>${!correct ? '<p>Die richtigen Antworten sind oben grün markiert.</p>' : ''}${q.explanation ? `<p lang="${esc(q.language || quiz.language)}">${esc(q.explanation)}</p>` : ''}</section>`;
 }
@@ -188,47 +332,38 @@ function clozeSentence(q, answer, review = false) {
     return sentence + `<span class="cloze-blank ${status || ''}">${input}${label}</span>` + esc(part);
   }, '')}</p>`;
 }
-function multiPartExercise(q) {
+function multiPartExercise(q, answer, view) {
   const matching = isSentence(q);
-  const title = matching ? 'Satzglieder' : 'Lückentext';
-  const total = matching ? q.labels.length : q.blanks.length;
-  const answer = state.answers[q.id];
-  const completed = state.order.filter(id => state.answers[id]?.checked).length;
-  const checked = answer?.checked;
-  const correct = checked ? partResults(q, answer.responses).filter(status => status === 'correct').length : 0;
-  const nextLabel = state.index === state.order.length - 1 ? 'Ergebnis ansehen' : 'Nächste Frage';
-  return `<section class="workspace">
-    <div class="progress-row"><span>${state.mode === 'missed' ? 'Wiederholung · ' : ''}${title}</span><strong>${completed} / ${state.order.length} abgeschlossen</strong></div>
-    <progress value="${completed}" max="${state.order.length}" aria-label="Abgeschlossene Fragen"></progress>
-    <article class="question-card">
-      <div class="question-meta"><span>FRAGE ${state.index + 1} / ${state.order.length}</span><span class="topic">${esc(q.topic || title)}</span></div>
-      ${passage(q)}
-      <form id="answer-form">
-        <h2 id="view-title" tabindex="-1" lang="${esc(q.language || quiz.language)}">${esc(q.prompt)}</h2>
+  const results = answer?.checked ? partResults(q, answer.responses) : [];
+  const correct = results.filter(status => status === 'correct').length;
+  const score = `${correct} von ${results.length} ${matching ? 'Zuordnungen' : 'Lücken'} richtig.`;
+  let verdict = '';
+  if (view) {
+    const explanation = !matching && q.explanation ? `<p>${esc(q.explanation)}</p>` : '';
+    verdict = gradedFeedback(view, `<p>${score}</p>${explanation}`);
+  } else if (answer?.checked) {
+    verdict = `<p class="feedback ${correct === results.length ? 'positive' : 'negative'}" tabindex="-1">${score}</p>`;
+  }
+  return `<h2 id="view-title" tabindex="-1" lang="${esc(q.language || quiz.language)}">${esc(q.prompt)}</h2>
         ${media(q)}
+        ${view ? retrySteps(view.retries, view.round) : ''}
         ${matching ? `<div class="sentence-match" lang="${esc(q.language || quiz.language)}">
           <div id="sentence" aria-label="Satz"></div>
           <p id="hint" class="selection-hint" aria-live="polite"></p>
           <div id="rows" class="options"></div>
           <span id="score" role="status"></span>
         </div>` : clozeSentence(q, answer)}
-        ${checked ? `<p class="feedback ${correct === total ? 'positive' : 'negative'}" tabindex="-1">${correct} von ${total} ${matching ? 'Zuordnungen' : 'Lücken'} richtig.</p>` : ''}
-        <div class="card-bottom">
-          ${state.index > 0 ? '<button class="secondary" id="previous" type="button">← Zurück</button>' : ''}
-          ${checked ? `<button class="primary" id="next" type="button">${nextLabel} <span aria-hidden="true">→</span></button>` : `<button class="primary" id="check" type="submit" ${matching ? 'disabled' : ''}>${matching ? 'Antworten prüfen' : 'Antwort prüfen'} <span aria-hidden="true">→</span></button>`}
-        </div>
-      </form>
-    </article>
-    <div class="under-card">
-      ${state.original ? '<button class="text-button" id="show-report">Gesamtbericht ansehen</button>' : ''}
-      <button class="text-button" id="restart">Neu starten</button>
-    </div>
-  </section>`;
+        ${verdict}`;
 }
-function freeResponse(q) {
-  const text = state.answers[q.id]?.text || '';
-  const completed = state.order.filter(id => state.answers[id]?.checked).length;
-  return `<section class="workspace"><div class="progress-row"><span>Teil 2 · Freie Antworten</span><strong>${completed} / ${state.order.length} abgeschlossen</strong></div><progress value="${completed}" max="${state.order.length}" aria-label="Abgeschlossene Fragen"></progress><article class="question-card"><div class="question-meta"><span>FRAGE ${state.index + 1} / ${state.order.length}</span><span class="topic">Freie Antwort · ${esc(q.topic || 'Übung')}</span></div>${passage(q)}<form id="answer-form"><h2 id="view-title" tabindex="-1" lang="${esc(q.language || quiz.language)}">${esc(q.prompt)}</h2><p id="frq-hint" class="selection-hint">Diese Antwort wird extern geprüft. Du kannst sie leer lassen und später über „Zurück“ oder am Ende bearbeiten.</p>${media(q)}<label class="response-label" for="free-answer">Deine Antwort</label><textarea id="free-answer" rows="7" aria-describedby="frq-hint" lang="${esc(q.language || quiz.language)}" placeholder="Schreibe deine Gedanken hier auf …">${esc(text)}</textarea><div class="card-bottom">${state.index > 0 ? '<button class="secondary" id="previous" type="button">← Zurück</button>' : ''}<button class="primary" type="submit">${state.index === state.order.length - 1 ? 'Ergebnis ansehen' : 'Weiter'} <span aria-hidden="true">→</span></button></div></form></article><div class="under-card"><span>Keine automatische Bewertung.</span><button class="text-button" id="restart">Neu starten</button></div></section>`;
+
+function freeResponse(q, text, view) {
+  const hint = view ? '' : '<p id="frq-hint" class="selection-hint">Diese Antwort wird extern geprüft. Du kannst sie leer lassen und später über „Zurück“ oder am Ende bearbeiten.</p>';
+  return `<h2 id="view-title" tabindex="-1" lang="${esc(q.language || quiz.language)}">${esc(q.prompt)}</h2>
+    ${hint}${media(q)}
+    <label class="response-label" for="free-answer">Deine Antwort</label>
+    <textarea id="free-answer" rows="7" lang="${esc(q.language || quiz.language)}"
+      ${view ? 'readonly placeholder="Nicht beantwortet"' : 'aria-describedby="frq-hint" placeholder="Schreibe deine Gedanken hier auf …"'}>${esc(text)}</textarea>
+    ${view ? gradedFeedback(view) : ''}`;
 }
 function advance() {
   if (state.index === state.order.length - 1) state.done = true;
@@ -457,9 +592,3 @@ function renderRecovery() {
   };
 }
 function requestRestart() { document.querySelector('#restart-dialog').showModal(); }
-document.querySelector('#cancel-restart').onclick = () => document.querySelector('#restart-dialog').close();
-document.querySelector('#confirm-restart').onclick = () => {
-  document.querySelector('#restart-dialog').close();
-  quiz = publishedQuiz; recoveryRaw = null; storageReadable = true;
-  state = createAttempt(quiz); reportView = false; save(); render(true);
-};
