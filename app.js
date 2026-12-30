@@ -6,7 +6,7 @@ let quiz = publishedQuiz;
 import { restoreSavedAttempt, serializeAttempt } from './storage.js?v=84bb7f44fe75';
 import { grades, multipartStatus, readFeedback } from './feedback.js?v=fb28589dee5b';
 import { createShare } from './privatebin.js?v=72bbd7519ab2';
-import { bindSentence } from './sentence.js?v=6b384f734ad1';
+import { bindSentence } from './sentence.js?v=491d0ef1535c';
 import {
   createAttempt, isCorrect, validateQuiz, isFRQ, isMultiPart, isSentence,
   clozeParts, partLabels, sentenceParts, phrase, partResults,

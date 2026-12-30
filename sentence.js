@@ -23,24 +23,26 @@ export function bindSentence(form, q, answer, onChange) {
 
   const units = guided ? groups : words.map((_, i) => [i]);
   units.forEach((unit, i) => {
-    const button = makeButton();
-    button.textContent = unit.map(id => words[id]).join(' ');
-    button.dataset.id = i;
+    const token = graded ? document.createElement('span') : makeButton();
+    token.textContent = unit.map(id => words[id]).join(' ');
+    token.dataset.id = i;
+    if (guided) token.className = 'chunk';
+    if (i) sentence.append(' ');
+    sentence.append(token);
+    if (graded) return;
     if (guided) {
-      button.className = 'chunk';
-      button.draggable = true;
-      button.ondragstart = event => event.dataTransfer.setData('application/x-chunk', String(i));
-      button.onclick = () => assign(unit);
+      token.draggable = true;
+      token.ondragstart = event => event.dataTransfer.setData('application/x-chunk', String(i));
+      token.onclick = () => assign(unit);
     } else {
-      button.onclick = event => {
-        if (!graded && (event.detail === 0 || event.pointerType === 'touch')) tap(i);
+      token.onclick = event => {
+        if (event.detail === 0 || event.pointerType === 'touch') tap(i);
       };
     }
-    if (i) sentence.append(' ');
-    sentence.append(button);
   });
 
   render();
+  if (graded || guided) return;
 
   function select(row, append = false) {
     active = row;
@@ -71,21 +73,19 @@ export function bindSentence(form, q, answer, onChange) {
   }
 
   function paint() {
-    for (const button of sentence.children) {
-      const id = Number(button.dataset.id);
+    for (const token of sentence.children) {
+      const id = Number(token.dataset.id);
       const word = guided ? groups[id][0] : id;
       const owner = answers.findIndex(answer => answer.includes(word));
       const preview = drag && word >= Math.min(drag.start, drag.end) && word <= Math.max(drag.start, drag.end);
-      if (preview || anchor === word || answers[active].includes(word)) button.dataset.tone = active % 4;
-      else if (owner >= 0) button.dataset.tone = owner % 4;
-      else delete button.dataset.tone;
-      button.disabled = graded;
-      button.draggable = guided && !graded;
+      if (preview || anchor === word || answers[active].includes(word)) token.dataset.tone = active % 4;
+      else if (owner >= 0) token.dataset.tone = owner % 4;
+      else delete token.dataset.tone;
     }
   }
 
   sentence.onpointerdown = event => {
-    if (guided || graded || event.pointerType === 'touch' || event.button !== 0 || !event.target.matches('button')) return;
+    if (event.pointerType === 'touch' || event.button !== 0 || !event.target.matches('button')) return;
     const start = Number(event.target.dataset.id);
     sentence.setPointerCapture(event.pointerId);
     drag = { start, end: start };
