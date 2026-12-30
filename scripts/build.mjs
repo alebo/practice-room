@@ -21,7 +21,7 @@ await rm(dist,{recursive:true,force:true});
 await mkdir(dist,{recursive:true});
 const version = content => createHash('sha256').update(content).digest('hex').slice(0,12);
 const versions = {};
-for (const file of ['quiz.js','storage.js','privatebin.js','sentence.js','app.js','styles.css']) {
+for (const file of ['quiz.js','storage.js','privatebin.js','sentence.js','feedback.js','app.js','styles.css']) {
   let source = await readFile(path.join(root,'app',file), 'utf8');
   for (const [dependency, hash] of Object.entries(versions)) {
     source = source.replaceAll(`from './${dependency}'`, `from './${dependency}?v=${hash}'`);

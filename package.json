@@ -13,6 +13,7 @@
     "set:activate": "node scripts/sets.mjs activate",
     "publish:pages": "node scripts/publish.mjs",
     "answers:import": "node scripts/answers.mjs import",
+    "answers:feedback": "node scripts/answers.mjs feedback",
     "answers:gaps": "node scripts/answers.mjs gaps"
   },
   "dependencies": {

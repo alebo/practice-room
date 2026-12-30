@@ -52,7 +52,7 @@ export async function encryptReport(report, expiration = '3day') {
   const ciphertext = await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:encoder.encode(JSON.stringify(adata)),tagLength:128},key,encoder.encode(JSON.stringify({paste:report})));
   return { key:encodeKey(keyBytes), payload:{v:2,adata,ct:toBase64(new Uint8Array(ciphertext)),meta:{expire:expiration}} };
 }
-async function readBounded(stream, limit) {
+export async function readBounded(stream, limit) {
   if (!stream) throw new Error('Empty response.');
   const reader = stream.getReader();
   const chunks = []; let length = 0;

@@ -63,7 +63,7 @@ test('evidence summaries refuse to combine different tests',()=>{
 
 test('answer CLI stores imports and summaries separately per learner and test',async()=>{
   const {execFileSync}=await import('node:child_process');
-  const {mkdir,writeFile,readFile,rm,access}=await import('node:fs/promises');
+  const {mkdir,writeFile,readFile,rm,access,readdir}=await import('node:fs/promises');
   const {listSets,root}=await import('../scripts/lib/content.mjs');
   const learner=`test-isolation-${process.pid}`;
   const directory=`${root}/private/learners/${learner}`;
@@ -84,6 +84,29 @@ test('answer CLI stores imports and summaries separately per learner and test',a
       run(['import','--learner',learner,'--test',item.test,'--set',item.set,'--file',file]);
       run(['gaps','--learner',learner,'--test',item.test]);
       const summary=JSON.parse(await readFile(`${directory}/tests/${item.test}/knowledge-gaps.json`,'utf8'));
+      const attemptsDir = `${directory}/tests/${item.test}/attempts`;
+      const [id] = await readdir(attemptsDir);
+      const folder = `${attemptsDir}/${id}`;
+      const review = JSON.parse(await readFile(folder+'/review.json','utf8'));
+      const first = review.questions[item.quiz.questions[0].id];
+      first.notes = 'Verifier only';
+      first.feedback = 'Weiter so!';
+      await writeFile(folder+'/review.json',JSON.stringify(review));
+      const output = run(['feedback','--learner',learner,'--test',item.test,'--attempt',id]);
+      assert.doesNotMatch(output.toString(),/#feedback=/);
+      const text = await readFile(folder+'/feedback.txt','utf8');
+      const json = await readFile(folder+'/feedback.json','utf8');
+      assert.ok(text.includes(item.quiz.questions[0].prompt));
+      assert.ok(text.includes('Weiter so!'));
+      assert.ok(!text.includes('Verifier only') && !json.includes('Verifier only'));
+      const link = new URL(text.split('\n')[2]);
+      assert.equal(link.pathname, `/practice-room/tests/${item.test}/${item.set}/`);
+      assert.equal(link.search, '');
+      const {readFeedback} = await import('../app/feedback.js');
+      const items = await readFeedback(item.quiz,link.hash);
+      assert.equal(items.length,item.quiz.questions.length);
+      assert.equal(items.find(item=>item.feedback).feedback,'Weiter so!');
+      await assert.rejects(readFeedback({...item.quiz,version:item.quiz.version+1},link.hash),/version/);
       assert.equal(summary.test,item.test);
       assert.ok(summary.skills.flatMap(s=>s.evidence).every(e=>e.test===item.test));
       assert.throws(()=>run(['import','--learner',learner,'--test',item.test,'--set',item.set,'--file',file]),/already imported/);

@@ -32,6 +32,7 @@ private/
       review.json                     Verifier assessments and notes
     knowledge-gaps.json               Evidence for this test only, grouped by skill
 .agents/skills/quiz-content/           Project-local question-authoring skill
+.agents/skills/quiz-feedback/          Report import, grading, and learner feedback
 tests/                                Unit/browser checks and sample fixtures
 deployment/pages-workflow.yml         Optional Actions workflow template
 .playwright/                          Generated browser-test results and reports, ignored
@@ -175,6 +176,20 @@ For FRQs, edit the attempt's `review.json`: `assessment` is `unreviewed`, `corre
 The resulting local `private/learners/<learner-id>/tests/<test>/knowledge-gaps.json` groups evidence by `skills` (or `topic` as a fallback), recording the original prompt, missed correct options, incorrect selections, verifier notes, and attempt references. Unreviewed FRQs are listed separately and do not count as gaps. Import timestamps are not the dates when the learner took the test. Repeated attempts are retained as separate observations, not treated as independent proof of knowledge.
 
 To create the next exercise, read this evidence, choose the concepts needing practice, and author a new set using those skill tags. Keep learner-specific rationale and attempt references in `private/`; publish only the resulting questions. This workflow supports evidence-based authoring; it does not automatically invent questions or infer mastery from a single answer.
+
+### Return graded feedback
+
+In the attempt's `review.json`, put learner-facing explanations in each question’s `feedback` string. Keep verifier-only observations in `notes`. For example, a free response can have `{"assessment":"partial","notes":"","feedback":"Die Begründung fehlt noch."}`. Regenerate after edits using the imported attempt folder name.
+
+```sh
+npm run answers:feedback -- --learner learner-001 --test biology-grade-8-2026-11 --attempt ATTEMPT_ID
+```
+
+Default generation runs locally. Only when the user explicitly requests a PrivateBin or short messenger link, add `--privatebin` to the same command. This encrypts the compressed feedback locally and uploads the ciphertext to privatebin.net. The text file then starts with a short app link valid for three days, followed by the self-contained link. The app fetches the encrypted snapshot and uses the key in the fragment to decrypt it locally. Anyone with the full short link can read the feedback until expiry. The JSON file stays the same in both modes. If the upload fails, the command saves the local files with the self-contained link and exits with an error. Re-running with the flag creates a fresh paste.
+
+The command writes `feedback.txt` and `feedback.json` beside `review.json` and replaces those two outputs on reruns. The text starts with a link to the specific set. It opens the checked quiz cards one question at a time. Back and Next move through the submitted answers. For cloze and sentence matching, the attempt selector switches the inline corrections and grade between the original and each retry. Learner-facing comments apply to the question across attempts. Free responses show the submitted text and the verifier’s grade. The review is read-only and independent of saved practice progress. The link carries gzip-compressed, base64url-encoded JSON in `#feedback=`. The browser keeps the fragment out of HTTP requests. Anyone with the full link can read the answers and feedback. Keep both files and links private. Long links can be truncated by messaging apps, so send the text file intact.
+
+Schema version 1 includes `quizId`, quiz `version`, and an ordered `questions` array. Each entry contains `id`, `feedback`, and `answer` (option IDs, blank strings, word-index lists per label, or multiline text). Multipart questions can include `retries` with `round` and `responses`. FRQs carry the verifier’s `assessment`. Other grades use the quiz answer key. Mixed multipart results show partial correctness, and MCQs require the exact set. The viewer requires the matching quiz ID, version and questions. For local preview, replace the public site prefix through `/practice-room/` with `http://127.0.0.1:4173/` after building and starting the app.
 
 ## Hosting
 

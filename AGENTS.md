@@ -3,7 +3,8 @@
 - Use English for repository paths, code identifiers, commands, and documentation. German UI and multilingual exercise content are intentional. Preserve existing published quiz/question IDs unless explicitly migrating them.
 - Shared application code lives in `app/`. The canonical exercise data is `content/tests/<test>/sets/<set>/quiz.json`; do not recreate a shared questions file inside `app/`.
 - Use `.agents/skills/prepare-sources/SKILL.md` before source-based exercise generation to maintain one comprehensive, traceable reference at ignored `sources/source-content.txt`. Every test uses `sources/test-scope.txt` for original announced topics, `sources/README.md` for provenance/status and `sources/originals/` for originals; migrate legacy paths and update references. Do not require parallel transcription and summary files.
-- Use `.agents/skills/quiz-content/SKILL.md` when preparing exercises or working with learner evidence.
+- Use `.agents/skills/quiz-content/SKILL.md` to author exercises, including targeted practice from reviewed gaps.
+- Use `.agents/skills/quiz-feedback/SKILL.md` to import learner reports, grade answers, update knowledge gaps, and generate feedback.
 - Learner answers, reviews, and knowledge-gap notes belong exclusively in ignored `private/learners/`. Never commit them or include them in site deployments. The learner may explicitly share an encrypted result through the PrivateBin button; never upload results automatically. Original study materials belong in ignored `content/tests/<test>/sources/`.
 - `quiz.json` and explicitly selected set images are public content. Text handouts may be committed, but the site is built from JSON only.
 - Run `npm test` and `npm run build` after content/tooling changes. Use `npm run test:browser` for UI and navigation changes. Browser tests include separate mixed-question fixtures.
