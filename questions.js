@@ -1,15 +1,16 @@
 export const quiz = {
-  "id": "german-grade-8-2027-01-003-participles-and-sentence-parts",
+  "id": "german-grade-8-2027-01-004-mock-classwork",
   "version": 1,
+  "shuffleQuestions": false,
   "language": "de",
-  "title": "Partizipgruppen, Kommaregeln und Satzglieder",
-  "subtitle": "15 gemischte Übungen (4 Multiple Choice, 3 Lückentexte, 4 interaktive Satzglieder-Aufgaben, 4 freie Aufgaben): Partizip I und II, Pflichtkommas vs. mögliches Komma, Umformungen sowie gezielte Wiederholung zu Adversativsatz, Relativsatz und Satzklammer.",
-  "label": "Deutsch · Klasse 8 · Übung 3",
+  "title": "Probe-Klassenarbeit: Nebensätze, Adverbialsätze und Partizipgruppen",
+  "subtitle": "14 Prüfungsaufgaben (3 Multiple Choice, 2 Lückentexte, 3 Satzglieder-Aufgaben, 6 freie Schreibaufgaben) in fester Reihenfolge zur gezielten Generalprobe für die 2. Klassenarbeit.",
+  "label": "Deutsch · Klasse 8 · Übung 4",
   "questions": [
     {
-      "id": "ger2701-003-mcq-comma-decision",
+      "id": "ger2701-004-mcq-mandatory-vs-optional-commas",
       "type": "mcq",
-      "topic": "Pflichtkommas bei Partizipgruppen",
+      "topic": "Pflichtkommas vs. mögliches Komma",
       "skills": [
         "participle.commas",
         "participle.optional-vs-mandatory"
@@ -18,199 +19,149 @@ export const quiz = {
       "options": [
         {
           "id": "a",
-          "text": "„Die Urkunde erst gestern gedruckt hing schon im Flur.“"
+          "text": "„Das Heft erst am Abend beschriftet lag auf dem Pult.“"
         },
         {
           "id": "b",
-          "text": "„In einen dicken Schal gehüllt so wartete Ben am Bahnhof.“"
+          "text": "„Völlig durchnässt vom Platzregen so erreichte Tim den Bahnhof.“"
         },
         {
           "id": "c",
-          "text": "„Laut vor sich hin pfeifend lief Mia über den Schulhof.“"
+          "text": "„Fröhlich vor sich hin pfeifend räumte Pia die Küche auf.“"
         },
         {
           "id": "d",
-          "text": "„Die sorgfältig verpackten Pakete kamen unbeschädigt an.“"
+          "text": "„Die frisch gestrichenen Bänke trockneten in der Sonne.“"
         }
       ],
       "correct": [
         "a",
         "b"
       ],
-      "explanation": "Pflichtkommas stehen (a) bei einer eingeschobenen Erläuterung zum Nomen („Die Urkunde, erst gestern gedruckt, hing …“) und (b) wenn ein hinweisendes Wort wie „so“ die Partizipgruppe wieder aufnimmt („…, so wartete Ben …“). In (c) ist das Komma nur möglich (,). In (d) steht die Partizipgruppe als Attribut vor dem Nomen – ohne Komma."
+      "explanation": "Pflichtkommas stehen (a) bei einer eingeschobenen Erläuterung nach einem Nomen („Das Heft, erst am Abend beschriftet, lag …“) und (b) wenn das hinweisende Wort „so“ auf die Partizipgruppe verweist. In (c) ist das Komma nur möglich (,). In (d) steht die Gruppe zwischen Artikel und Nomen – ohne Komma."
     },
     {
-      "id": "ger2701-003-mcq-tense-match-relativsatz",
+      "id": "ger2701-004-mcq-embedded-passive-reduction",
       "type": "mcq",
-      "topic": "Partizipgruppe → Relativsatz (Tempus)",
+      "topic": "Passivsatz als eingeschobene Partizip-II-Gruppe",
       "skills": [
-        "participle.to-relative-clause",
-        "grammar.tense-consistency"
-      ],
-      "prompt": "Forme die vorangestellte Partizipgruppe tempusgerecht in einen Relativsatz um: „Der vor dem Tor wartende Bus fuhr endlich los.“ Welche Variante ist richtig?",
-      "options": [
-        {
-          "id": "a",
-          "text": "„Der Bus, der vor dem Tor wartete, fuhr endlich los.“"
-        },
-        {
-          "id": "b",
-          "text": "„Der Bus, der vor dem Tor wartet, fuhr endlich los.“"
-        },
-        {
-          "id": "c",
-          "text": "„Der Bus der vor dem Tor wartete fuhr endlich los.“"
-        },
-        {
-          "id": "d",
-          "text": "„Der Bus, vor dem Tor wartend, fuhr endlich los.“"
-        }
-      ],
-      "correct": [
-        "a"
-      ],
-      "explanation": "Der Hauptsatz steht im Präteritum („fuhr … los“), daher muss auch das gebeugte Verb im Relativsatz im Präteritum stehen („wartete“, nicht „wartet“). Zudem wird der eingeschobene Relativsatz durch paarige Kommas abgetrennt."
-    },
-    {
-      "id": "ger2701-003-mcq-participle-ii-passive-rewrite",
-      "type": "mcq",
-      "topic": "Relativsatz → Partizipgruppe vor dem Nomen",
-      "skills": [
-        "participle.from-relative-clause",
+        "participle.from-main-clauses",
         "participle.commas"
       ],
-      "prompt": "Forme den Relativsatz in eine vorangestellte Partizipgruppe vor dem Nomen um: „Die Bücher, die im Keller gelagert wurden, rochen muffig.“",
+      "prompt": "Füge den zweiten Satz als eingeschobene Partizip-II-Gruppe nach „Plakate“ ein: „Die Plakate hingen im Flur. Sie waren am Vortag gedruckt worden.“ Welche Lösung ist genau richtig?",
       "options": [
         {
           "id": "a",
-          "text": "„Die im Keller gelagerten Bücher rochen muffig.“"
+          "text": "„Die Plakate, am Vortag gedruckt, hingen im Flur.“"
         },
         {
           "id": "b",
-          "text": "„Die, im Keller gelagerten, Bücher rochen muffig.“"
+          "text": "„Die Plakate, am Vortag gedruckt hingen im Flur.“"
         },
         {
           "id": "c",
-          "text": "„Die im Keller lagernden Bücher rochen muffig.“"
+          "text": "„Die Plakate, am Vortag druckend, hingen im Flur.“"
         },
         {
           "id": "d",
-          "text": "„Die Bücher, die im Keller lagerten, rochen muffig.“"
+          "text": "„Die Plakate, sie waren am Vortag gedruckt worden, hingen im Flur.“"
         }
       ],
       "correct": [
         "a"
       ],
-      "explanation": "Bei der Passivbedeutung („gelagert wurden“) wird das Partizip II („gelagerten“) verwendet. Weil die Gruppe direkt zwischen Artikel und Nomen steht, entfällt jedes Komma."
+      "explanation": "Pronomen („Sie“) und Passiv-Hilfsverben („waren … worden“) fallen weg. Die verbleibende Partizip-II-Gruppe („am Vortag gedruckt“) steht als eingeschobene Erläuterung zwischen zwei Pflichtkommas direkt hinter „Die Plakate“."
     },
     {
-      "id": "ger2701-003-mcq-set002-adversativ-vs-temporal",
+      "id": "ger2701-004-mcq-all-adverbial-types",
       "type": "mcq",
-      "topic": "Adversativsatz vs. Temporalsatz",
+      "topic": "Adverbialsatzarten sicher unterscheiden",
       "skills": [
         "adverbial.classify-types",
-        "adverbial.waehrend-dual-role",
-        "adverbial.cause-result-purpose"
+        "adverbial.question-probe",
+        "adverbial.waehrend-dual-role"
       ],
-      "prompt": "Bei welchen Sätzen ist die angegebene Adverbialsatzart genau richtig?",
+      "prompt": "Bei welchen der folgenden Sätze stimmen Nebensatzart und Frageprobe genau?",
       "options": [
         {
           "id": "a",
-          "text": "„Im Juli war der Strand voll, wohingegen er im Oktober fast leer war.“ → Adversativsatz"
+          "text": "„Die Gruppe blieb, wo sie vor dem Wind geschützt war.“ → Lokalsatz (Wo …?)"
         },
         {
           "id": "b",
-          "text": "„Die Straße war vereist, sodass der Bus langsamer fuhr.“ → Konsekutivsatz"
+          "text": "„Während Jonas früh aufsteht, schläft seine Schwester gern lange.“ → Adversativsatz (Was passiert im Gegensatz zu …?)"
         },
         {
           "id": "c",
-          "text": "„Am Samstag spielte unser Team früh, wohingegen es am Sonntag erst abends antrat.“ → Temporalsatz"
+          "text": "„Obwohl der Eintritt teuer war, besuchten wir die Ausstellung.“ → Konsekutivsatz (Mit welcher Folge …?)"
         },
         {
           "id": "d",
-          "text": "„Während es im Tal regnete, schien auf dem Gipfel die Sonne.“ → Temporalsatz"
+          "text": "„Ella stellte den Wecker, damit sie den Bus nicht verpasste.“ → Kausalsatz (Warum …?)"
         }
       ],
       "correct": [
         "a",
         "b"
       ],
-      "explanation": "„wohingegen“ und das gegensätzliche „während“ leiten immer einen Adversativsatz ein (Was passiert im Gegensatz dazu?) – auch wenn Zeitangaben wie „Samstag/Sonntag“ oder „Juli/Oktober“ vorkommen. „sodass“ leitet einen Konsekutivsatz (Folge) ein."
+      "explanation": "„wo“ bildet hier einen Lokalsatz (Ort) und das gegensätzliche „während“ einen Adversativsatz (Gegenüberstellung). „Obwohl“ wäre ein Konzessivsatz (Trotz welcher Umstände?) und „damit“ ein Finalsatz (Wozu / Mit welcher Absicht?)."
     },
     {
-      "id": "ger2701-003-cloze-participle-formation",
+      "id": "ger2701-004-cloze-participle-ii-and-spelling",
       "type": "cloze",
-      "topic": "Partizip I und Partizip II bilden",
+      "topic": "Fachbegriff und Partizip-II-Verkürzung",
       "skills": [
-        "participle.form-i-and-ii"
+        "participle.form-i-and-ii",
+        "participle.from-main-clauses"
       ],
-      "prompt": "Bilde die passende Partizipform (1: Partizip I von „summen“; 2: Partizip II von „blenden“; 3: gebeugtes Partizip II von „verpacken“ vor dem Nomen).",
-      "sentence": "Leise vor sich hin {{blank}}, ging Lena weiter. Von der Sonne {{blank}}, griff Tom zur Brille. Die sorgfältig {{blank}} Kisten kamen sicher an.",
+      "prompt": "Ergänze die Fachschreibweise (1: Wort „Partizip“, 2: römische Ziffer für Partizip Perfekt) und die verkürzte Partizip-II-Form (3).",
+      "sentence": "Im Fachbegriff schreibt man {{blank}} mit zwei „i“ und nutzt römische Ziffern (z. B. Partizip {{blank}} für „geöffnet“). Aus „Sie waren im Flur aufgehängt worden.“ wird die eingeschobene Partizipgruppe „im Flur {{blank}}“.",
       "blanks": [
         [
-          "summend"
+          "Partizip"
         ],
         [
-          "geblendet"
+          "II"
         ],
         [
-          "verpackten"
+          "aufgehängt"
         ]
       ]
     },
     {
-      "id": "ger2701-003-cloze-comma-rule-justification",
+      "id": "ger2701-004-cloze-relativ-and-conjunctions",
       "type": "cloze",
-      "topic": "Pflichtkommas begründen",
+      "topic": "Relativpronomen, Grund, Folge und Ziel",
       "skills": [
-        "participle.comma-justification"
+        "relative.identify-pronoun-and-preposition",
+        "adverbial.cause-result-purpose"
       ],
-      "prompt": "Vervollständige die beiden Begründungen für die Pflichtkommas.",
-      "sentence": "In „Die Vitrine, erst am Morgen gereinigt, glänzte im Licht.“ sind die Kommas Pflicht, weil die eingeschobene Partizipgruppe das Nomen {{blank}} näher erläutert. In „Fest in eine Decke gewickelt, so saß Noah auf der Bank.“ ist das Komma Pflicht, weil das hinweisende Wort {{blank}} auf die Partizipgruppe verweist.",
+      "prompt": "Ergänze Präposition + Relativpronomen (Lücke 1) sowie die passende Konjunktion aus „weil“, „sodass“ und „damit“ (Lücken 2–4).",
+      "sentence": "Die Tasche, {{blank}} Leo das Heft steckte, war schwer. Er nahm eine Taschenlampe mit, {{blank}} die Gruppe im Wald den Weg sah. Es regnete stark, {{blank}} das Fest ausfiel. Das Fest fiel aus, {{blank}} es stark regnete.",
       "blanks": [
         [
-          "Vitrine"
+          "in die"
         ],
         [
-          "so"
+          "damit"
+        ],
+        [
+          "sodass"
+        ],
+        [
+          "weil"
         ]
       ]
     },
     {
-      "id": "ger2701-003-cloze-set002-transforms-and-umlaut",
-      "type": "cloze",
-      "topic": "Umformungen, Umlaut und Relativpronomen",
-      "skills": [
-        "adverbial.clause-to-phrase",
-        "adverbial.phrase-to-clause",
-        "relative.identify-pronoun-and-preposition"
-      ],
-      "prompt": "Ergänze die fehlenden Wörter (achte auf Genitiv, starke Verbformen mit Umlaut sowie Präposition + Relativpronomen).",
-      "sentence": "Obwohl die Sonne schien, blieb es kühl. → Trotz des {{blank}} blieb es kühl. Bei starkem Frost fällt das Spiel aus. → Wenn es stark {{blank}}, {{blank}} das Spiel aus. Das ist die Fähre, {{blank}} wir lange warteten.",
-      "blanks": [
-        [
-          "Sonnenscheins"
-        ],
-        [
-          "friert"
-        ],
-        [
-          "fällt"
-        ],
-        [
-          "auf die"
-        ]
-      ]
-    },
-    {
-      "id": "ger2701-003-sp-embedded-participle-3a",
+      "id": "ger2701-004-sp-embedded-participle-bare-noun",
       "type": "sentence-parts",
-      "topic": "Eingeschobene Partizipgruppe markieren",
+      "topic": "Eingeschobene Partizipgruppe und Bezugswort",
       "skills": [
         "participle.boundaries",
         "participle.commas"
       ],
-      "prompt": "Markiere das Bezugswort, die eingeschobene Partizipgruppe (mit allen dazugehörigen Wörtern) und das Prädikat.",
+      "prompt": "Markiere das Bezugswort (nur das einzelne Nomen ohne Artikel), die eingeschobene Partizipgruppe und das Prädikat.",
       "mode": "free",
       "labels": [
         "Bezugswort",
@@ -219,186 +170,172 @@ export const quiz = {
       ],
       "chunks": [
         [
-          "Die Vitrine,",
+          "Die",
+          null
+        ],
+        [
+          "Urkunde,",
           0
         ],
         [
-          "erst am Morgen gereinigt,",
+          "erst gestern unterschrieben,",
           1
         ],
         [
-          "glänzte",
+          "hing",
           2
         ],
         [
-          "im Licht.",
+          "im Flur.",
           null
         ]
       ]
     },
     {
-      "id": "ger2701-003-sp-resumptive-so-3a",
+      "id": "ger2701-004-sp-relative-clause-anatomy",
       "type": "sentence-parts",
-      "topic": "Partizipgruppe und Signalwort „so“",
+      "topic": "Relativsatz: Bezugswort, Präposition, Pronomen",
       "skills": [
-        "participle.boundaries",
-        "participle.optional-vs-mandatory"
+        "relative.antecedent",
+        "relative.identify-pronoun-and-preposition"
       ],
-      "prompt": "Markiere die ganze Partizipgruppe, das hinweisende Wort und das Subjekt des Hauptsatzes.",
+      "prompt": "Markiere das Bezugswort (nur das einzelne Nomen ohne Artikel), die Präposition und das Relativpronomen.",
       "mode": "free",
       "labels": [
-        "Partizipgruppe",
-        "Hinweisendes Wort",
-        "Subjekt"
+        "Bezugswort",
+        "Präposition",
+        "Relativpronomen"
       ],
       "chunks": [
         [
-          "Fest in eine Decke gewickelt,",
-          0
-        ],
-        [
-          "so",
-          1
-        ],
-        [
-          "saß",
+          "Das",
           null
         ],
         [
-          "Noah",
+          "Zimmer,",
+          0
+        ],
+        [
+          "in",
+          1
+        ],
+        [
+          "dem",
           2
         ],
         [
-          "auf der Bank.",
+          "wir probten, war sehr hell.",
           null
         ]
       ]
     },
     {
-      "id": "ger2701-003-sp-prenominal-and-split-verb",
+      "id": "ger2701-004-sp-subject-clause-and-split-verb",
       "type": "sentence-parts",
-      "topic": "Vorangestellte Partizipgruppe und Satzklammer",
+      "topic": "Subjektsatz und Satzklammer",
       "skills": [
-        "participle.boundaries",
+        "subordinate.identify-subject-and-object-clauses",
         "grammar.separable-verb-bracket"
       ],
-      "prompt": "Markiere die vorangestellte Partizipgruppe (ohne Artikel), das Bezugswort und das zweiteilige Prädikat (nutze „+ Teil“ für den zweiten Verbteil).",
+      "prompt": "Markiere den ganzen Subjektsatz, das Akkusativobjekt und das zweiteilige Prädikat im Hauptsatz (nutze „+ Teil“).",
       "mode": "free",
       "labels": [
-        "Partizipgruppe",
-        "Bezugswort",
+        "Subjektsatz",
+        "Akkusativobjekt",
         "Prädikat"
       ],
       "chunks": [
         [
-          "Der",
-          null
-        ],
-        [
-          "vor dem Tor wartende",
+          "Wer am Wettbewerb teilnimmt,",
           0
         ],
         [
-          "Bus",
-          1
-        ],
-        [
-          "fuhr",
+          "gibt",
           2
         ],
         [
-          "endlich",
+          "seinen Bogen",
+          1
+        ],
+        [
+          "pünktlich",
           null
         ],
         [
-          "los.",
+          "ab.",
           2
         ]
       ]
     },
     {
-      "id": "ger2701-003-sp-set002-temporal-split-verb",
-      "type": "sentence-parts",
-      "topic": "Temporalsatz und getrenntes Verb im Hauptsatz",
+      "id": "ger2701-004-frq-1a-1b-clauses-and-probes",
+      "type": "frq",
+      "topic": "Teil 1 · Nebensätze erkennen und nachweisen",
+      "skills": [
+        "subordinate.identify-subject-and-object-clauses",
+        "subordinate.question-probe",
+        "relative.identify-pronoun-and-preposition",
+        "punctuation.subordinate-clauses"
+      ],
+      "prompt": "a) Schreibe die drei Sätze mit allen fehlenden Kommas ab und benenne jeweils die genaue Nebensatzart.\n1. Wer das Rätsel zuerst löst erhält eine Urkunde.\n2. Nina fragt ob der Chor heute noch probt.\n3. Der Hof auf dem die Räder stehen wird abends abgeschlossen.\n\nb) Formuliere für Satz 1 und Satz 2 jeweils die vollständige Frageprobe als ganzen Fragesatz. Nenne für Satz 3 das Bezugswort (nur das Nomen), die Präposition und das Relativpronomen."
+    },
+    {
+      "id": "ger2701-004-frq-2a-2b-adverbial-transforms",
+      "type": "frq",
+      "topic": "Teil 2 · Wortgruppe ↔ Adverbialsatz",
+      "skills": [
+        "adverbial.phrase-to-clause",
+        "adverbial.clause-to-phrase",
+        "adverbial.question-probe",
+        "grammar.tense-consistency"
+      ],
+      "prompt": "a) Forme die Wortgruppe am Satzanfang tempusgerecht in einen Adverbialsatz mit Vollverb um. Nenne die genaue Nebensatzart und formuliere die vollständige Frageprobe.\nWegen des starken Sturms blieb die Fähre im Hafen.\n\nb) Ersetze den Adverbialsatz durch eine bedeutungsäquivalente Wortgruppe ohne Nebensatz und ohne Komma.\nObwohl der Regen zunahm, spielte die Mannschaft weiter."
+    },
+    {
+      "id": "ger2701-004-frq-2c-combine-nachdem",
+      "type": "frq",
+      "topic": "Teil 2 · Vorzeitigkeit und Satzklammer",
       "skills": [
         "adverbial.temporal-vorzeitigkeit",
-        "grammar.separable-verb-bracket"
+        "grammar.separable-verb-bracket",
+        "grammar.tense-consistency"
       ],
-      "prompt": "Markiere den ganzen Temporalsatz, das Subjekt des Hauptsatzes und das getrennte Prädikat des Hauptsatzes (nutze „+ Teil“).",
-      "mode": "free",
-      "labels": [
-        "Temporalsatz",
-        "Subjekt",
-        "Prädikat (Hauptsatz)"
-      ],
-      "chunks": [
-        [
-          "Nachdem die Probe geendet hatte,",
-          0
-        ],
-        [
-          "räumte",
-          2
-        ],
-        [
-          "die Gruppe",
-          1
-        ],
-        [
-          "den Saal",
-          null
-        ],
-        [
-          "auf.",
-          2
-        ]
-      ]
+      "prompt": "Verbinde die beiden Hauptsätze zu einem Satzgefüge mit „nachdem“ und benenne die genaue Nebensatzart. Achte auf Vorzeitigkeit und das trennbare Verb im Hauptsatz!\n\nDie Vorstellung endete. Danach räumte das Team die Bühne ab."
     },
     {
-      "id": "ger2701-003-frq-3a-punctuate-and-justify",
+      "id": "ger2701-004-frq-3a-punctuate-and-justify",
       "type": "frq",
-      "topic": "Kommas setzen, Partizip I/II bestimmen und begründen",
+      "topic": "Teil 3 · Partizipgruppen: Kommas und Begründung",
       "skills": [
         "participle.form-i-and-ii",
         "participle.optional-vs-mandatory",
         "participle.comma-justification"
       ],
-      "prompt": "Schreibe die vier Sätze ab: Setze Pflichtkommas eindeutig und mögliche Kommas in Klammern (,). Bestimme jeweils Partizip I oder Partizip II und begründe alle Pflichtkommas in vollständigen Sätzen.\n\na) Laut vor sich hin singend räumte Clara ihr Zimmer auf.\nb) Die Briefe erst gestern abgestempelt lagen noch im Korb.\nc) Von der Kälte durchfroren so trank Emil heißen Tee.\nd) Maja die schwere Tasche über der Schulter tragend betrat die Halle."
+      "prompt": "Schreibe alle vier Sätze ab: Setze Pflichtkommas eindeutig und mögliche Kommas in Klammern (,). Bestimme jeweils „Partizip I“ oder „Partizip II“ (mit römischen Ziffern) und begründe alle Pflichtkommas in vollständigen Sätzen.\n\na) Tief in Gedanken versunken lief Jana durch den Park.\nb) Das Fahrrad erst letzte Woche repariert rollte wieder leise.\nc) Von dem Lärm erschreckt so hielt Max sich die Ohren zu.\nd) Lene den dicken Ordner fest an sich drückend stieg in die Bahn."
     },
     {
-      "id": "ger2701-003-frq-3b-3c-join-with-participle",
+      "id": "ger2701-004-frq-3b-3c-join-second-sentence",
       "type": "frq",
-      "topic": "Hauptsätze mit Partizipgruppen verbinden",
+      "topic": "Teil 3 · Zweiten Satz als Partizipgruppe einfügen",
       "skills": [
         "participle.from-main-clauses",
         "participle.commas",
         "grammar.tense-consistency"
       ],
-      "prompt": "Verbinde jeweils die beiden Hauptsätze mithilfe einer Partizipgruppe. Achte auf die Kommasetzung und behalte das Tempus des Hauptsatzes bei.\n\na) Als vorangestellte Partizip-I-Gruppe: Noor saß am Fenster. Dabei skizzierte sie den Bahnhof.\nb) Als eingeschobene Partizip-II-Gruppe nach „Fotos“: Die Fotos hingen schon an der Wand. Sie waren am Morgen aufgehängt worden."
+      "prompt": "Füge jeweils ausdrücklich den ZWEITEN Satz als Partizipgruppe in den ersten Satz ein. Achte auf Kommasetzung und Tempus.\n\na) Als vorangestellte Partizip-I-Gruppe: Max wartete am Gate. Dabei las er ein Taschenbuch.\nb) Als eingeschobene Partizip-II-Gruppe direkt nach „Karten“: Die Karten lagen auf dem Tisch. Sie waren schon am Abend verteilt worden."
     },
     {
-      "id": "ger2701-003-frq-3b-3c-relative-and-prenominal",
+      "id": "ger2701-004-frq-3b-3c-relative-and-prenominal",
       "type": "frq",
-      "topic": "Relativsatz ↔ vorangestellte Partizipgruppe",
+      "topic": "Teil 3 · Relativsatz ↔ Partizipgruppe vor dem Nomen",
       "skills": [
         "participle.from-relative-clause",
         "participle.to-relative-clause",
         "grammar.tense-consistency"
       ],
-      "prompt": "Forme die Sätze wie angegeben um. Achte genau auf das Tempus (Präteritum) und die Kommasetzung!\n\na) Relativsatz → vorangestellte Partizipgruppe vor dem Nomen: Die Kisten, die sorgfältig beschriftet wurden, standen im Flur.\nb) Vorangestellte Partizipgruppe → Relativsatz: Die noch am Bahnsteig stehenden Fahrgäste winkten dem Zug hinterher."
-    },
-    {
-      "id": "ger2701-003-frq-set002-check",
-      "type": "frq",
-      "topic": "Sicherheitscheck zu Übung 2",
-      "skills": [
-        "adverbial.classify-types",
-        "adverbial.clause-to-phrase",
-        "relative.identify-pronoun-and-preposition"
-      ],
-      "prompt": "Kurzer Sicherheitscheck zu Übung 2 – beantworte alle Teilaufgaben vollständig (Satzart, Kommas, Punkt am Satzende, Rechtschreibung):\n\na) Schreibe den Satz mit Komma ab und benenne die genaue Nebensatzart: „Am Montag war das Museum leer wohingegen es am Sonntag voll war.“\nb) Forme zu einer Wortgruppe ohne Komma um: „Obwohl es stark schneite, fuhr der Zug pünktlich ab.“\nc) Schreibe den Satz mit Kommas ab und nenne Nebensatzart, Bezugswort, Präposition und Relativpronomen: „Der Raum in dem das Modell steht ist im ersten Stock.“"
+      "prompt": "Forme die Sätze wie angegeben um. Achte genau auf das Tempus (Präteritum) und die Kommasetzung!\n\na) Relativsatz → vorangestellte Partizipgruppe vor dem Nomen: Die Briefe, die sauber gestapelt wurden, lagen im Regal.\nb) Vorangestellte Partizipgruppe → Relativsatz: Die am Spielfeldrand jubelnden Fans feierten den Sieg."
     }
   ],
   "testId": "german-grade-8-2027-01",
-  "canonicalPath": "./tests/german-grade-8-2027-01/003-participles-and-sentence-parts/"
+  "canonicalPath": "./tests/german-grade-8-2027-01/004-mock-classwork/"
 };
