@@ -11,6 +11,24 @@ async function openQuestion(page, id) {
   await page.goto('/');
 }
 
+test('skip empty and partially assigned sentences and retry after reload', async ({page}) => {
+  await openQuestion(page, 'subject-clause');
+  await page.getByRole('button', {name:'Weiß ich nicht', exact:true}).click();
+  await expect(page.locator('.feedback')).toContainText('0 von 3');
+  await expect(page.locator('.question-nav button')).toHaveAttribute('data-status', 'unanswered');
+  await page.reload();
+  await page.locator('#next').click();
+  await page.locator('#retry-missed').click();
+  await page.locator('.pair').nth(1).click();
+  await page.locator('#sentence button').nth(4).click();
+  await page.locator('#skip').click();
+  await page.reload();
+  await expect(page.locator('.feedback')).toContainText('1 von 3');
+  await expect(page.locator('.question-nav button')).toHaveAttribute('data-status', 'partial');
+  await page.locator('#next').click();
+  await expect(page.locator('#report-text')).toHaveValue(/Zuordnung 1: \[\]/);
+});
+
 test('drag across a clause, correct a pair, and grade the whole sentence', async ({ page }) => {
   await openQuestion(page, 'subject-clause');
   const words = page.locator('#sentence button');

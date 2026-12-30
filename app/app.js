@@ -285,7 +285,7 @@ function questionCard(q, answer, index, statuses, view = null) {
   const total = statuses.length;
   const completed = view ? index + 1 : statuses.filter(status => status !== 'open').length;
   const title = isFRQ(q) ? 'Freie Antwort' : isSentence(q) ? 'Satzglieder' : isMultiPart(q) ? 'Lückentext' : 'MCQ';
-  const topic = isMultiPart(q) ? esc(q.topic || title) : title + ' · ' + esc(q.topic || 'Übung');
+  const topic = isFRQ(q) ? title : isMultiPart(q) ? esc(q.topic || title) : title + ' · ' + esc(q.topic || 'Übung');
   const section = view ? 'Feedback · ' + title : practiceSection(q, title);
   const last = index === total - 1;
   const previous = index > 0 ? '<button class="secondary" id="previous" type="button">← Zurück</button>' : '';
@@ -325,10 +325,11 @@ function questionActions(q, answer, last, view) {
   if (isFRQ(q)) {
     return `<button class="primary" type="submit">${last ? 'Ergebnis ansehen' : 'Weiter'} <span aria-hidden="true">→</span></button>`;
   }
+  const skip = '<button class="secondary" id="skip" type="button">Weiß ich nicht</button>';
   if (isMultiPart(q)) {
-    return `<button class="primary" id="check" type="submit" ${isSentence(q) ? 'disabled' : ''}>${isSentence(q) ? 'Antworten prüfen' : 'Antwort prüfen'} <span aria-hidden="true">→</span></button>`;
+    return `${isSentence(q) ? skip : ''}<button class="primary" id="check" type="submit" ${isSentence(q) ? 'disabled' : ''}>${isSentence(q) ? 'Antworten prüfen' : 'Antwort prüfen'} <span aria-hidden="true">→</span></button>`;
   }
-  return `<button class="secondary" id="skip" type="button">Weiß ich nicht</button><button class="primary" id="check" type="submit" ${answer?.selected.length ? '' : 'disabled'}>Antwort prüfen <span aria-hidden="true">→</span></button>`;
+  return `${skip}<button class="primary" id="check" type="submit" ${answer?.selected.length ? '' : 'disabled'}>Antwort prüfen <span aria-hidden="true">→</span></button>`;
 }
 
 function practiceSection(q, title) {
@@ -405,7 +406,8 @@ function multiPartExercise(q, answer, view) {
 
 function freeResponse(q, text, view) {
   const hint = view ? '' : '<p id="frq-hint" class="selection-hint">Diese Antwort wird extern geprüft. Du kannst sie leer lassen und später über „Zurück“ oder am Ende bearbeiten.</p>';
-  return `<h2 id="view-title" tabindex="-1" lang="${esc(q.language || quiz.language)}">${esc(q.prompt)}</h2>
+  return `<h2 lang="${esc(q.language || quiz.language)}">${esc(q.topic || 'Aufgabe')}</h2>
+    <p id="view-title" class="frq-prompt" tabindex="-1" lang="${esc(q.language || quiz.language)}">${esc(q.prompt)}</p>
     ${hint}${media(q)}
     <label class="response-label" for="free-answer">Deine Antwort</label>
     <textarea id="free-answer" rows="7" lang="${esc(q.language || quiz.language)}"
@@ -449,18 +451,23 @@ function bindExercise() {
     let responses;
     if (isSentence(q)) {
       bindSentence(form, q, state.answers[q.id], draft);
-      responses = () => state.answers[q.id]?.responses;
+      responses = () => state.answers[q.id]?.responses ?? q.labels.map(() => []);
     } else {
       const inputs = [...form.querySelectorAll('.cloze-blank input')];
       responses = () => inputs.map(input => input.value);
       form.oninput = () => draft(responses());
     }
-    form.onsubmit = event => {
-      event.preventDefault();
-      if (state.answers[q.id]?.checked || form.querySelector('#check')?.disabled) return;
+    const submitResponses = () => {
+      if (state.answers[q.id]?.checked) return;
       state.answers[q.id] = { responses: responses(), checked: true };
       if (state.original?.share) state.original.share.stale = true;
       save(); render(); document.querySelector('.feedback').focus();
+    };
+    const skip = form.querySelector('#skip');
+    if (skip) skip.onclick = submitResponses;
+    form.onsubmit = event => {
+      event.preventDefault();
+      if (!form.querySelector('#check').disabled) submitResponses();
     };
     return;
   }

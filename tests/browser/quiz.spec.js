@@ -158,6 +158,10 @@ async function seedAtFRQ(page) {
 test('FRQ drafts, skipped answers, edits, copying, fallback and original report during retries',async({page,context})=>{
   await context.grantPermissions(['clipboard-read','clipboard-write']);
   const a=await seedAtFRQ(page);
+  const question = quiz.questions.find(q => q.id === a.order[a.index]);
+  await expect(page.locator('.question-card h2')).toHaveText(question.topic);
+  await expect(page.locator('p.frq-prompt')).toHaveText(question.prompt);
+  await expect(page.locator('p.frq-prompt')).toHaveCSS('font-weight', '400');
   const text='Meine Antwort: äöü & <script>alert(1)</script>\nZweite Zeile 日本語';
   await expect(page.locator('#free-answer')).toBeVisible();
   await page.locator('#free-answer').fill(text);

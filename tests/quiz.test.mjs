@@ -214,7 +214,7 @@ test('sentence keys cover each label and validate grouped drafts before restorin
   attempt.answers[split.id] = draft;
   assert.equal(validAttempt(source, attempt), true);
   draft.checked = true;
-  assert.equal(validAttempt(source, attempt), false);
+  assert.equal(validAttempt(source, attempt), true);
   for (const ids of [[0], [1, 0], [0, 0], [6], [-1], ['0']]) {
     draft.responses[1] = ids;
     assert.equal(validAttempt(source, attempt), false);
@@ -229,7 +229,7 @@ test('sentence matching in a mixed set preserves exact positions, original score
   validateQuiz(source);
   const attempt = completed(source);
   attempt.answers.blank = { responses: ['ruft'], checked: true };
-  const responses = [[2], [0, 1], [0, 1]];
+  const responses = [[2], [0, 1], []];
   attempt.answers.matching = { responses, checked: true };
   assert.equal(validAttempt(source, attempt), true);
   assert.equal(attempt.order.indexOf(split.id), attempt.order.indexOf(cloze.id) + 1);
@@ -249,7 +249,7 @@ test('sentence matching in a mixed set preserves exact positions, original score
   assert.throws(() => parseReport(report.replace('Zuordnung 1: [2]', 'Zuordnung 1: [99]'), source), /Invalid sentence/);
   const { skills } = summarizeEvidence([{ attempt: { quiz: source, answers }, review: {} }]);
   const evidence = skills.flatMap(skill => skill.evidence).find(item => item.questionId === split.id);
-  assert.deepEqual(evidence.pairResults, ['incorrect', 'correct', 'incorrect']);
+  assert.deepEqual(evidence.pairResults, ['incorrect', 'correct', 'unanswered']);
   assert.deepEqual(evidence.retries[0].pairResults, ['correct', 'correct', 'correct']);
 });
 
