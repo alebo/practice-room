@@ -73,6 +73,12 @@ test('generated feedback opens all answer types read-only and preserves local pr
   await next();
   await expect(card.locator('#rows .pair').first()).toBeDisabled();
   await expect(card.locator('#rows .pair').first()).toContainText('Sie');
+  const words = card.locator('#sentence span');
+  await words.first().dragTo(words.last(), {
+    sourcePosition: { x: 1, y: 10 },
+    targetPosition: { x: (await words.last().boundingBox()).width - 1, y: 10 }
+  });
+  expect(await page.evaluate(() => window.getSelection().toString())).toBe('Sie liest.');
   await expect(verdict).toHaveClass(/positive/);
   await next();
   await expect(card.locator('#free-answer')).toHaveJSProperty('readOnly',true);

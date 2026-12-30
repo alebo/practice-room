@@ -47,9 +47,9 @@ test('drag across a clause, correct a pair, and grade the whole sentence', async
   await words.nth(4).click();
   await check.click();
   await expect(page.locator('.feedback')).toHaveText('3 von 3 Zuordnungen richtig.');
-  await expect(words.first()).toBeDisabled();
+  await expect(words).toHaveCount(0);
   await page.reload();
-  await expect(words.first()).toBeDisabled();
+  await expect(page.locator('#sentence span').first()).toHaveText('Dass');
   await page.locator('#next').click();
   await expect(page.locator('.result-card .score-row')).toHaveCount(1);
   await expect(page.locator('.result-card')).not.toContainText(/MCQ|Lücken|freie Antworten/);
