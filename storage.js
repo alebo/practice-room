@@ -1,4 +1,4 @@
-import { partRetryRounds, createAttempt, validAttempt, validateQuiz } from './quiz.js?v=b2e88469cf9a';
+import { partRetryRounds, createAttempt, validAttempt, validateQuiz } from './quiz.js?v=f1b3bbdce727';
 
 // Keep the public quiz separate from the snapshot used by an existing attempt.
 // Unknown or incompatible saved data must never be silently replaced.
