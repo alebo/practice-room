@@ -34,13 +34,25 @@ Use the quiz’s scoring rules for objective questions. MCQs require the exact s
 
 ## Write learner feedback
 
-Default to local generation with the self-contained app link only. Add `--privatebin` to the feedback command only when the user explicitly asks for a PrivateBin or short messenger link for this attempt. This uploads an encrypted feedback snapshot to privatebin.net. Check that `feedback.txt` includes the short app link with its three-day expiry and the full fallback link. Give the user the short app link for private sharing when requested. If the upload fails, report the failure and use the local feedback file. Each flagged rerun creates another upload.
+Default to local generation with the self-contained app link only. Run the command with `--privatebin` only when the user explicitly asks for a PrivateBin or short messenger link for this attempt. This uploads an encrypted feedback snapshot to privatebin.net. Check that `feedback.txt` includes the short app link with its three-day expiry and the full fallback link. Give the user the short app link for private sharing when requested. If the upload fails, report the failure and use the local feedback file. Each flagged rerun creates another upload.
 
 For each graded attempt, write a learner-facing explanation in each question’s `feedback` field in `review.json`. Include correct and unanswered questions. Explain the solution in the learner’s language and provide concrete corrections for partial or incorrect responses. Set FRQ assessments as described above. Keep verifier-only observations in `notes`. Review older notes individually before reusing learner-facing wording.
 
 After grading and after each correction, generate both formats with `npm run answers:feedback -- --learner LEARNER_ID --test TEST_ID --attempt ATTEMPT_FOLDER_NAME`. Check the generated `feedback.txt` and `feedback.json` in the private attempt folder against the snapshot, including answer states and explanations. Keep the complete app link on its own line in any additional handout. The compressed fragment contains answers and feedback. Treat the full link as private learner material.
 
-Before every question-specific assessment, correction, explanation, or comment in chat or a feedback file, reproduce the exact original question prompt in full, preserving its language and wording. Read it from the imported attempt's quiz snapshot (or its original report), not a newer published version. Do not substitute a topic label, paraphrase, shortened excerpt, or question number. Then give the learner's answer or mark it unanswered, followed by the assessment and feedback. Apply this to correct answers as well as errors and skipped questions. A general score overview need not repeat questions unless it discusses individual answers.
+Keep detailed learner feedback exclusively in the private feedback files. In `feedback.txt` and any additional handout, give the full original prompt before each learner answer, assessment, and explanation. Preserve the wording and language from the imported quiz snapshot or original report. Mark missing answers explicitly. Include correct and skipped questions.
+
+## Reply in chat
+
+After grading or correcting a submission, give a brief results overview in English. Keep all chat messages free of question prompts, learner answers, individual assessments, corrections, explanations, and excerpts from the feedback files.
+
+Use a compact table with one row per question type present and a total row. Show counts for **Correct**, **Partially correct**, and **Incorrect**, including zeros. Add separate **Unanswered** and **Unreviewed** columns when applicable. Use the original submission’s question-level statuses from `feedbackItems` in `app/feedback.js`. Count each question once, including multipart questions. Exclude retries from the counts.
+
+Link to the private `feedback.txt` and include the short app link if requested. Always include a copy-ready shell command for each attempt, even if the user did not request a short link. Substitute the actual learner ID, dated test ID, and attempt folder name before displaying the command. Tell the user to run it from the repository root to create a fresh three-day link and find it at the top of the attempt’s `feedback.txt`.
+
+```sh
+npm run answers:feedback -- --learner LEARNER_ID --test TEST_ID --attempt ATTEMPT_FOLDER_NAME --privatebin
+```
 
 For a requested follow-up exercise set, use [quiz-content](../quiz-content/SKILL.md) with the reviewed evidence for this test.
 
