@@ -36,11 +36,11 @@ export function phrase(words, ids) {
   }).join(' ');
 }
 
-export function validResponses(q, responses, checked = true) {
+export function validResponses(q, responses) {
   if (isCloze(q)) return validClozeResponses(q, responses);
   const { words, groups } = sentenceParts(q);
   return Array.isArray(responses) && responses.length === q.labels.length &&
-    responses.every(ids => Array.isArray(ids) && (!checked || ids.length > 0) &&
+    responses.every(ids => Array.isArray(ids) &&
       ids.every((id, i) => Number.isInteger(id) && id >= 0 && id < words.length && (!i || id > ids[i - 1])) &&
       (q.mode !== 'chunks' || groups.every(group => group.every(id => ids.includes(id) === ids.includes(group[0])))));
 }
@@ -178,7 +178,7 @@ export function validAttempt(quiz, state, allowOriginal = true) {
     if (isFRQ(q)) {
       if (a && (typeof a.text !== 'string' || typeof a.checked !== 'boolean')) return false;
     } else if (isMultiPart(q)) {
-      if (a && (!validResponses(q, a.responses, a.checked) || typeof a.checked !== 'boolean')) return false;
+      if (a && (!validResponses(q, a.responses) || typeof a.checked !== 'boolean')) return false;
     } else {
       const order = state.optionOrder[id];
       if (!Array.isArray(order) || order.length !== q.options.length || new Set(order).size !== order.length || order.some(o => !q.options.some(x => x.id === o))) return false;

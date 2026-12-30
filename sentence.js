@@ -1,4 +1,4 @@
-import { sentenceParts, phrase, partResults } from './quiz.js?v=f1b3bbdce727';
+import { sentenceParts, phrase, partResults } from './quiz.js?v=b2e88469cf9a';
 
 export function bindSentence(form, q, answer, onChange) {
   const sentence = form.querySelector('#sentence');

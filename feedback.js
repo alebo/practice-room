@@ -1,4 +1,4 @@
-import { isCorrect, isFRQ, isMultiPart, partResults, validResponses } from './quiz.js?v=f1b3bbdce727';
+import { isCorrect, isFRQ, isMultiPart, partResults, validResponses } from './quiz.js?v=b2e88469cf9a';
 import { PRIVATEBIN_ORIGIN, fetchSharedReport, readBounded } from './privatebin.js?v=72bbd7519ab2';
 
 export const feedbackLimit = 1024 * 1024;
