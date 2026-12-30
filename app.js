@@ -189,6 +189,7 @@ function startFeedback(items) {
   document.title = quiz.title + ' · Feedback';
   let index = 0;
   const selectedRounds = new Map();
+  const statuses = items.map(item => item.status);
 
   function show(focus = false) {
     const item = items[index];
@@ -197,10 +198,14 @@ function startFeedback(items) {
     const responses = round ? retries[round - 1].responses : answer;
     const checkedAnswer = isFRQ(q) ? {text: answer, checked: true}
       : isMultiPart(q) ? {responses, checked: true} : {selected: answer, checked: true};
-    const status = round ? multipartStatus(partResults(q, responses)) : item.status;
+    statuses[index] = round ? multipartStatus(partResults(q, responses)) : item.status;
     renderNumber++;
-    const view = {status, feedback: item.feedback, retries, round};
-    app.innerHTML = intro() + questionCard(q, checkedAnswer, index, items.length, view);
+    const view = {status: statuses[index], feedback: item.feedback, retries, round};
+    app.innerHTML = intro() + questionCard(q, checkedAnswer, index, statuses, view);
+    bindQuestionNav(target => {
+      index = target;
+      show(true);
+    });
     const form = document.querySelector('#answer-form');
     form.onsubmit = event => event.preventDefault();
     if (isSentence(q)) bindSentence(form, q, checkedAnswer);
@@ -232,11 +237,53 @@ function retrySteps(retries, round) {
 function exercise() {
   const { index, order, answers } = state;
   const q = question(order[index]);
-  return questionCard(q, answers[q.id], index, order.length);
+  return questionCard(q, answers[q.id], index, order.map(practiceStatus));
 }
 
-function questionCard(q, answer, index, total, view = null) {
-  const completed = view ? index + 1 : state.order.filter(id => state.answers[id]?.checked).length;
+function practiceStatus(id) {
+  const answer = state.answers[id];
+  if (!answer?.checked) return 'open';
+  const q = question(id);
+  if (isFRQ(q)) return answer.text.trim() ? 'unreviewed' : 'unanswered';
+  if (isMultiPart(q)) return multipartStatus(partResults(q, answer.responses));
+  if (!answer.selected.length) return 'unanswered';
+  return isCorrect(q, answer.selected) ? 'correct' : 'incorrect';
+}
+
+function questionNav(statuses, index, furthest) {
+  return `<nav class="question-nav" aria-label="Fragen">${statuses.map((status, i) => {
+    const label = `Frage ${i + 1} · ${grades[status]?.label ?? 'Offen'}`;
+    return `<button type="button" data-status="${status}" aria-label="${label}" title="${label}"
+      ${i === index ? 'aria-current="page"' : ''} ${i > furthest ? 'disabled' : ''}></button>`;
+  }).join('')}</nav>`;
+}
+
+document.addEventListener('keydown', event => {
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.target.isContentEditable || event.target.closest('input, textarea, select, dialog')) return;
+
+  const current = app.querySelector('.question-nav [aria-current]');
+  if (!current) return;
+  const target = event.key === 'ArrowLeft' ? current.previousElementSibling : current.nextElementSibling;
+  if (!target) return;
+  // A checked practice answer can advance to the next, still locked segment.
+  const button = target.disabled ? app.querySelector('#next') : target;
+  if (!button) return;
+  event.preventDefault();
+  button.click();
+});
+
+function bindQuestionNav(navigate) {
+  const buttons = document.querySelectorAll('.question-nav button:enabled');
+  buttons.forEach((button, index) => {
+    button.onclick = () => navigate(index);
+  });
+}
+
+function questionCard(q, answer, index, statuses, view = null) {
+  const total = statuses.length;
+  const completed = view ? index + 1 : statuses.filter(status => status !== 'open').length;
   const title = isFRQ(q) ? 'Freie Antwort' : isSentence(q) ? 'Satzglieder' : isMultiPart(q) ? 'Lückentext' : 'MCQ';
   const topic = isMultiPart(q) ? esc(q.topic || title) : title + ' · ' + esc(q.topic || 'Übung');
   const section = view ? 'Feedback · ' + title : practiceSection(q, title);
@@ -255,7 +302,7 @@ function questionCard(q, answer, index, total, view = null) {
   const hint = !view && !isFRQ(q) && !isMultiPart(q) ? '<span class="bottom-hint">Nimm dir die Zeit, die du brauchst.</span>' : '';
   return `<section class="workspace">
     <div class="progress-row"><span>${section}</span><strong>${completed} / ${total}${view ? '' : ' abgeschlossen'}</strong></div>
-    <progress value="${completed}" max="${total}" aria-label="${view ? 'Frage' : 'Abgeschlossene Fragen'}"></progress>
+    ${questionNav(statuses, index, view ? total - 1 : state.furthestIndex ?? index)}
     <article class="question-card">
       <div class="question-meta"><span>FRAGE ${String(index + 1).padStart(2,'0')} <span class="muted">/ ${String(total).padStart(2,'0')}</span></span><span class="topic">${topic}</span></div>
       ${passage(q)}
@@ -365,23 +412,23 @@ function freeResponse(q, text, view) {
       ${view ? 'readonly placeholder="Nicht beantwortet"' : 'aria-describedby="frq-hint" placeholder="Schreibe deine Gedanken hier auf …"'}>${esc(text)}</textarea>
     ${view ? gradedFeedback(view) : ''}`;
 }
+function goToQuestion(index) {
+  state.furthestIndex = Math.max(state.furthestIndex ?? state.index, index);
+  state.index = index;
+  save();
+  render(true);
+}
 function advance() {
   if (state.index === state.order.length - 1) state.done = true;
-  else {
-    state.index++;
-    state.furthestIndex = Math.max(state.furthestIndex ?? 0, state.index);
-  }
+  else return goToQuestion(state.index + 1);
   save(); render(true);
 }
 function bindExercise() {
   const q = question(state.order[state.index]);
   const form = document.querySelector('#answer-form');
   const previous = document.querySelector('#previous');
-  if (previous) previous.onclick = () => {
-    state.furthestIndex = Math.max(state.furthestIndex ?? state.index, state.index);
-    state.index--;
-    save(); render(true);
-  };
+  if (previous) previous.onclick = () => goToQuestion(state.index - 1);
+  bindQuestionNav(goToQuestion);
   if (isFRQ(q)) {
     const textarea = document.querySelector('#free-answer');
     textarea.oninput = () => { state.answers[q.id] = { text: textarea.value, checked: state.answers[q.id]?.checked || false }; save(); };
