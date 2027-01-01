@@ -1,126 +1,172 @@
 export const quiz = {
-  "id": "german-grade-8-2027-01-005-error-focus",
+  "id": "german-grade-8-2027-01-006-participle-i-vs-ii",
   "version": 1,
   "shuffleQuestions": false,
   "language": "de",
-  "title": "Fehlertraining: Partizipgruppen, Kommas, nachdem & Kasus",
-  "subtitle": "12 gezielte Aufgaben (3 Multiple Choice, 3 Lückentexte, 1 Satzglieder-Aufgabe, 5 freie Schreibaufgaben) ausschließlich zu bisherigen Grammatik- und Aufgabenfehlern (ohne Tippfehler).",
-  "label": "Deutsch · Klasse 8 · Übung 5",
+  "title": "Partizip I vs. Partizip II: Formen, Kommas & Begründungen",
+  "subtitle": "11 gezielte Aufgaben (3 Multiple Choice, 3 Lückentexte, 1 Satzglieder-Aufgabe, 4 freie Schreibaufgaben) rund um Partizip I vs. Partizip II, Kommapflicht vs. (,) und vollständige Begründungen.",
+  "label": "Deutsch · Klasse 8 · Übung 6",
   "questions": [
     {
-      "id": "ger2701-005-mcq-v2-after-fronted-participle",
+      "id": "ger2701-006-mcq-participle-i-vs-ii-ieren",
       "type": "mcq",
-      "topic": "Satzbau nach vorangestellter Partizipgruppe",
+      "topic": "Partizip I vs. Partizip II erkennen (inkl. -iert)",
       "skills": [
-        "participle.from-main-clauses",
-        "participle.commas"
+        "participle.form-i-and-ii"
       ],
-      "prompt": "Füge ausdrücklich den ZWEITEN Satz als vorangestellte Partizip-I-Gruppe in den ersten Satz ein: „Hanna saß auf der Bank. Dabei hörte sie ein Hörbuch.“ Welche Lösung ist grammatisch richtig?",
+      "prompt": "Welche Zuordnungen von Partizipform und Fachbegriff sind genau richtig? (Achte besonders auf Verben auf „-ieren“ ohne „ge-“!)",
       "options": [
         {
           "id": "a",
-          "text": "„Ein Hörbuch hörend(,) saß Hanna auf der Bank.“"
+          "text": "„frisch lackiert“ → Partizip II (abgeschlossen / passiv)"
         },
         {
           "id": "b",
-          "text": "„Ein Hörbuch hörend, Hanna saß auf der Bank.“"
+          "text": "„den Rucksack umklammernd“ → Partizip I (gleichzeitig / aktiv)"
         },
         {
           "id": "c",
-          "text": "„Auf der Bank sitzend(,) hörte Hanna ein Hörbuch.“"
+          "text": "„sorgfältig sortiert“ → Partizip I (weil kein „ge-“ am Anfang steht)"
         },
         {
           "id": "d",
-          "text": "„Ein Hörbuch gehört(,) saß Hanna auf der Bank.“"
-        }
-      ],
-      "correct": [
-        "a"
-      ],
-      "explanation": "Die vorangestellte Partizip-I-Gruppe steht im Vorfeld. Deshalb muss das gebeugte Verb des Hauptsatzes direkt nach dem (möglichen) Komma an zweiter Stelle stehen: „Ein Hörbuch hörend(,) saß Hanna …“. Außerdem wird ausdrücklich der zweite Satz („Dabei …“) umgeformt."
-    },
-    {
-      "id": "ger2701-005-mcq-embedded-passive-direction",
-      "type": "mcq",
-      "topic": "Passiven zweiten Satz als Einschub einfügen",
-      "skills": [
-        "participle.from-main-clauses",
-        "participle.commas"
-      ],
-      "prompt": "Füge ausdrücklich den ZWEITEN Satz als eingeschobene Partizip-II-Gruppe direkt nach „Pakete“ ein: „Die Pakete standen neben der Tür. Sie waren schon früh geliefert worden.“ Welche Lösung ist genau richtig?",
-      "options": [
-        {
-          "id": "a",
-          "text": "„Die Pakete, schon früh geliefert, standen neben der Tür.“"
-        },
-        {
-          "id": "b",
-          "text": "„Die neben der Tür gestanden Pakete waren schon früh geliefert worden.“"
-        },
-        {
-          "id": "c",
-          "text": "„Die Pakete, schon früh geliefert standen neben der Tür.“"
-        },
-        {
-          "id": "d",
-          "text": "„Die Pakete, schon früh liefernd, standen neben der Tür.“"
-        }
-      ],
-      "correct": [
-        "a"
-      ],
-      "explanation": "Der erste Satz bleibt der Hauptsatz („Die Pakete … standen neben der Tür.“). Vom zweiten Satz fallen Pronomen („Sie“) und Passiv-Hilfsverben („waren … worden“) weg; die Partizip-II-Gruppe „schon früh geliefert“ steht zwischen zwei Pflichtkommas direkt hinter „Pakete“."
-    },
-    {
-      "id": "ger2701-005-mcq-exact-comma-justifications",
-      "type": "mcq",
-      "topic": "Präzise Komma-Begründungen formulieren",
-      "skills": [
-        "participle.comma-justification",
-        "participle.optional-vs-mandatory"
-      ],
-      "prompt": "Welche Begründungen für Pflichtkommas sind fachsprachlich genau und vollständig (wie in der Klassenarbeit verlangt)?",
-      "options": [
-        {
-          "id": "a",
-          "text": "„Die Kommas sind Pflicht, weil die eingeschobene Partizipgruppe das Nomen ‚Fahrrad‘ näher erläutert.“"
-        },
-        {
-          "id": "b",
-          "text": "„Das Komma ist Pflicht, weil das hinweisende Wort ‚so‘ auf die Partizipgruppe verweist.“"
-        },
-        {
-          "id": "c",
-          "text": "„Weil die Partizipgruppe in der Mitte steht.“"
-        },
-        {
-          "id": "d",
-          "text": "„Hinweiswort ‚so‘.“"
+          "text": "„laut lachend“ → Partizip II (weil es mit „-d“ endet)"
         }
       ],
       "correct": [
         "a",
         "b"
       ],
-      "explanation": "Eine vollständige Begründung benennt die grammatische Funktion im ganzen Satz: Die eingeschobene Partizipgruppe erläutert das Nomen näher, oder das hinweisende Wort „so“ verweist auf die Partizipgruppe. „In der Mitte steht“ ist zu ungenau, „Hinweiswort ‚so‘“ ist kein vollständiger Satz."
+      "explanation": "Eselsbrücke: Endung „-d / -nd“ = Partizip I (gleichzeitig, aktiv: umklammernd, lachend). Formen mit „ge-…-t“, „ge-…-en“ oder „-iert“ (ohne „ge-“!) = Partizip II (abgeschlossen, passiv: lackiert, sortiert)."
     },
     {
-      "id": "ger2701-005-cloze-comma-rule-templates",
+      "id": "ger2701-006-mcq-active-vs-passive-meaning",
+      "type": "mcq",
+      "topic": "Partizip I (aktiv) vs. Partizip II (passiv) im Satz",
+      "skills": [
+        "participle.form-i-and-ii",
+        "participle.from-main-clauses"
+      ],
+      "prompt": "In welchen Sätzen passt die gewählte Partizipform inhaltlich und grammatisch (aktiv/gleichzeitig vs. passiv/abgeschlossen)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "„Die laut rufenden Kinder liefen über den Schulhof.“ (Partizip I – sie rufen selbst)"
+        },
+        {
+          "id": "b",
+          "text": "„Die schon am Morgen vorbereiteten Tische standen bereit.“ (Partizip II – sie wurden vorbereitet)"
+        },
+        {
+          "id": "c",
+          "text": "„Die schon am Morgen vorbereitenden Tische standen bereit.“ (Partizip I)"
+        },
+        {
+          "id": "d",
+          "text": "„Von der Kälte frierend, so saß Tom am Ofen.“ (gemeint ist: von der Kälte durchfroren)"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": "Kinder rufen aktiv und gleichzeitig → Partizip I („rufenden“). Tische wurden vorher vorbereitet (passiv/abgeschlossen) → Partizip II („vorbereiteten“). In (d) wäre „durchfroren“ (Partizip II) richtig, weil die Kälte auf Tom einwirkt."
+    },
+    {
+      "id": "ger2701-006-mcq-three-comma-positions",
+      "type": "mcq",
+      "topic": "Die drei Kommafälle sicher unterscheiden",
+      "skills": [
+        "participle.commas",
+        "participle.optional-vs-mandatory"
+      ],
+      "prompt": "Bei welchen Sätzen sind die Kommas um die Partizipgruppe PFLICHT (also kein mögliches Komma (,) und nicht ohne Komma)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "„Die Bühne, frisch dekoriert, glänzte im Scheinwerferlicht.“"
+        },
+        {
+          "id": "b",
+          "text": "„Von dem langen Weg ermüdet, so tranken wir erst einmal Wasser.“"
+        },
+        {
+          "id": "c",
+          "text": "„Die frisch dekorierte Bühne glänzte im Scheinwerferlicht.“"
+        },
+        {
+          "id": "d",
+          "text": "„Laut vor sich hin pfeifend(,) räumte Clara ihr Zimmer auf.“"
+        }
+      ],
+      "correct": [
+        "a",
+        "b"
+      ],
+      "explanation": "Pflichtkommas stehen (a) bei einer eingeschobenen Erläuterung zwischen zwei Kommas nach einem Nomen („Die Bühne, …, glänzte …“) und (b) vor dem hinweisenden Wort „so“. In (c) steht die Gruppe zwischen Artikel und Nomen → kein Komma. In (d) steht sie ohne „so“ am Satzanfang → mögliches Komma (,)."
+    },
+    {
+      "id": "ger2701-006-cloze-form-i-vs-ii",
       "type": "cloze",
-      "topic": "Regelformeln für Pflicht- und mögliche Kommas",
+      "topic": "Partizip I und Partizip II sicher bilden",
+      "skills": [
+        "participle.form-i-and-ii"
+      ],
+      "prompt": "Bilde die geforderte Partizipform (1: Partizip I von „winken“; 2: Partizip II von „reparieren“; 3: Partizip I von „umklammern“; 4: Partizip II von „streichen“).",
+      "sentence": "1) Ihrem Freund {{blank}}, stieg Mia in den Bus. 2) Das Fahrrad, gestern {{blank}}, fuhr wieder leise. 3) Den Ball fest {{blank}}, lief Noah ins Ziel. 4) Die Tür, erst vor einer Woche {{blank}}, klemmte nicht mehr.",
+      "blanks": [
+        [
+          "winkend"
+        ],
+        [
+          "repariert"
+        ],
+        [
+          "umklammernd"
+        ],
+        [
+          "gestrichen"
+        ]
+      ]
+    },
+    {
+      "id": "ger2701-006-cloze-roman-numerals-and-comma-type",
+      "type": "cloze",
+      "topic": "Römische Ziffern (I/II) & Kommaart bestimmen",
+      "skills": [
+        "participle.form-i-and-ii",
+        "participle.optional-vs-mandatory"
+      ],
+      "prompt": "Ergänze jeweils die römische Ziffer („I“ oder „II“) für die Partizipform (Lücken 1 und 3) sowie „Pflicht“ oder „möglich“ für die Kommaart (Lücken 2 und 4).",
+      "sentence": "a) „Die Stühle, frisch lackiert, standen im Hof.“ → Partizip {{blank}}; die beiden Kommas sind {{blank}}.\nb) „Fröhlich summend(,) ging Ben nach Hause.“ → Partizip {{blank}}; das Komma in Klammern (,) ist {{blank}}.",
+      "blanks": [
+        [
+          "II"
+        ],
+        [
+          "Pflicht"
+        ],
+        [
+          "I"
+        ],
+        [
+          "möglich"
+        ]
+      ]
+    },
+    {
+      "id": "ger2701-006-cloze-exact-justification-verbs",
+      "type": "cloze",
+      "topic": "Begründungssätze ohne Wortwiederholung",
       "skills": [
         "participle.comma-justification",
         "participle.optional-vs-mandatory"
       ],
-      "prompt": "Ergänze das Zeichen für mögliche Kommas in Klammern (Lücke 1) sowie die passenden Verben in den Regelformeln (Lücke 2: „erläutert“, Lücke 3: „verweist“).",
-      "sentence": "Ein mögliches Komma kennzeichnet man mit {{blank}}. Eine eingeschobene Partizipgruppe steht zwischen zwei Pflichtkommas, weil sie das Nomen näher {{blank}}. Steht nach der Partizipgruppe „so“, ist das Komma Pflicht, weil das hinweisende Wort „so“ auf die Partizipgruppe {{blank}}.",
+      "prompt": "Ergänze die genauen Verben in den beiden Standard-Begründungssätzen (Lücke 1: „erläutert“; Lücke 2: „verweist“ – nicht „hinweist“!).",
+      "sentence": "a) Die Kommas sind Pflicht, weil die eingeschobene Partizipgruppe das Nomen „Stühle“ näher {{blank}}.\nb) Das Komma ist Pflicht, weil das hinweisende Wort „so“ auf die Partizipgruppe {{blank}}.",
       "blanks": [
         [
-          "(,)"
-        ],
-        [
-          "erläutert",
-          "beschreibt"
+          "erläutert"
         ],
         [
           "verweist"
@@ -128,59 +174,15 @@ export const quiz = {
       ]
     },
     {
-      "id": "ger2701-005-cloze-nachdem-vorzeitigkeit",
-      "type": "cloze",
-      "topic": "Vorzeitigkeit bei „nachdem“",
-      "skills": [
-        "adverbial.temporal-vorzeitigkeit",
-        "grammar.tense-consistency"
-      ],
-      "prompt": "Ergänze bei beiden Temporalsätzen mit „nachdem“ die vorzeitige Verbform (Lücke 1: Perfekt von „ankommen“ bei Präsens im Hauptsatz; Lücke 2: Plusquamperfekt von „enden“ bei Präteritum im Hauptsatz).",
-      "sentence": "Nachdem der Zug endlich {{blank}}, steigen alle Fahrgäste aus. Nachdem die Generalprobe {{blank}}, baute die Crew die Scheinwerfer ab.",
-      "blanks": [
-        [
-          "angekommen ist"
-        ],
-        [
-          "geendet hatte"
-        ]
-      ]
-    },
-    {
-      "id": "ger2701-005-cloze-case-and-genitive",
-      "type": "cloze",
-      "topic": "Akkusativ/Dativ im Relativsatz & schwache Genitivendung",
-      "skills": [
-        "relative.identify-pronoun-and-preposition",
-        "adverbial.clause-to-phrase"
-      ],
-      "prompt": "Ergänze Präposition + Relativpronomen (Lücken 1 und 2; achte auf „Wohin?“ = Akkusativ vs. „Wo?“ = Dativ) sowie das gebeugte Adjektiv im Genitiv nach „des“ (Lücke 3: „stark“, Lücke 4: „heftig“).",
-      "sentence": "1) Die Mappe, {{blank}} ich den Zettel steckte, lag auf dem Pult. 2) Das Regal, {{blank}} der Ordner steht, ist sehr hoch. 3) Trotz des {{blank}} Windes fuhren die Fähren. 4) Wegen des {{blank}} Regens fiel das Turnier aus.",
-      "blanks": [
-        [
-          "in die"
-        ],
-        [
-          "in dem"
-        ],
-        [
-          "starken"
-        ],
-        [
-          "heftigen"
-        ]
-      ]
-    },
-    {
-      "id": "ger2701-005-sp-embedded-participle-structure",
+      "id": "ger2701-006-sp-embedded-ieren-participle",
       "type": "sentence-parts",
-      "topic": "Eingeschobene Partizip-II-Gruppe erkennen",
+      "topic": "Eingeschobene Partizip-II-Gruppe (-iert) erkennen",
       "skills": [
         "participle.boundaries",
         "participle.commas",
-        "grammar.separable-verb-bracket"
+        "participle.form-i-and-ii"
       ],
-      "prompt": "Markiere das Bezugswort (nur das einzelne Nomen ohne Artikel), die eingeschobene Partizipgruppe und das vollständige (zweiteilige) Prädikat.",
+      "prompt": "Markiere das Bezugswort (nur das einzelne Nomen ohne Artikel), die eingeschobene Partizipgruppe und das Prädikat.",
       "mode": "free",
       "labels": [
         "Bezugswort",
@@ -193,82 +195,70 @@ export const quiz = {
           null
         ],
         [
-          "Zettel,",
+          "Halle,",
           0
         ],
         [
-          "sorgfältig nach Farben sortiert,",
+          "festlich für das Konzert dekoriert,",
           1
         ],
         [
-          "räumte",
+          "füllte",
           2
         ],
         [
-          "Mia sofort",
+          "sich rasch.",
           null
-        ],
-        [
-          "ein.",
-          2
         ]
       ]
     },
     {
-      "id": "ger2701-005-frq-3a-notation-and-justifications",
+      "id": "ger2701-006-frq-3a-five-sentences",
       "type": "frq",
-      "topic": "Kommasetzung (,) vs. Pflichtkommas & vollständige Begründungen",
+      "topic": "Partizip I/II, Pflichtkomma vs. (,) & Begründungen",
       "skills": [
+        "participle.form-i-and-ii",
         "participle.optional-vs-mandatory",
         "participle.comma-justification",
         "participle.commas"
       ],
-      "prompt": "Schreibe alle vier Sätze ab: Setze Pflichtkommas eindeutig und mögliche Kommas unbedingt in Klammern (,). Bestimme jeweils „Partizip I“ oder „Partizip II“ und begründe jedes Pflichtkomma in einem vollständigen Satz (nicht nur als Stichwort!).\n\na) Leise vor sich hin summend deckte Ben den Tisch.\nb) Die Stühle frisch lackiert standen noch im Hof.\nc) Völlig erschöpft vom langen Lauf so legte Mara sich aufs Sofa.\nd) Finn den schweren Rucksack fest umklammernd rannte zur Haltestelle."
+      "prompt": "Schreibe alle fünf Sätze ab: Setze Pflichtkommas eindeutig und mögliche Kommas unbedingt in Klammern (,). Bestimme jeweils „Partizip I“ oder „Partizip II“ und begründe jedes Pflichtkomma in einem vollständigen Satz (nutze „erläutert … näher“ bzw. „verweist auf …“).\n\na) Aufmerksam dem Vortrag folgend machte Mia sich Notizen.\nb) Die Fenster frisch poliert glänzten in der Morgensonne.\nc) Von dem Regen überrascht so suchten wir Schutz unter dem Dach.\nd) Jonas den kleinen Welpen vorsichtig tragend betrat die Praxis.\ne) Vom langen Training erschöpft trank Lene ein Glas Wasser."
     },
     {
-      "id": "ger2701-005-frq-3b-fronted-participle-v2",
+      "id": "ger2701-006-frq-three-structures-same-verb",
       "type": "frq",
-      "topic": "Zweiten Satz als vorangestellte Partizip-I-Gruppe (Verb-Zweit!)",
+      "topic": "Drei Stellungen: kein Komma, Pflichtkommas, (,)",
       "skills": [
+        "participle.form-i-and-ii",
+        "participle.optional-vs-mandatory",
+        "participle.commas"
+      ],
+      "prompt": "Schreibe zu jedem Satz die korrekte Zeichensetzung hin, bestimme „Partizip I“ oder „Partizip II“ und gib die Kommaart an („kein Komma“, „Pflichtkommas“ oder „Komma möglich“). Begründe beim Pflichtfall kurz in einem ganzen Satz.\n\na) Die frisch reparierten Fahrräder standen vor dem Tor.\nb) Die Fahrräder frisch repariert standen vor dem Tor.\nc) Mit seinem Fahrrad durch den Park fahrend genoss Tom die Sonne."
+    },
+    {
+      "id": "ger2701-006-frq-build-i-and-ii-from-main-clauses",
+      "type": "frq",
+      "topic": "Partizip I vs. II aus zwei Hauptsätzen bilden",
+      "skills": [
+        "participle.form-i-and-ii",
         "participle.from-main-clauses",
         "participle.commas"
       ],
-      "prompt": "Füge jeweils ausdrücklich den ZWEITEN Satz als vorangestellte Partizip-I-Gruppe in den ersten Satz ein. Setze das mögliche Komma in Klammern (,), behalte das Tempus (Präteritum) bei und stelle das gebeugte Verb direkt hinter das Komma!\n\na) Paul stand an der Reling. Dabei fotografierte er die Küste.\nb) Nele lief durch die Halle. Dabei suchte sie ihren Koffer."
+      "prompt": "Füge jeweils ausdrücklich den ZWEITEN Satz als Partizipgruppe in den ersten Satz ein. Gib am Ende an, ob du Partizip I oder Partizip II verwendet hast.\n\na) (vorangestellt, mit (,) und Verb-Zweit!): Jana stand am Fenster. Dabei beobachtete sie den Sturm.\nb) (eingeschoben direkt nach „Karten“, mit zwei Pflichtkommas!): Die Karten lagen in einer Kiste. Sie waren sorgfältig sortiert worden."
     },
     {
-      "id": "ger2701-005-frq-3c-embedded-passive-participle",
+      "id": "ger2701-006-frq-spot-and-fix-errors",
       "type": "frq",
-      "topic": "Passiven zweiten Satz als eingeschobene Partizip-II-Gruppe",
+      "topic": "Fehlersuche: Partizip I/II, Kommas & Begründungen",
       "skills": [
-        "participle.from-main-clauses",
+        "participle.form-i-and-ii",
+        "participle.optional-vs-mandatory",
+        "participle.comma-justification",
         "participle.commas"
       ],
-      "prompt": "Füge jeweils ausdrücklich den ZWEITEN Satz als eingeschobene Partizip-II-Gruppe direkt nach dem genannten Nomen ein. Der erste Satz bleibt dein Hauptsatz! Lasse Pronomen („Sie“) und Passiv-Hilfsverben („waren … worden“) weg und setze zwei Pflichtkommas.\n\na) (direkt nach „Tafeln“): Die Tafeln hingen im Foyer. Sie waren erst gestern gestrichen worden.\nb) (direkt nach „Hefte“): Die Hefte lagen auf dem Lehrerpult. Sie waren sorgfältig korrigiert worden."
-    },
-    {
-      "id": "ger2701-005-frq-nachdem-vorzeitigkeit-and-bracket",
-      "type": "frq",
-      "topic": "„nachdem“ + Plusquamperfekt & trennbares Verb",
-      "skills": [
-        "adverbial.temporal-vorzeitigkeit",
-        "grammar.tense-consistency",
-        "grammar.separable-verb-bracket"
-      ],
-      "prompt": "Verbinde beide Satzpaare jeweils zu einem Satzgefüge mit „nachdem“ und nenne die genaue Nebensatzart. Achte auf die Vorzeitigkeit (Plusquamperfekt im „nachdem“-Satz!) und auf die Satzklammer bei trennbaren Verben im Hauptsatz.\n\na) Der Regen hörte auf. Danach bauten die Helfer die Zelte ab.\nb) Die Gäste verließen den Raum. Direkt danach räumte der Hausmeister die Stühle auf."
-    },
-    {
-      "id": "ger2701-005-frq-clause-phrase-genitive-and-bei",
-      "type": "frq",
-      "topic": "Adverbialsatz ↔ Wortgruppe (Genitiv-Endung & „Bei“-Satz)",
-      "skills": [
-        "adverbial.clause-to-phrase",
-        "adverbial.phrase-to-clause",
-        "adverbial.question-probe",
-        "grammar.tense-consistency"
-      ],
-      "prompt": "a) Ersetze den Adverbialsatz durch eine bedeutungsäquivalente Wortgruppe ohne Nebensatz und ohne Komma. Achte auf die richtige Adjektivendung im Genitiv nach „des“!\nObwohl der Nebel dicht war, landete das Flugzeug pünktlich.\n\nb) Forme die Wortgruppe am Satzanfang tempusgerecht in einen Adverbialsatz mit Vollverb um. Nenne die genaue Nebensatzart und formuliere die vollständige Frageprobe.\nBei starkem Frost bleibt der Teich gesperrt."
+      "prompt": "In jeder der vier Lösungen steckt mindestens ein Fehler. Schreibe jeweils die korrigierte Version auf (Kommas, Partizip I/II und Begründung)!\n\na) Die Hefte erst gestern kontrolliert(,) lagen auf dem Tisch. – Partizip I – Das Komma ist nicht Pflicht.\nb) Finn, den Ball fest haltend, lief los. – Partizip II – Weil es in der Mitte steht.\nc) Tief in ein Buch vertieft, so vergaß Lea die Zeit. – Partizip II – Das Komma ist Pflicht, weil das hinweisende Wort „so“ auf die Partizipgruppe hinweist.\nd) Laut lachend, Paul rannte über den Hof. – Partizip I"
     }
   ],
   "testId": "german-grade-8-2027-01",
-  "canonicalPath": "./tests/german-grade-8-2027-01/005-error-focus/"
+  "canonicalPath": "./tests/german-grade-8-2027-01/006-participle-i-vs-ii/"
 };
